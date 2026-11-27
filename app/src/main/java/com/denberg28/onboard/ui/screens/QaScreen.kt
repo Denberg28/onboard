@@ -5,10 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -20,6 +18,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -28,13 +27,19 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.denberg28.onboard.domain.OnboardingEngine
 import com.denberg28.onboard.model.DomainTopic
@@ -45,11 +50,11 @@ import com.denberg28.onboard.model.MemberStage
 import com.denberg28.onboard.ui.OnboardUiState
 import com.denberg28.onboard.ui.components.SafetyLevelBadge
 import com.denberg28.onboard.ui.components.SourceProvenanceCard
-import com.denberg28.onboard.ui.components.VerifiedDateBadge
+import com.denberg28.onboard.ui.components.subtleBorder
 import com.denberg28.onboard.ui.theme.OnboardSpacing
 
-// UI — Targeted Offline Q&A & FAQ screen
-// Supports instant keyword search, domain topic filtering, member stage filtering, and bookmarks.
+// UI — Minimalist Offline Q&A & FAQ screen
+// Prominent search, single primary topic strip, optional collapsible stage filter, and clean answer cards.
 @Composable
 fun QaScreen(
     knowledgeBase: KnowledgeBase,
@@ -61,6 +66,8 @@ fun QaScreen(
     onToggleBookmark: (String) -> Unit,
     onOpenFaq: (String) -> Unit
 ) {
+    var showStageFilters by rememberSaveable { mutableStateOf(false) }
+
     val results = OnboardingEngine.searchFaqs(
         faqs = knowledgeBase.faqs,
         query = state.qaQuery,
@@ -79,23 +86,34 @@ fun QaScreen(
         verticalArrangement = Arrangement.spacedBy(OnboardSpacing.ItemGap)
     ) {
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(text = "Q&A", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    text = "Drone Club Q&A / FAQ",
-                    style = MaterialTheme.typography.headlineSmall
-                )
-                Text(
-                    text = "Verified offline answers across hardware, power, Betaflight, INAV, ArduPilot, and missions.",
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = "${results.size}",
+                    style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+        }
 
+        // Clean search bar with optional stage filter toggle
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 OutlinedTextField(
                     value = state.qaQuery,
                     onValueChange = onQueryChange,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.weight(1f),
                     singleLine = true,
-                    placeholder = { Text("Search e.g. 'wont arm', 'storage voltage', 'uart', 'agl'") },
+                    shape = RoundedCornerShape(12.dp),
+                    placeholder = { Text("Search Betaflight, LiPo, UART, AGL...") },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     trailingIcon = {
                         if (state.qaQuery.isNotEmpty()) {
@@ -105,46 +123,38 @@ fun QaScreen(
                         }
                     }
                 )
+                IconButton(onClick = { showStageFilters = !showStageFilters }) {
+                    Icon(
+                        imageVector = Icons.Default.Tune,
+                        contentDescription = "Stage filters",
+                        tint = if (showStageFilters || state.qaStageFilter != null) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
             }
         }
 
-        // Stage & Bookmark filters
+        // Primary topic & saved strip
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                item {
+                    FilterChip(
+                        selected = state.qaTopicFilter == null && !state.qaBookmarkedOnly,
+                        onClick = {
+                            onSelectTopic(null)
+                            if (state.qaBookmarkedOnly) onToggleBookmarkedOnly()
+                        },
+                        label = { Text("All") }
+                    )
+                }
                 item {
                     FilterChip(
                         selected = state.qaBookmarkedOnly,
                         onClick = onToggleBookmarkedOnly,
                         label = { Text("Saved (${state.progress.bookmarkedFaqIds.size})") }
-                    )
-                }
-                item {
-                    FilterChip(
-                        selected = state.qaStageFilter == null,
-                        onClick = { onSelectStage(null) },
-                        label = { Text("All Stages") }
-                    )
-                }
-                items(MemberStage.entries) { stage ->
-                    FilterChip(
-                        selected = state.qaStageFilter == stage,
-                        onClick = {
-                            onSelectStage(if (state.qaStageFilter == stage) null else stage)
-                        },
-                        label = { Text(stage.displayName) }
-                    )
-                }
-            }
-        }
-
-        // Domain topic filters (all 14 drone/club topics)
-        item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item {
-                    FilterChip(
-                        selected = state.qaTopicFilter == null,
-                        onClick = { onSelectTopic(null) },
-                        label = { Text("All Topics") }
                     )
                 }
                 items(DomainTopic.entries) { topic ->
@@ -159,40 +169,50 @@ fun QaScreen(
             }
         }
 
-        item {
-            Text(
-                text = "${results.size} verified answer(s)",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-
-        if (results.isEmpty()) {
+        // Expandable stage filter row (shown on demand or when active)
+        if (showStageFilters || state.qaStageFilter != null) {
             item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp)
-                ) {
-                    Column(modifier = Modifier.padding(OnboardSpacing.CardInnerPadding)) {
-                        Text(
-                            text = "No matching Q&A entries",
-                            style = MaterialTheme.typography.titleMedium
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item {
+                        FilterChip(
+                            selected = state.qaStageFilter == null,
+                            onClick = { onSelectStage(null) },
+                            label = { Text("Any Stage") }
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Try broader keywords (for example 'battery', 'flip', 'compass', 'dshot') or clear topic/stage filters.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                    items(MemberStage.entries) { stage ->
+                        FilterChip(
+                            selected = state.qaStageFilter == stage,
+                            onClick = {
+                                onSelectStage(if (state.qaStageFilter == stage) null else stage)
+                            },
+                            label = { Text(stage.displayName) }
                         )
                     }
                 }
             }
+        }
+
+        if (results.isEmpty()) {
+            item {
+                OutlinedCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                    border = subtleBorder()
+                ) {
+                    Text(
+                        text = "No matching answers. Try a broader keyword or clear filters.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding)
+                    )
+                }
+            }
         } else {
             items(results, key = { it.id }) { faq ->
-                val isBookmarked = faq.id in state.progress.bookmarkedFaqIds
                 FaqSummaryCard(
                     faq = faq,
-                    isBookmarked = isBookmarked,
+                    isBookmarked = faq.id in state.progress.bookmarkedFaqIds,
                     onToggleBookmark = { onToggleBookmark(faq.id) },
                     onClick = { onOpenFaq(faq.id) }
                 )
@@ -208,16 +228,16 @@ private fun FaqSummaryCard(
     onToggleBookmark: () -> Unit,
     onClick: () -> Unit
 ) {
-    Card(
+    OutlinedCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(14.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+        border = subtleBorder()
     ) {
         Column(
             modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -226,7 +246,7 @@ private fun FaqSummaryCard(
             ) {
                 Text(
                     text = faq.question,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f)
                 )
                 IconButton(onClick = onToggleBookmark) {
@@ -240,7 +260,9 @@ private fun FaqSummaryCard(
             Text(
                 text = faq.shortAnswer,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
 
             Row(
@@ -251,14 +273,14 @@ private fun FaqSummaryCard(
                 Text(
                     text = faq.stage.displayName,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
     }
 }
 
-// UI — Detailed Q&A answer view with pitfalls, verified provenance, and direct module jump
+// UI — Minimalist Q&A Detail screen
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FaqDetailScreen(
@@ -272,7 +294,7 @@ fun FaqDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Verified Q&A") },
+                title = { Text("Q&A", style = MaterialTheme.typography.titleMedium) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -298,10 +320,7 @@ fun FaqDetailScreen(
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SafetyLevelBadge(level = faq.safetyLevel)
-                        VerifiedDateBadge(lastReviewedDate = faq.lastReviewedDate)
-                    }
+                    SafetyLevelBadge(level = faq.safetyLevel)
                     Text(text = faq.question, style = MaterialTheme.typography.headlineSmall)
                 }
             }
@@ -310,52 +329,43 @@ fun FaqDetailScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                    shape = RoundedCornerShape(14.dp)
+                    shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = "Direct Answer",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                        Text(
-                            text = faq.shortAnswer,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    }
+                    Text(
+                        text = faq.shortAnswer,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding)
+                    )
                 }
             }
 
             item {
-                Card(
+                OutlinedCard(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp)
+                    shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                    border = subtleBorder()
                 ) {
-                    Column(
-                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(text = "Engineering Explanation", style = MaterialTheme.typography.titleMedium)
-                        Text(text = faq.detailedAnswer, style = MaterialTheme.typography.bodyMedium)
-                    }
+                    Text(
+                        text = faq.detailedAnswer,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding)
+                    )
                 }
             }
 
             if (faq.commonPitfalls.isNotEmpty()) {
                 item {
-                    Card(
+                    OutlinedCard(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp)
+                        shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                        border = subtleBorder()
                     ) {
                         Column(
                             modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Text(text = "Common Pitfalls to Avoid", style = MaterialTheme.typography.titleMedium)
+                            Text(text = "Avoid", style = MaterialTheme.typography.titleSmall)
                             faq.commonPitfalls.forEach { pitfall ->
                                 Text(
                                     text = "• $pitfall",
@@ -381,7 +391,7 @@ fun FaqDetailScreen(
                         onClick = { onOpenRelatedModule(relatedModule.id) },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Study Step ${relatedModule.order}: ${relatedModule.title}")
+                        Text("Step ${relatedModule.order} · ${relatedModule.title}", maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }

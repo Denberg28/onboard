@@ -41,6 +41,7 @@ class OnboardingEngineTest {
         val fresh = UserProgress()
         assertEquals(ModuleStatus.AVAILABLE, OnboardingEngine.getModuleStatus(mod1, kb.modules, fresh))
         assertEquals(ModuleStatus.LOCKED, OnboardingEngine.getModuleStatus(mod2, kb.modules, fresh))
+        assertEquals(listOf(1), OnboardingEngine.missingPrerequisiteOrders(mod2, kb.modules, fresh))
 
         // Passing quiz alone without hands-on checklist verification keeps mod1 IN_PROGRESS and mod2 LOCKED
         val quizOnlyProgress = fresh.copy(

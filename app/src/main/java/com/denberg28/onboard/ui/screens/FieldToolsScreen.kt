@@ -5,26 +5,29 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -34,13 +37,12 @@ import com.denberg28.onboard.domain.PowerHeadroomStatus
 import com.denberg28.onboard.domain.SafetyCalculators
 import com.denberg28.onboard.model.FieldChecklist
 import com.denberg28.onboard.ui.OnboardUiState
-import com.denberg28.onboard.ui.components.SafetyLevelBadge
+import com.denberg28.onboard.ui.components.subtleBorder
 import com.denberg28.onboard.ui.theme.OnboardColors
 import com.denberg28.onboard.ui.theme.OnboardSpacing
 
-// UI — Practical Bench & Field Tools screen
-// Provides interactive sequential safety checklists, LiPo/LiHV/Li-Ion voltage calculator,
-// and conservative power/C-rating headroom estimator — 100% offline.
+// UI — Minimalist Field & Bench Tools screen
+// Clean 3-tab utility layout (Gates · Battery · Power) for instant zero-scroll access at the field.
 @Composable
 fun FieldToolsScreen(
     checklists: List<FieldChecklist>,
@@ -53,109 +55,45 @@ fun FieldToolsScreen(
     onCRatingChange: (String) -> Unit,
     onDrawChange: (String) -> Unit
 ) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(
-            horizontal = OnboardSpacing.ScreenHorizontalPadding,
-            vertical = OnboardSpacing.ScreenVerticalPadding
-        ),
-        verticalArrangement = Arrangement.spacedBy(OnboardSpacing.SectionGap)
-    ) {
-        item {
-            Column {
-                Text(text = "Field & Bench Tools", style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    text = "Offline skill-transfer safety gates and deterministic electrical calculators.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+    var activeToolTab by rememberSaveable { mutableIntStateOf(0) }
+    val toolTabs = listOf("Gates", "Battery", "Power")
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        Text(
+            text = "Tools",
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.padding(
+                start = OnboardSpacing.ScreenHorizontalPadding,
+                end = OnboardSpacing.ScreenHorizontalPadding,
+                top = OnboardSpacing.ScreenVerticalPadding,
+                bottom = 6.dp
+            )
+        )
+
+        TabRow(selectedTabIndex = activeToolTab) {
+            toolTabs.forEachIndexed { index, label ->
+                Tab(
+                    selected = activeToolTab == index,
+                    onClick = { activeToolTab = index },
+                    text = { Text(label) }
                 )
             }
         }
 
-        // Sequential Safety Checklists
-        items(checklists, key = { it.id }) { checklist ->
-            val checkedIds = state.progress.fieldChecklistChecked[checklist.id].orEmpty()
-            val allDone = checklist.items.isNotEmpty() && checklist.items.all { it.id in checkedIds }
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
-            ) {
-                Column(
-                    modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        SafetyLevelBadge(level = checklist.safetyLevel)
-                        TextButton(onClick = { onResetChecklist(checklist.id) }) {
-                            Text("Reset")
-                        }
-                    }
-
-                    Text(text = checklist.title, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = checklist.description,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    Text(
-                        text = if (allDone) {
-                            "Gate Complete (${checkedIds.size}/${checklist.items.size}) — Ready to proceed safely."
-                        } else {
-                            "Progress: ${checkedIds.size}/${checklist.items.size} verified"
-                        },
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (allDone) OnboardColors.VerifiedEmerald else MaterialTheme.colorScheme.primary
-                    )
-
-                    HorizontalDivider()
-
-                    checklist.items.forEach { item ->
-                        val isChecked = item.id in checkedIds
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onToggleChecklistItem(checklist.id, item.id) }
-                                .padding(vertical = 4.dp),
-                            verticalAlignment = Alignment.Top,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Checkbox(
-                                checked = isChecked,
-                                onCheckedChange = { onToggleChecklistItem(checklist.id, item.id) }
-                            )
-                            Column {
-                                Text(text = item.text, style = MaterialTheme.typography.bodyMedium)
-                                Text(
-                                    text = item.verificationHint,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Battery Voltage Reference Calculator
-        item {
-            BatteryVoltageCalculatorCard(
+        when (activeToolTab) {
+            0 -> GatesToolPane(
+                checklists = checklists,
+                checkedMap = state.progress.fieldChecklistChecked,
+                onToggleItem = onToggleChecklistItem,
+                onReset = onResetChecklist
+            )
+            1 -> BatteryToolPane(
                 selectedChemistry = state.selectedChemistry,
                 selectedCellCount = state.selectedCellCount,
                 onSelectChemistry = onSelectChemistry,
                 onSelectCellCount = onSelectCellCount
             )
-        }
-
-        // Power & Current Headroom Estimator
-        item {
-            PowerBudgetCalculatorCard(
+            2 -> PowerToolPane(
                 capacityInput = state.capacityMahInput,
                 cRatingInput = state.cRatingInput,
                 drawInput = state.estimatedDrawAmpsInput,
@@ -168,7 +106,93 @@ fun FieldToolsScreen(
 }
 
 @Composable
-private fun BatteryVoltageCalculatorCard(
+private fun GatesToolPane(
+    checklists: List<FieldChecklist>,
+    checkedMap: Map<String, Set<String>>,
+    onToggleItem: (String, String) -> Unit,
+    onReset: (String) -> Unit
+) {
+    var selectedGateIdx by rememberSaveable { mutableIntStateOf(0) }
+    val activeChecklist = checklists.getOrNull(selectedGateIdx) ?: return
+    val checkedIds = checkedMap[activeChecklist.id].orEmpty()
+    val allDone = activeChecklist.items.isNotEmpty() && activeChecklist.items.all { it.id in checkedIds }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(OnboardSpacing.ScreenHorizontalPadding),
+        verticalArrangement = Arrangement.spacedBy(OnboardSpacing.ItemGap)
+    ) {
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    checklists.forEachIndexed { idx, gate ->
+                        val shortLabel = if (idx == 0) "Bench" else "Pre-Flight"
+                        FilterChip(
+                            selected = selectedGateIdx == idx,
+                            onClick = { selectedGateIdx = idx },
+                            label = { Text(shortLabel) }
+                        )
+                    }
+                }
+                TextButton(onClick = { onReset(activeChecklist.id) }) {
+                    Text("Reset")
+                }
+            }
+        }
+
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(text = activeChecklist.title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(
+                    text = if (allDone) "Ready" else "${checkedIds.size}/${activeChecklist.items.size}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (allDone) OnboardColors.VerifiedEmerald else MaterialTheme.colorScheme.primary
+                )
+            }
+        }
+
+        items(activeChecklist.items, key = { it.id }) { item ->
+            val checked = item.id in checkedIds
+            OutlinedCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onToggleItem(activeChecklist.id, item.id) },
+                shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                border = subtleBorder()
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Checkbox(
+                        checked = checked,
+                        onCheckedChange = { onToggleItem(activeChecklist.id, item.id) }
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(text = item.text, style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            text = item.verificationHint,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BatteryToolPane(
     selectedChemistry: BatteryChemistry,
     selectedCellCount: Int,
     onSelectChemistry: (BatteryChemistry) -> Unit,
@@ -176,16 +200,12 @@ private fun BatteryVoltageCalculatorCard(
 ) {
     val ref = SafetyCalculators.calculatePackVoltages(selectedChemistry, selectedCellCount)
 
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp)
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(OnboardSpacing.ScreenHorizontalPadding),
+        verticalArrangement = Arrangement.spacedBy(OnboardSpacing.SectionGap)
     ) {
-        Column(
-            modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Text(text = "Battery Voltage Reference", style = MaterialTheme.typography.titleMedium)
-
+        item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(BatteryChemistry.entries) { chem ->
                     FilterChip(
@@ -195,7 +215,9 @@ private fun BatteryVoltageCalculatorCard(
                     )
                 }
             }
+        }
 
+        item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items((SafetyCalculators.MIN_CELL_COUNT..SafetyCalculators.MAX_CELL_COUNT).toList()) { cells ->
                     FilterChip(
@@ -205,14 +227,33 @@ private fun BatteryVoltageCalculatorCard(
                     )
                 }
             }
+        }
 
-            if (ref != null) {
-                VoltageRow("Full Charge Max", "${ref.fullChargeV} V", "${ref.chemistry.fullChargeCellV} V/cell")
-                VoltageRow("Storage Target", "${ref.storageV} V", "${ref.chemistry.storageCellV} V/cell")
-                VoltageRow("Nominal Rating", "${ref.nominalV} V", "${ref.chemistry.nominalCellV} V/cell")
-                VoltageRow("Land Now Floor", "${ref.landNowV} V", "${ref.chemistry.landNowCellV} V/cell")
-                VoltageRow("Damage Threshold", "${ref.damageFloorV} V", "${ref.chemistry.damageFloorCellV} V/cell")
-                Spacer(modifier = Modifier.height(2.dp))
+        if (ref != null) {
+            item {
+                OutlinedCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                    border = subtleBorder()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        VoltageMetricRow("Full Max", "${ref.fullChargeV} V", "${ref.chemistry.fullChargeCellV} V/cell")
+                        HorizontalDivider()
+                        VoltageMetricRow("Storage", "${ref.storageV} V", "${ref.chemistry.storageCellV} V/cell")
+                        HorizontalDivider()
+                        VoltageMetricRow("Nominal", "${ref.nominalV} V", "${ref.chemistry.nominalCellV} V/cell")
+                        HorizontalDivider()
+                        VoltageMetricRow("Land Now", "${ref.landNowV} V", "${ref.chemistry.landNowCellV} V/cell")
+                        HorizontalDivider()
+                        VoltageMetricRow("Min Floor", "${ref.damageFloorV} V", "${ref.chemistry.damageFloorCellV} V/cell")
+                    }
+                }
+            }
+
+            item {
                 Text(
                     text = ref.chemistry.safetyNote,
                     style = MaterialTheme.typography.bodyMedium,
@@ -224,22 +265,22 @@ private fun BatteryVoltageCalculatorCard(
 }
 
 @Composable
-private fun VoltageRow(label: String, packValue: String, perCellValue: String) {
+private fun VoltageMetricRow(label: String, packValue: String, cellValue: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Text(text = label, style = MaterialTheme.typography.bodyMedium)
-        Text(
-            text = "$packValue ($perCellValue)",
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(text = cellValue, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(text = packValue, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        }
     }
 }
 
 @Composable
-private fun PowerBudgetCalculatorCard(
+private fun PowerToolPane(
     capacityInput: String,
     cRatingInput: String,
     drawInput: String,
@@ -256,21 +297,12 @@ private fun PowerBudgetCalculatorCard(
         null
     }
 
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp)
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(OnboardSpacing.ScreenHorizontalPadding),
+        verticalArrangement = Arrangement.spacedBy(OnboardSpacing.SectionGap)
     ) {
-        Column(
-            modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Text(text = "Power & Current Headroom Estimator", style = MaterialTheme.typography.titleMedium)
-            Text(
-                text = "Applies conservative 80% C-rating derating and 20% usable capacity reserve. Engineering estimate only — verify on real telemetry/wattmeter.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
+        item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -286,7 +318,7 @@ private fun PowerBudgetCalculatorCard(
                 OutlinedTextField(
                     value = cRatingInput,
                     onValueChange = onCRatingChange,
-                    label = { Text("C-Rating") },
+                    label = { Text("C") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.weight(1f)
@@ -294,38 +326,54 @@ private fun PowerBudgetCalculatorCard(
                 OutlinedTextField(
                     value = drawInput,
                     onValueChange = onDrawChange,
-                    label = { Text("Draw (A)") },
+                    label = { Text("Amps") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.weight(1f)
                 )
             }
+        }
 
-            if (estimate == null) {
+        if (estimate == null) {
+            item {
                 Text(
-                    text = "Enter valid values: 100-30000 mAh, 1-200 C, 0.1-500 A.",
+                    text = "Valid bounds: 100–30000 mAh · 1–200 C · 0.1–500 A",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error
                 )
-            } else {
+            }
+        } else {
+            item {
                 val statusColor = when (estimate.status) {
                     PowerHeadroomStatus.SAFE -> OnboardColors.VerifiedEmerald
                     PowerHeadroomStatus.CAUTION -> OnboardColors.CautionAmber
                     PowerHeadroomStatus.OVERLOAD -> OnboardColors.SafetyCritical
                 }
-                Text(
-                    text = estimate.status.label,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = statusColor
-                )
-                Text(
-                    text = "Conservative Continuous Limit (80% derated): ${estimate.safeContinuousAmps} A (Label max: ${estimate.theoreticalMaxAmps} A)",
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Text(
-                    text = "Load Utilization: ${estimate.utilizationPercent}% • Est. Flight Time (80% usable): ~${estimate.estimatedMinutesAt80PercentUsable} min",
-                    style = MaterialTheme.typography.bodyMedium
-                )
+
+                OutlinedCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                    border = subtleBorder()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = estimate.status.label,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = statusColor
+                        )
+                        HorizontalDivider()
+                        PowerMetricRow("Safe Continuous (80%)", "${estimate.safeContinuousAmps} A")
+                        PowerMetricRow("Label Max", "${estimate.theoreticalMaxAmps} A")
+                        PowerMetricRow("Load Utilization", "${estimate.utilizationPercent}%")
+                        PowerMetricRow("Est. Time (20% reserve)", "~${estimate.estimatedMinutesAt80PercentUsable} min")
+                    }
+                }
+            }
+
+            item {
                 Text(
                     text = estimate.guidance,
                     style = MaterialTheme.typography.bodyMedium,
@@ -333,5 +381,16 @@ private fun PowerBudgetCalculatorCard(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun PowerMetricRow(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(text = label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(text = value, style = MaterialTheme.typography.titleSmall)
     }
 }

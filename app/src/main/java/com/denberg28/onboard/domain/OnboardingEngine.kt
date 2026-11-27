@@ -82,16 +82,16 @@ object OnboardingEngine {
         return if (hasActivity) ModuleStatus.IN_PROGRESS else ModuleStatus.AVAILABLE
     }
 
-    fun missingPrerequisiteTitles(
+    fun missingPrerequisiteOrders(
         module: LearningModule,
         allModules: List<LearningModule>,
         progress: UserProgress
-    ): List<String> {
+    ): List<Int> {
         val moduleById = allModules.associateBy { it.id }
         return module.prerequisiteIds.mapNotNull { prereqId ->
             val prereq = moduleById[prereqId] ?: return@mapNotNull null
-            if (!isModuleMastered(prereq, progress)) prereq.title else null
-        }
+            if (!isModuleMastered(prereq, progress)) prereq.order else null
+        }.sorted()
     }
 
     // Targeted path filtering — Selected track always includes shared Core Club Path prerequisites

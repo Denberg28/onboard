@@ -1,6 +1,8 @@
 package com.denberg28.onboard.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,22 +13,26 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,8 +46,11 @@ import com.denberg28.onboard.model.SourceReference
 import com.denberg28.onboard.ui.theme.OnboardColors
 import com.denberg28.onboard.ui.theme.OnboardSpacing
 
-// UI — Reusable semantic pill badge
-// Used for safety level, module status, and verified reliability labels.
+// UI — Minimal hairline card border shared across screens
+@Composable
+fun subtleBorder(): BorderStroke = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+
+// UI — Compact semantic status pill
 @Composable
 fun StatusPill(
     text: String,
@@ -54,7 +63,7 @@ fun StatusPill(
         modifier = modifier
             .clip(RoundedCornerShape(999.dp))
             .background(containerColor)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+            .padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
@@ -63,7 +72,7 @@ fun StatusPill(
                 imageVector = icon,
                 contentDescription = null,
                 tint = contentColor,
-                modifier = Modifier.size(14.dp)
+                modifier = Modifier.size(13.dp)
             )
         }
         Text(
@@ -74,27 +83,39 @@ fun StatusPill(
     }
 }
 
+// UI — Safety criticality badge (by default only shown for Caution/Critical to reduce visual noise)
 @Composable
-fun SafetyLevelBadge(level: SafetyLevel, modifier: Modifier = Modifier) {
+fun SafetyLevelBadge(
+    level: SafetyLevel,
+    showStandard: Boolean = false,
+    modifier: Modifier = Modifier
+) {
+    if (level == SafetyLevel.STANDARD && !showStandard) return
     val dark = isSystemInDarkTheme()
-    val (bg, fg, icon) = when (level) {
+    val (label, bg, fg) = when (level) {
         SafetyLevel.CRITICAL -> Triple(
+            "Safety Critical",
             if (dark) OnboardColors.SafetyCriticalBgDark else OnboardColors.SafetyCriticalBgLight,
-            if (dark) Color(0xFFFCA5A5) else OnboardColors.SafetyCritical,
-            Icons.Default.Warning
+            if (dark) Color(0xFFFCA5A5) else OnboardColors.SafetyCritical
         )
         SafetyLevel.CAUTION -> Triple(
+            "Caution",
             if (dark) OnboardColors.CautionAmberBgDark else OnboardColors.CautionAmberBgLight,
-            if (dark) Color(0xFFFCD34D) else Color(0xFFB45309),
-            Icons.Default.Warning
+            if (dark) Color(0xFFFCD34D) else Color(0xFFB45309)
         )
         SafetyLevel.STANDARD -> Triple(
+            "Standard",
             MaterialTheme.colorScheme.surfaceVariant,
-            MaterialTheme.colorScheme.onSurfaceVariant,
-            Icons.Default.Info
+            MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
-    StatusPill(text = level.label, containerColor = bg, contentColor = fg, icon = icon, modifier = modifier)
+    StatusPill(
+        text = label,
+        containerColor = bg,
+        contentColor = fg,
+        icon = if (level == SafetyLevel.STANDARD) null else Icons.Default.Warning,
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -106,12 +127,7 @@ fun ModuleStatusBadge(status: ModuleStatus, modifier: Modifier = Modifier) {
             if (dark) Color(0xFF6EE7B7) else OnboardColors.VerifiedEmerald,
             Icons.Default.CheckCircle
         )
-        ModuleStatus.IN_PROGRESS -> Triple(
-            MaterialTheme.colorScheme.primaryContainer,
-            MaterialTheme.colorScheme.onPrimaryContainer,
-            Icons.Default.PlayArrow
-        )
-        ModuleStatus.AVAILABLE -> Triple(
+        ModuleStatus.IN_PROGRESS, ModuleStatus.AVAILABLE -> Triple(
             MaterialTheme.colorScheme.primaryContainer,
             MaterialTheme.colorScheme.onPrimaryContainer,
             Icons.Default.PlayArrow
@@ -125,42 +141,49 @@ fun ModuleStatusBadge(status: ModuleStatus, modifier: Modifier = Modifier) {
     StatusPill(text = status.label, containerColor = bg, contentColor = fg, icon = icon, modifier = modifier)
 }
 
-@Composable
-fun VerifiedDateBadge(lastReviewedDate: String, modifier: Modifier = Modifier) {
-    val dark = isSystemInDarkTheme()
-    StatusPill(
-        text = "Verified $lastReviewedDate",
-        containerColor = if (dark) OnboardColors.VerifiedEmeraldBgDark else OnboardColors.VerifiedEmeraldBgLight,
-        contentColor = if (dark) Color(0xFF6EE7B7) else OnboardColors.VerifiedEmerald,
-        icon = Icons.Default.Verified,
-        modifier = modifier
-    )
-}
-
-// UI — Lesson callout block (Safety Rule / Common Mistake / Club Field Tip)
+// UI — Minimal left-accented callout block (Safety / Mistake / Tip)
 @Composable
 fun LessonCalloutBox(kind: CalloutKind, text: String, modifier: Modifier = Modifier) {
     val dark = isSystemInDarkTheme()
-    val (bg, accent) = when (kind) {
-        CalloutKind.SAFETY -> (if (dark) OnboardColors.SafetyCriticalBgDark else OnboardColors.SafetyCriticalBgLight) to
-            (if (dark) Color(0xFFFCA5A5) else OnboardColors.SafetyCritical)
-        CalloutKind.COMMON_MISTAKE -> (if (dark) OnboardColors.CautionAmberBgDark else OnboardColors.CautionAmberBgLight) to
-            (if (dark) Color(0xFFFCD34D) else Color(0xFFB45309))
-        CalloutKind.FIELD_TIP -> MaterialTheme.colorScheme.primaryContainer to
-            MaterialTheme.colorScheme.onPrimaryContainer
+    val (bg, accent, shortTitle) = when (kind) {
+        CalloutKind.SAFETY -> Triple(
+            if (dark) OnboardColors.SafetyCriticalBgDark else OnboardColors.SafetyCriticalBgLight,
+            if (dark) Color(0xFFFCA5A5) else OnboardColors.SafetyCritical,
+            "SAFETY"
+        )
+        CalloutKind.COMMON_MISTAKE -> Triple(
+            if (dark) OnboardColors.CautionAmberBgDark else OnboardColors.CautionAmberBgLight,
+            if (dark) Color(0xFFFCD34D) else Color(0xFFB45309),
+            "WATCH OUT"
+        )
+        CalloutKind.FIELD_TIP -> Triple(
+            MaterialTheme.colorScheme.primaryContainer,
+            MaterialTheme.colorScheme.primary,
+            "TIP"
+        )
     }
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        color = bg
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(bg)
+            .padding(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        Box(
+            modifier = Modifier
+                .width(3.dp)
+                .height(36.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .background(accent)
+        )
+        Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = kind.label.uppercase(),
-                style = MaterialTheme.typography.labelMedium,
+                text = shortTitle,
+                style = MaterialTheme.typography.labelSmall,
                 color = accent
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = text,
                 style = MaterialTheme.typography.bodyMedium,
@@ -170,49 +193,68 @@ fun LessonCalloutBox(kind: CalloutKind, text: String, modifier: Modifier = Modif
     }
 }
 
-// UI — Authoritative source citations block for content reliability transparency
+// UI — Collapsible verified source provenance row (clean by default, expandable for full auditability)
 @Composable
 fun SourceProvenanceCard(
     lastReviewedDate: String,
     sources: List<SourceReference>,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)),
-        shape = RoundedCornerShape(12.dp)
+    var expanded by rememberSaveable(lastReviewedDate, sources.size) { mutableStateOf(false) }
+
+    OutlinedCard(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { expanded = !expanded },
+        shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+        border = subtleBorder()
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Verified,
+                        contentDescription = null,
+                        tint = OnboardColors.VerifiedEmerald,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Text(
+                        text = "Sources (${sources.size}) · Reviewed $lastReviewedDate",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
                 Icon(
-                    imageVector = Icons.Default.Verified,
-                    contentDescription = null,
-                    tint = OnboardColors.VerifiedEmerald,
-                    modifier = Modifier.size(16.dp)
-                )
-                Text(
-                    text = "Verified Reference Sources (Reviewed $lastReviewedDate)",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                    contentDescription = if (expanded) "Collapse sources" else "Expand sources",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp)
                 )
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            sources.forEach { source ->
-                Text(
-                    text = "• ${source.title} — ${source.publisher} [${source.referenceId}]",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(modifier = Modifier.height(4.dp))
+
+            if (expanded) {
+                Spacer(modifier = Modifier.height(8.dp))
+                sources.forEach { source ->
+                    Text(
+                        text = "• ${source.title} — ${source.publisher} [${source.referenceId}]",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
             }
         }
     }
 }
 
-// UI — Non-blocking persistence recovery notice banner
+// UI — Compact non-blocking recovery/status notice banner
 @Composable
 fun NoticeBanner(
     message: String,
@@ -226,9 +268,9 @@ fun NoticeBanner(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = OnboardSpacing.ScreenHorizontalPadding, vertical = 6.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(bg)
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -242,7 +284,7 @@ fun NoticeBanner(
                 modifier = Modifier.weight(1f)
             )
             TextButton(onClick = onDismiss) {
-                Text("Dismiss", color = fg)
+                Text("OK", color = fg)
             }
         }
     }

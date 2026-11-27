@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.update
 enum class MainTab(val label: String) {
     PATH("Path"),
     QA("Q&A"),
-    TOOLS("Field Tools"),
+    TOOLS("Tools"),
     CLUB("Club")
 }
 

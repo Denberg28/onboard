@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
@@ -47,12 +48,12 @@ import com.denberg28.onboard.ui.components.LessonCalloutBox
 import com.denberg28.onboard.ui.components.ModuleStatusBadge
 import com.denberg28.onboard.ui.components.SafetyLevelBadge
 import com.denberg28.onboard.ui.components.SourceProvenanceCard
-import com.denberg28.onboard.ui.components.VerifiedDateBadge
+import com.denberg28.onboard.ui.components.subtleBorder
 import com.denberg28.onboard.ui.theme.OnboardColors
 import com.denberg28.onboard.ui.theme.OnboardSpacing
 
-// UI — Module detail screen with 3 structured skill-transfer tabs
-// Tabs: Learn (verified instruction), Skill Transfer (bench/field checklist), Mastery Check (quiz).
+// UI — Minimalist Module Detail screen (Learn · Skills · Quiz)
+// Reduces instructional preamble while keeping complete verified content, checklists, and mastery checks.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ModuleDetailScreen(
@@ -69,14 +70,14 @@ fun ModuleDetailScreen(
 ) {
     var selectedTabIndex by rememberSaveable(module.id) { mutableIntStateOf(0) }
     val status = OnboardingEngine.getModuleStatus(module, allModules, progress)
-    val missingPrereqs = OnboardingEngine.missingPrerequisiteTitles(module, allModules, progress)
+    val missingPrereqSteps = OnboardingEngine.missingPrerequisiteOrders(module, allModules, progress)
     val modProg = progress.moduleProgress[module.id]
     val completedChecklistIds = modProg?.completedChecklistIds.orEmpty()
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Step ${module.order}: ${module.title}", maxLines = 1) },
+                title = { Text("Step ${module.order}", style = MaterialTheme.typography.titleMedium) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -84,6 +85,9 @@ fun ModuleDetailScreen(
                             contentDescription = "Back"
                         )
                     }
+                },
+                actions = {
+                    BoxStatusAction(status = status)
                 }
             )
         }
@@ -95,7 +99,7 @@ fun ModuleDetailScreen(
         ) {
             val tabs = listOf(
                 "Learn",
-                "Skills (${completedChecklistIds.size}/${module.skillTransferChecklist.size})",
+                "Skills ${completedChecklistIds.size}/${module.skillTransferChecklist.size}",
                 "Quiz"
             )
             TabRow(selectedTabIndex = selectedTabIndex) {
@@ -111,14 +115,14 @@ fun ModuleDetailScreen(
             when (selectedTabIndex) {
                 0 -> LearnTabContent(
                     module = module,
-                    status = status,
-                    missingPrereqs = missingPrereqs,
+                    isLocked = status == ModuleStatus.LOCKED,
+                    missingPrereqSteps = missingPrereqSteps,
                     onGoToSkills = { selectedTabIndex = 1 }
                 )
                 1 -> SkillTransferTabContent(
                     module = module,
                     isUnlocked = status != ModuleStatus.LOCKED,
-                    missingPrereqs = missingPrereqs,
+                    missingPrereqSteps = missingPrereqSteps,
                     completedIds = completedChecklistIds,
                     onToggle = onToggleChecklist,
                     onGoToQuiz = { selectedTabIndex = 2 }
@@ -126,7 +130,7 @@ fun ModuleDetailScreen(
                 2 -> MasteryQuizTabContent(
                     module = module,
                     isUnlocked = status != ModuleStatus.LOCKED,
-                    missingPrereqs = missingPrereqs,
+                    missingPrereqSteps = missingPrereqSteps,
                     alreadyPassed = modProg?.quizPassed == true,
                     bestScore = modProg?.bestQuizScorePercent ?: 0,
                     selections = quizSelections,
@@ -141,10 +145,17 @@ fun ModuleDetailScreen(
 }
 
 @Composable
+private fun BoxStatusAction(status: ModuleStatus) {
+    Row(modifier = Modifier.padding(end = 12.dp)) {
+        ModuleStatusBadge(status = status)
+    }
+}
+
+@Composable
 private fun LearnTabContent(
     module: LearningModule,
-    status: ModuleStatus,
-    missingPrereqs: List<String>,
+    isLocked: Boolean,
+    missingPrereqSteps: List<Int>,
     onGoToSkills: () -> Unit
 ) {
     LazyColumn(
@@ -154,66 +165,33 @@ private fun LearnTabContent(
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ModuleStatusBadge(status = status)
-                    SafetyLevelBadge(level = module.safetyLevel)
-                }
-                VerifiedDateBadge(lastReviewedDate = module.lastReviewedDate)
-                Text(
-                    text = module.title,
-                    style = MaterialTheme.typography.headlineSmall
-                )
-                Text(
-                    text = module.subtitle,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                if (status == ModuleStatus.LOCKED && missingPrereqs.isNotEmpty()) {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(
-                            text = "Read-ahead mode: Complete prerequisites (${missingPrereqs.joinToString(", ")}) before signing off Skills and Mastery Quiz.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(12.dp)
-                        )
-                    }
-                }
-            }
-        }
-
-        // Learning Objectives
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f))
-            ) {
-                Column(
-                    modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                Text(text = module.title, style = MaterialTheme.typography.headlineSmall)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Learning Objectives",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        text = "${module.estimatedMinutes} min",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    module.learningObjectives.forEach { obj ->
-                        Text(
-                            text = "• $obj",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    }
+                    SafetyLevelBadge(level = module.safetyLevel)
+                }
+                if (isLocked && missingPrereqSteps.isNotEmpty()) {
+                    Text(
+                        text = "Preview only · Complete Step ${missingPrereqSteps.joinToString(", ")} to unlock sign-off",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
             }
         }
 
         items(module.sections, key = { it.id }) { section ->
-            Card(
+            OutlinedCard(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
+                shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                border = subtleBorder()
             ) {
                 Column(
                     modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
@@ -247,7 +225,7 @@ private fun LearnTabContent(
                 onClick = onGoToSkills,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Next: Hands-On Skill Transfer Checklist")
+                Text("Skills Checklist")
             }
         }
     }
@@ -257,7 +235,7 @@ private fun LearnTabContent(
 private fun SkillTransferTabContent(
     module: LearningModule,
     isUnlocked: Boolean,
-    missingPrereqs: List<String>,
+    missingPrereqSteps: List<Int>,
     completedIds: Set<String>,
     onToggle: (String) -> Unit,
     onGoToQuiz: () -> Unit
@@ -267,39 +245,29 @@ private fun SkillTransferTabContent(
         contentPadding = PaddingValues(OnboardSpacing.ScreenHorizontalPadding),
         verticalArrangement = Arrangement.spacedBy(OnboardSpacing.ItemGap)
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (!isUnlocked && missingPrereqSteps.isNotEmpty()) {
+            item {
                 Text(
-                    text = "Hands-On Skill Transfer Verification",
-                    style = MaterialTheme.typography.titleLarge
+                    text = "Locked · Complete Step ${missingPrereqSteps.joinToString(", ")} first",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.error
                 )
-                Text(
-                    text = "Check off each physical bench or field task after demonstrating it safely. Full module mastery requires completing all checklist items AND passing the Mastery Quiz.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                if (!isUnlocked && missingPrereqs.isNotEmpty()) {
-                    Text(
-                        text = "Locked until prerequisites are mastered: ${missingPrereqs.joinToString(", ")}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
             }
         }
 
         items(module.skillTransferChecklist, key = { it.id }) { item ->
             val checked = item.id in completedIds
-            Card(
+            OutlinedCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(enabled = isUnlocked) { onToggle(item.id) },
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                border = subtleBorder()
             ) {
                 Row(
                     modifier = Modifier.padding(12.dp),
                     verticalAlignment = Alignment.Top,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Checkbox(
                         checked = checked,
@@ -309,7 +277,7 @@ private fun SkillTransferTabContent(
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(text = item.text, style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            text = "How to verify: ${item.verificationHint}",
+                            text = item.verificationHint,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -319,12 +287,12 @@ private fun SkillTransferTabContent(
         }
 
         item {
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Button(
                 onClick = onGoToQuiz,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Next: Take Mastery Check Quiz")
+                Text("Mastery Quiz")
             }
         }
     }
@@ -334,7 +302,7 @@ private fun SkillTransferTabContent(
 private fun MasteryQuizTabContent(
     module: LearningModule,
     isUnlocked: Boolean,
-    missingPrereqs: List<String>,
+    missingPrereqSteps: List<Int>,
     alreadyPassed: Boolean,
     bestScore: Int,
     selections: Map<String, Int>,
@@ -349,24 +317,29 @@ private fun MasteryQuizTabContent(
         verticalArrangement = Arrangement.spacedBy(OnboardSpacing.SectionGap)
     ) {
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
-                    text = "Mastery Verification Quiz",
-                    style = MaterialTheme.typography.titleLarge
+                    text = "Pass ≥ ${OnboardingEngine.MASTERY_PASS_PERCENT}%",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "Pass requirement: >= ${OnboardingEngine.MASTERY_PASS_PERCENT}% • Best recorded score: $bestScore%" +
-                        if (alreadyPassed) " (Passed)" else "",
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = if (alreadyPassed) "Passed · Best $bestScore%" else "Best $bestScore%",
+                    style = MaterialTheme.typography.labelMedium,
                     color = if (alreadyPassed) OnboardColors.VerifiedEmerald else MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                if (!isUnlocked && missingPrereqs.isNotEmpty()) {
-                    Text(
-                        text = "Locked until prerequisites are mastered: ${missingPrereqs.joinToString(", ")}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
+            }
+            if (!isUnlocked && missingPrereqSteps.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "Locked · Complete Step ${missingPrereqSteps.joinToString(", ")} first",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.error
+                )
             }
         }
 
@@ -381,42 +354,31 @@ private fun MasteryQuizTabContent(
                             MaterialTheme.colorScheme.errorContainer
                         }
                     ),
-                    shape = RoundedCornerShape(14.dp)
+                    shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = if (evaluation.passed) {
-                                "Passed! ${evaluation.correctCount}/${evaluation.totalCount} (${evaluation.scorePercent}%)"
-                            } else {
-                                "Score: ${evaluation.correctCount}/${evaluation.totalCount} (${evaluation.scorePercent}%) — Need >= ${evaluation.passThresholdPercent}%"
-                            },
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        Text(
-                            text = if (evaluation.passed) {
-                                "Review explanations below and ensure all Hands-On Skills are checked to unlock the next sequential module."
-                            } else {
-                                "Review the technical explanations below and retry once ready."
-                            },
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                    }
+                    Text(
+                        text = if (evaluation.passed) {
+                            "Passed · ${evaluation.correctCount}/${evaluation.totalCount} (${evaluation.scorePercent}%)"
+                        } else {
+                            "${evaluation.correctCount}/${evaluation.totalCount} (${evaluation.scorePercent}%) · Need ≥ ${evaluation.passThresholdPercent}%"
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding)
+                    )
                 }
             }
         }
 
         items(module.masteryQuiz, key = { it.id }) { question ->
             val selectedIdx = selections[question.id]
-            Card(
+            OutlinedCard(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
+                shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                border = subtleBorder()
             ) {
                 Column(
                     modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(text = question.prompt, style = MaterialTheme.typography.titleSmall)
 
@@ -446,7 +408,7 @@ private fun MasteryQuizTabContent(
                     if (evaluation != null) {
                         val isCorrect = selectedIdx == question.correctIndex
                         Text(
-                            text = if (isCorrect) "Correct" else "Expected: ${question.options[question.correctIndex]}",
+                            text = if (isCorrect) "Correct" else "Answer: ${question.options[question.correctIndex]}",
                             style = MaterialTheme.typography.labelMedium,
                             color = if (isCorrect) OnboardColors.VerifiedEmerald else MaterialTheme.colorScheme.error
                         )
@@ -468,7 +430,7 @@ private fun MasteryQuizTabContent(
                     enabled = isUnlocked && allAnswered,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(if (allAnswered) "Submit Mastery Check" else "Answer All Questions to Submit")
+                    Text("Submit")
                 }
             } else {
                 OutlinedButton(
@@ -476,7 +438,7 @@ private fun MasteryQuizTabContent(
                     enabled = isUnlocked,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Retake Quiz")
+                    Text("Retake")
                 }
             }
         }

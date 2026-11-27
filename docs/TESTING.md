@@ -39,15 +39,15 @@ Because no physical Android device or KVM emulator is attached in the cloud buil
    - Rotate screen to landscape and back; switch system Dark/Light theme and verify text contrast.
    - Force-stop the app (`adb shell am force-stop com.denberg28.onboard.debug`), relaunch, and verify mastered modules, bookmarks, and checklist states persisted cleanly.
 
-## 4. Recorded Verification Evidence (`0.1.0-rc.1`)
+## 4. Recorded Verification Evidence (`0.1.0-rc.2`)
 
 - **Date / Environment**: 2026-11-27 | Ubuntu 24.04 Linux x86_64 | OpenJDK 21.0.13 | Gradle Wrapper 8.8 | AGP 8.6.1 | Kotlin 2.0.21 | Android SDK 35 (`compileSdk=35`, `targetSdk=35`, `minSdk=26`)
 
 | Gate | Status | Evidence Label | Command / Observed Result |
 | --- | --- | --- | --- |
-| **Gate A — Source / Build** | **PASS** | build verified | `./gradlew lintDebug assembleDebug assembleRelease` -> `BUILD SUCCESSFUL`; `lintDebug`: 0 errors, 7 non-blocking advisory warnings (5 pinned Gradle deps, 1 targetSdk 35 vs 36, 1 legacy backup advisory); secret scan clean. |
-| **Gate B — Behavior & Content Reliability** | **PASS** | simulator/JVM tested | `./gradlew testDebugUnitTest` -> **13/13 tests passed** (`KnowledgeBaseIntegrityTest` 3/3, `OnboardingEngineTest` 4/4, `SafetyCalculatorsTest` 3/3, `ProgressStoreTest` 3/3); verified all 10 modules, 22 FAQs, 2 field checklists, acyclic DAG, provenance dates/sources, and 14/14 domain coverage. |
-| **Gate C — Regression & Persistence** | **PASS** | simulator/JVM tested | `ProgressStoreTest` 3/3 verified atomic JSON save/load round-trip, corrupt file `.corrupt.bak` recovery, and reset. |
-| **Gate D — Integration** | **PASS** | build verified | R8 release minification + resource shrinking (`:app:minifyReleaseWithR8`, `:app:shrinkReleaseRes`) succeeded with Kotlinx Serialization keep rules (`app-release-unsigned.apk` = 1.2 MB). |
-| **Gate E — Hardware / Device Validation** | **BLOCKED** (Device) / **N/A** (Propulsion HIL) | not tested | Propulsion/RF HIL is **N/A** (app does not control physical drones). On-device Android smoke test is **BLOCKED** (`adb devices` = empty in cloud VM). Blocks promotion to stable `0.1.0`; permits `0.1.0-rc.1` test candidate. |
-| **Gate F — Delivery** | **PASS** (Test Candidate) | build verified | Packaged `dist/onboard-0.1.0-rc.1-debug.apk` (17 MB, SHA-256 `0decc07376ffd060b72455cc2c838d2e071d48a6178581c1a62acaf7f7691b0f`) and `dist/onboard-0.1.0-rc.1-release-unsigned.apk` (1.2 MB, SHA-256 `c119570e731b649c987c7d9032ecc2868cc9bb089c4b1b5184b4eb56167e5561`). |
+| **Gate A — Source / Build** | **PASS** | build verified | `./gradlew lintDebug assembleDebug assembleRelease` -> `BUILD SUCCESSFUL`; `lintDebug`: **0 errors** (7 non-blocking advisory warnings: 5 pinned Gradle deps, 1 targetSdk 35 vs 36, 1 Compose optional Modifier parameter order); `DataExtractionRules` resolved; secret scan clean. |
+| **Gate B — Behavior & Content Reliability** | **PASS** | simulator/JVM tested | `./gradlew testDebugUnitTest` -> **13/13 tests passed** (`KnowledgeBaseIntegrityTest` 3/3, `OnboardingEngineTest` 4/4, `SafetyCalculatorsTest` 3/3, `ProgressStoreTest` 3/3); verified 10 modules, 22 FAQs, 2 checklists, acyclic DAG, provenance, and 14/14 domain coverage. |
+| **Gate C — Regression & Persistence** | **PASS** | simulator/JVM tested | `ProgressStoreTest` 3/3 verified atomic JSON save/load round-trip, corrupt file `.corrupt.bak` recovery, and reset; `OnboardingEngineTest` verified `missingPrerequisiteOrders`. |
+| **Gate D — Integration** | **PASS** | build verified | R8 release minification + resource shrinking succeeded (`app-release-unsigned.apk` = 1.2 MB). |
+| **Gate E — Hardware / Device Validation** | **BLOCKED** (Device) / **N/A** (Propulsion HIL) | not tested | Propulsion/RF HIL is **N/A** (app does not control physical drones). On-device Android smoke test is **BLOCKED** (`adb devices` = empty in cloud VM). Blocks stable `0.1.0`; permits `0.1.0-rc.2` prerelease test candidate. |
+| **Gate F — Delivery** | **PASS** (Test Candidate) | build verified | Packaged `dist/onboard-0.1.0-rc.2-debug.apk` (17 MB, SHA-256 `c30204fba8905cd61b62019c403c696462bf45d6cac139c0cb8cef18b8498ce7`) and `dist/onboard-0.1.0-rc.2-release-unsigned.apk` (1.2 MB, SHA-256 `9794eaf1cbbd3b2bb5a4c33ef22cfcae4a1ff1dec0e4288413c08470535f3f7c`). |

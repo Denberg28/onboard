@@ -1,18 +1,20 @@
 package com.denberg28.onboard.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -20,10 +22,13 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.denberg28.onboard.domain.ModuleStatus
 import com.denberg28.onboard.domain.OnboardingEngine
@@ -33,11 +38,11 @@ import com.denberg28.onboard.model.LearningTrack
 import com.denberg28.onboard.model.UserProgress
 import com.denberg28.onboard.ui.components.ModuleStatusBadge
 import com.denberg28.onboard.ui.components.SafetyLevelBadge
+import com.denberg28.onboard.ui.components.subtleBorder
 import com.denberg28.onboard.ui.theme.OnboardSpacing
 
-// UI — Sequential Onboarding Path screen
-// Displays targeted track selection, overall skill-transfer progress, next recommended step,
-// and the ordered prerequisite-gated module list.
+// UI — Minimalist Sequential Onboarding Path screen
+// Keeps visual hierarchy crisp: progress header, single continue CTA, track chips, and clean step cards.
 @Composable
 fun PathScreen(
     knowledgeBase: KnowledgeBase,
@@ -57,29 +62,37 @@ fun PathScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(OnboardSpacing.SectionGap)
     ) {
+        // Minimal header
         item {
-            Column {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
                     text = "Onboard",
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    text = "${knowledgeBase.clubName} • Offline Verified v${knowledgeBase.contentVersion}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = "${summary.masteredModules}/${summary.totalModules} mastered",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }
 
-        // UI — Onboarding readiness summary card
+        // Focused Next-Step card
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
             ) {
-                Column(modifier = Modifier.padding(OnboardSpacing.CardInnerPadding)) {
+                Column(
+                    modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -91,81 +104,57 @@ fun PathScreen(
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Text(
-                            text = "${summary.masteredModules}/${summary.totalModules} Mastered",
+                            text = "${summary.overallPercent}%",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     }
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = progress.selectedTrack.summary,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
                     LinearProgressIndicator(
                         progress = { summary.overallPercent / 100f },
                         modifier = Modifier.fillMaxWidth()
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "Hands-on skills verified: ${summary.completedChecklistItems}/${summary.totalChecklistItems}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
                     if (nextModule != null) {
-                        Spacer(modifier = Modifier.height(12.dp))
                         Button(
                             onClick = { onOpenModule(nextModule.id) },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Continue Step ${nextModule.order}: ${nextModule.title}")
+                            Text(
+                                text = "Step ${nextModule.order} · ${nextModule.title}",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }
             }
         }
 
-        // UI — Target discipline selector chips
+        // Track filter chips (no extra label needed)
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = "Target Learning Track",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(LearningTrack.entries) { track ->
-                        FilterChip(
-                            selected = progress.selectedTrack == track,
-                            onClick = { onSelectTrack(track) },
-                            label = { Text(track.displayName) }
-                        )
-                    }
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(LearningTrack.entries) { track ->
+                    FilterChip(
+                        selected = progress.selectedTrack == track,
+                        onClick = { onSelectTrack(track) },
+                        label = { Text(track.displayName) }
+                    )
                 }
             }
         }
 
-        item {
-            Text(
-                text = "Sequential Modules",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-        }
-
+        // Sequential step cards
         items(trackModules, key = { it.id }) { module ->
             val status = OnboardingEngine.getModuleStatus(module, knowledgeBase.modules, progress)
-            val missingPrereqs = OnboardingEngine.missingPrerequisiteTitles(module, knowledgeBase.modules, progress)
+            val missingPrereqNumbers = OnboardingEngine.missingPrerequisiteOrders(module, knowledgeBase.modules, progress)
             val modProg = progress.moduleProgress[module.id]
             val checklistDone = module.skillTransferChecklist.count {
                 it.id in (modProg?.completedChecklistIds.orEmpty())
             }
 
-            ModuleSequenceCard(
+            ModuleStepCard(
                 module = module,
                 status = status,
-                missingPrereqs = missingPrereqs,
+                missingPrereqNumbers = missingPrereqNumbers,
                 checklistDone = checklistDone,
                 bestScore = modProg?.bestQuizScorePercent ?: 0,
                 onClick = { onOpenModule(module.id) }
@@ -175,72 +164,87 @@ fun PathScreen(
 }
 
 @Composable
-private fun ModuleSequenceCard(
+private fun ModuleStepCard(
     module: LearningModule,
     status: ModuleStatus,
-    missingPrereqs: List<String>,
+    missingPrereqNumbers: List<Int>,
     checklistDone: Int,
     bestScore: Int,
     onClick: () -> Unit
 ) {
-    val cardAlpha = if (status == ModuleStatus.LOCKED) 0.72f else 1f
-    Card(
+    val locked = status == ModuleStatus.LOCKED
+    OutlinedCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = cardAlpha)
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+        border = subtleBorder(),
+        colors = CardDefaults.outlinedCardColors(
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = if (locked) 0.7f else 1f)
+        )
     ) {
-        Column(
+        Row(
             modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Top
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+            // Compact step number circle
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(
+                        if (locked) MaterialTheme.colorScheme.surfaceVariant
+                        else MaterialTheme.colorScheme.primaryContainer
+                    ),
+                contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Step ${module.order} • ${module.estimatedMinutes} min",
+                    text = module.order.toString().padStart(2, '0'),
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = if (locked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onPrimaryContainer
                 )
-                ModuleStatusBadge(status = status)
             }
 
-            Text(
-                text = module.title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Text(
-                text = module.subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                SafetyLevelBadge(level = module.safetyLevel)
-                Text(
-                    text = "Skills $checklistDone/${module.skillTransferChecklist.size} • Quiz $bestScore%",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = module.title,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f).padding(end = 8.dp)
+                    )
+                    ModuleStatusBadge(status = status)
+                }
 
-            if (status == ModuleStatus.LOCKED && missingPrereqs.isNotEmpty()) {
-                Text(
-                    text = "Complete first to unlock mastery: ${missingPrereqs.joinToString(", ")}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "${module.estimatedMinutes}m · $checklistDone/${module.skillTransferChecklist.size} skills · $bestScore%",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    SafetyLevelBadge(level = module.safetyLevel)
+                }
+
+                if (locked && missingPrereqNumbers.isNotEmpty()) {
+                    Text(
+                        text = "Requires Step ${missingPrereqNumbers.joinToString(", ")}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }
