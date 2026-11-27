@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI — Base Android window theme
+     Compose renders all app surfaces; this theme eliminates the default XML action bar. -->
+<resources>
+    <style name="Theme.Onboard" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

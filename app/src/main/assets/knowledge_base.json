@@ -1,0 +1,1798 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "lastReviewedDate": "2026-11-27",
+  "clubName": "Drone Club Onboarding",
+  "modules": [
+    {
+      "id": "mod-01-club-safety-foundations",
+      "order": 1,
+      "title": "Club Safety, Airspace & Drone Fundamentals",
+      "subtitle": "Non-negotiable bench/field rules, how multirotors fly, and offline field habits",
+      "track": "ALL_NEW_MEMBERS",
+      "stage": "FIRST_DAY",
+      "safetyLevel": "CRITICAL",
+      "estimatedMinutes": 8,
+      "prerequisiteIds": [],
+      "topics": ["DRONE", "PROPELLER", "ANDROID"],
+      "learningObjectives": [
+        "Apply the club's Props-Off bench rule and active pilot callouts before powering any aircraft.",
+        "Explain how opposing CW and CCW rotors cancel yaw torque and produce pitch, roll, yaw, and thrust.",
+        "Follow Visual Line of Sight (VLOS), spotter duties, and offline Android reference workflows at the field."
+      ],
+      "sections": [
+        {
+          "id": "m1-s1",
+          "heading": "Non-Negotiable Club Safety Rules",
+          "body": "Spinning drone propellers behave like unshielded high-RPM blades and can cause severe lacerations even on small 3-inch craft. Club safety depends on predictable habits rather than last-second reflexes.",
+          "keyPoints": [
+            "PROPS OFF ON THE BENCH: Never plug a flight battery into a drone with propellers installed indoors or on a workbench.",
+            "Call out 'Plugged in', 'Arming', 'Landing', and 'Disarmed' clearly when sharing a flight line.",
+            "Stay behind the safety line; never fly over people, parked vehicles, or active pits.",
+            "Use a dedicated visual spotter whenever flying FPV goggles so airspace remains monitored in VLOS."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "If you need to test motors, receiver channels, or Betaflight/INAV/ArduPilot settings on a bench, physically remove all propellers first — never rely on a software disarm switch alone."
+        },
+        {
+          "id": "m1-s2",
+          "heading": "How a Multirotor Flies",
+          "body": "A standard quadcopter uses two clockwise (CW) and two counter-clockwise (CCW) motors arranged diagonally. Equal lift across all four rotors holds altitude while opposing motor torque cancels unwanted spin.",
+          "keyPoints": [
+            "Throttle increases all four motors together to climb or hover.",
+            "Roll tilts left/right by increasing thrust on one side and decreasing the opposite side.",
+            "Pitch tilts nose down/up by changing front vs rear motor thrust.",
+            "Yaw rotates left/right by speeding up one diagonal CW/CCW pair and slowing the other."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "Spend 5 to 10 hours in a flight simulator using your real radio transmitter before your first real Acro flight. Muscle memory for cutting throttle and disarming saves airframes."
+        },
+        {
+          "id": "m1-s3",
+          "heading": "Offline Android Companion Workflow",
+          "body": "Flying fields often have weak or zero cellular reception. Treat your Android phone as an offline reference, checklist, and telemetry companion rather than relying on cloud tutorials mid-session.",
+          "keyPoints": [
+            "Keep Onboard checklists, voltage tables, and firmware pinouts available offline before leaving for the field.",
+            "Enable Do Not Disturb during bench config or GCS use so notifications do not interrupt safety checks.",
+            "Keep flight-field battery calculators and emergency contacts accessible without internet access."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "Using a charge-only USB cable when connecting an Android device or laptop to a flight controller causes silent connection failures; always carry a verified data-capable USB cable."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m1-c1",
+          "text": "Identify the flight line, pit area, and battery charging zone at the club field.",
+          "verificationHint": "Walk the boundary with a club safety officer or senior member on your first visit."
+        },
+        {
+          "id": "m1-c2",
+          "text": "Demonstrate removing all propellers before connecting a battery on a club workbench.",
+          "verificationHint": "Confirm all prop nuts and blades are physically set aside before power-up."
+        },
+        {
+          "id": "m1-c3",
+          "text": "Practice the four standard verbal callouts (Plugged in, Arming, Landing, Disarmed) with a spotter.",
+          "verificationHint": "Spotter should confirm clear airspace before you flip the arm switch."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m1-q1",
+          "prompt": "You need to plug in a LiPo battery on the club workbench to check receiver stick inputs in Betaflight. What must you do first?",
+          "options": [
+            "Leave propellers on but keep the radio arm switch in Disarm",
+            "Physically remove all propellers before connecting the battery",
+            "Hold the drone down firmly with one hand while plugging in",
+            "Lower throttle trim to minimum and proceed with props mounted"
+          ],
+          "correctIndex": 1,
+          "explanation": "Software states, ESC bugs, or accidental motor tab sliders can spin motors unexpectedly. Physically removing all propellers is the only reliable bench safety barrier."
+        },
+        {
+          "id": "m1-q2",
+          "prompt": "How does a quadcopter rotate around the yaw axis (turn nose left or right)?",
+          "options": [
+            "By tilting the flight controller physically with a servo",
+            "By speeding up one diagonal pair of same-direction motors and slowing the opposing diagonal pair",
+            "By increasing throttle equally on all four motors",
+            "By reversing two motors mid-flight"
+          ],
+          "correctIndex": 1,
+          "explanation": "Opposing CW and CCW diagonal pairs generate opposite reaction torque. Unbalancing the two diagonal pairs produces net yaw torque while maintaining overall lift."
+        },
+        {
+          "id": "m1-q3",
+          "prompt": "Why is a visual spotter required when flying FPV goggles at the club?",
+          "options": [
+            "To adjust PID gains while you fly",
+            "To maintain Visual Line of Sight (VLOS) and warn of manned aircraft, people, or obstacles",
+            "Because FPV goggles cannot display battery voltage",
+            "To hold the battery charger"
+          ],
+          "correctIndex": 1,
+          "explanation": "Goggles restrict peripheral awareness. A spotter maintains VLOS and alerts the pilot immediately if people, animals, or aircraft enter the area."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "FAA Recreational Flyers & Safety Guidelines",
+          "publisher": "Federal Aviation Administration",
+          "referenceId": "FAA-44809-VLOS"
+        },
+        {
+          "title": "Club Standard Operating Procedures — Flight Line & Bench Safety",
+          "publisher": "Drone Club Safety Committee",
+          "referenceId": "CLUB-SOP-01"
+        }
+      ]
+    },
+    {
+      "id": "mod-02-frame-motors-props",
+      "order": 2,
+      "title": "Frame, Motors & Propellers",
+      "subtitle": "Airframe assembly, carbon conductivity, motor KV matching, and prop geometry",
+      "track": "ALL_NEW_MEMBERS",
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CRITICAL",
+      "estimatedMinutes": 10,
+      "prerequisiteIds": ["mod-01-club-safety-foundations"],
+      "topics": ["FRAME", "MOTOR", "PROPELLER"],
+      "learningObjectives": [
+        "Prevent electrical shorts caused by conductive carbon fiber frames and oversized motor screws.",
+        "Match brushless motor stator size and KV rating appropriately to battery cell count (4S vs 6S).",
+        "Install CW and CCW propellers in the exact orientation required by props-in or props-out setup."
+      ],
+      "sections": [
+        {
+          "id": "m2-s1",
+          "heading": "Carbon Fiber Frames & Mechanical Integrity",
+          "body": "Most club multirotor frames use woven carbon fiber for high stiffness-to-weight ratio. Carbon fiber is electrically conductive, and loose fasteners introduce vibrations that degrade gyro performance.",
+          "keyPoints": [
+            "Never allow bare ESC pads, battery leads, or antenna shields to touch raw carbon fiber.",
+            "Verify frame stack mounting pattern (commonly 30.5x30.5 mm or 20x20 mm) and propeller tip clearance before purchasing parts.",
+            "Use medium-strength threadlocker (blue Loctite 242/243) on metal-to-metal motor and frame screws only; never apply liquid threadlocker to plastic parts."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "Pressing a flight controller directly against carbon fiber without silicone grommets or standoffs can short solder joints and transmit frame resonance straight into the gyro."
+        },
+        {
+          "id": "m2-s2",
+          "heading": "Brushless Motors: Stator Size, KV & Screw Safety",
+          "body": "Motor size is specified as XXYY (for example 2207 = 22 mm stator diameter, 7 mm stator height). KV denotes approximate unloaded RPM per volt applied and must match your battery cell count.",
+          "keyPoints": [
+            "Higher voltage (6S) requires lower KV (~1700-1950 KV on a 5-inch quad) than 4S (~2300-2700 KV) to target safe tip speeds and thermal limits.",
+            "Always inspect motor mounting screw length through the arm before tightening; screws touching copper stator windings short the motor phase and can destroy the ESC.",
+            "Check for smooth bell rotation, intact magnets, and zero shaft play after any crash."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "After installing motors, visually verify gap clearance beneath the stator windings and test continuity between each motor wire and the carbon frame before powering up."
+        },
+        {
+          "id": "m2-s3",
+          "heading": "Propeller Pitch, Orientation & Torque",
+          "body": "Propellers are labeled by diameter, pitch, and blade count (for example 51433 = 5.1 inch diameter, 4.3 inch pitch, 3 blades). Higher pitch increases top-end thrust and amp draw.",
+          "keyPoints": [
+            "The raised leading edge of a blade always faces the direction the motor spins so air is pushed downward.",
+            "Match propeller placement strictly to your firmware's motor direction layout (Props-In vs Props-Out).",
+            "Tighten Nyloc prop nuts firmly against the hub so blades cannot slip under rapid throttle reversals, without stripping the aluminum shaft."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "Mounting even one propeller upside down or on the wrong corner causes an immediate violent flip on arming/takeoff."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m2-c1",
+          "text": "Check motor screw clearance beneath all four stator windings on a real airframe.",
+          "verificationHint": "Look sideways into the motor base with a flashlight; screws must stop flush with the baseplate."
+        },
+        {
+          "id": "m2-c2",
+          "text": "Correctly identify CW vs CCW propellers by leading-edge angle without relying on printed labels alone.",
+          "verificationHint": "Hold the prop upright: the higher edge leads into the direction of rotation."
+        },
+        {
+          "id": "m2-c3",
+          "text": "Inspect a frame for loose standoffs, cracked arms, and carbon-to-solder clearance.",
+          "verificationHint": "Gently twist each arm and verify stack grommets isolate PCBs from carbon."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m2-q1",
+          "prompt": "What happens if a motor mounting screw is 2 mm too long and presses into the copper stator windings?",
+          "options": [
+            "It improves cooling by grounding the motor to the frame",
+            "It shorts the motor phase windings to the conductive carbon frame and can burn the motor and ESC",
+            "It slightly lowers KV with no electrical risk",
+            "It only affects GPS compass calibration"
+          ],
+          "correctIndex": 1,
+          "explanation": "Motor screws that pierce winding enamel create a phase-to-frame short circuit, instantly destroying ESC MOSFETs or motor coils on power-up."
+        },
+        {
+          "id": "m2-q2",
+          "prompt": "You are building a 5-inch freestyle quad powered by a 6S LiPo battery. Which motor KV range is appropriate?",
+          "options": [
+            "2600-2800 KV",
+            "1700-1950 KV",
+            "4500-5000 KV",
+            "KV does not depend on cell count"
+          ],
+          "correctIndex": 1,
+          "explanation": "6S supplies ~50% higher voltage than 4S. Lower KV (~1700-1950 KV) keeps RPM, current draw, and heat in a safe efficient band."
+        },
+        {
+          "id": "m2-q3",
+          "prompt": "How can you reliably tell which direction a propeller is designed to spin?",
+          "options": [
+            "By the color of the plastic",
+            "The raised (higher) leading edge of the blade moves forward into the direction of rotation to push air downward",
+            "All propellers spin clockwise unless flipped upside down",
+            "By counting the number of blades"
+          ],
+          "correctIndex": 1,
+          "explanation": "Blade pitch pushes air down only when the high leading edge cuts into the air in the spin direction. Flipping a prop upside down does not convert CW to CCW."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Multirotor Frame, Motor KV & Propeller Engineering Reference",
+          "publisher": "Oscar Liang Technical Guides",
+          "referenceId": "OL-HW-MOTORS-2025"
+        },
+        {
+          "title": "Betaflight Motor & Propeller Direction Setup",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-MOTORS"
+        }
+      ]
+    },
+    {
+      "id": "mod-03-battery-safety",
+      "order": 3,
+      "title": "LiPo & Li-Ion Battery Mastery",
+      "subtitle": "Cell chemistry limits, safe charging, storage voltage, and fire prevention",
+      "track": "ALL_NEW_MEMBERS",
+      "stage": "FIRST_DAY",
+      "safetyLevel": "CRITICAL",
+      "estimatedMinutes": 10,
+      "prerequisiteIds": ["mod-01-club-safety-foundations"],
+      "topics": ["BATTERY", "POWER_MANAGEMENT"],
+      "learningObjectives": [
+        "Recall exact safe voltage limits for standard LiPo, LiHV, and Li-Ion packs.",
+        "Charge packs safely at 1C using balance mode and recognize parallel-charging hazards.",
+        "Identify damaged, puffed, or over-discharged cells and follow club fire-safe storage rules."
+      ],
+      "sections": [
+        {
+          "id": "m3-s1",
+          "heading": "Exact Per-Cell Voltage Limits",
+          "body": "Lithium batteries store high energy density and degrade rapidly or ignite if overcharged or over-discharged. Always monitor per-cell voltage rather than relying solely on total pack voltage.",
+          "keyPoints": [
+            "Standard LiPo: 4.20V max charge | 3.80-3.85V storage | 3.50V land-now under load | <3.00V permanent cell damage.",
+            "LiHV: 4.35V max ONLY if explicitly labeled LiHV; never charge a standard LiPo in LiHV mode.",
+            "Li-Ion (18650/21700): 4.20V max | ~3.75V storage | can safely discharge down to ~3.00V under light cruise load, but supports much lower continuous amps than LiPo."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "Never leave LiPo batteries fully charged (4.20V/cell) for days. Return unused packs to 3.80-3.85V/cell storage voltage within 24 hours to prevent swelling and fire risk."
+        },
+        {
+          "id": "m3-s2",
+          "heading": "Charging Rates, Balance Leads & Parallel Risks",
+          "body": "Always use a dedicated balance charger set to the exact chemistry and cell count. Charging at 1C (for example 1.3A for a 1300 mAh pack) maximizes pack lifespan and safety.",
+          "keyPoints": [
+            "Plug in both the main XT60/XT30 lead and the JST-XH balance lead every time you charge.",
+            "Never charge unattended, on flammable surfaces, or inside a vehicle.",
+            "Parallel charging requires identical cell counts AND starting voltages within 0.05-0.10V per cell; mismatched packs dump dangerous surge currents into each other."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "Forgetting to verify the charger's cell count or plugging a 4S balance plug misaligned can short adjacent pins and melt the balance harness instantly."
+        },
+        {
+          "id": "m3-s3",
+          "heading": "Inspection, Internal Resistance & Damaged Packs",
+          "body": "Inspect every pack before charging and after every hard crash. Internal resistance (IR) measured by smart chargers reveals aging cells before they fail mid-air.",
+          "keyPoints": [
+            "Retire packs that are visibly punctured, crushed, leaking sweet-smelling electrolyte, or heavily puffed.",
+            "Place suspect or hot packs outdoors on concrete/sand in a fireproof container — never inside a backpack or dorm/club cabinet.",
+            "Store all healthy club batteries at storage voltage inside vented fire-resistant containers (Bat-Safe or steel ammo box with gasket removed)."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "Use Onboard's Field Tools -> Battery Voltage Reference Calculator to double-check pack voltage targets for 1S through 6S packs on the spot."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m3-c1",
+          "text": "Verify a pack's individual cell voltages on a cell checker and confirm cell delta is under 0.05V.",
+          "verificationHint": "Plug the JST-XH balance lead with black ground wire aligned to the negative (-) pin."
+        },
+        {
+          "id": "m3-c2",
+          "text": "Configure a balance charger correctly for a 1C balance charge and a 3.85V/cell storage cycle.",
+          "verificationHint": "Double-check chemistry (LiPo vs LiHV), cell count (S), and amperage (mAh / 1000) before starting."
+        },
+        {
+          "id": "m3-c3",
+          "text": "Locate the club's fire-safe battery storage box and emergency sand bucket / LiPo containment zone.",
+          "verificationHint": "Know where to place a smoking or physically damaged pack immediately."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m3-q1",
+          "prompt": "What is the correct safe storage voltage per cell for a standard LiPo pack?",
+          "options": [
+            "4.20V per cell",
+            "3.80V to 3.85V per cell",
+            "3.20V per cell",
+            "2.80V per cell"
+          ],
+          "correctIndex": 1,
+          "explanation": "3.80-3.85V per cell is chemically stable for storage. Leaving packs at 4.20V causes internal gas buildup (puffing) and raises fire risk; below 3.0V causes irreversible cell damage."
+        },
+        {
+          "id": "m3-q2",
+          "prompt": "What is a safe 1C charging current for a 1500 mAh 6S LiPo battery?",
+          "options": [
+            "15.0 A",
+            "1.5 A",
+            "6.0 A",
+            "0.15 A"
+          ],
+          "correctIndex": 1,
+          "explanation": "1C equals pack capacity in Amp-hours: 1500 mAh = 1.5 Ah, so 1C = 1.5 A."
+        },
+        {
+          "id": "m3-q3",
+          "prompt": "Why is parallel charging two 4S packs at 3.60V/cell and 4.15V/cell dangerous?",
+          "options": [
+            "The charger will automatically discharge both to 0V",
+            "The fuller pack dumps an uncontrolled high-current surge directly into the depleted pack, risking fire",
+            "It only slows down charging time slightly",
+            "Parallel boards block current between packs"
+          ],
+          "correctIndex": 1,
+          "explanation": "Parallel boards wire packs directly together. Large voltage deltas (>0.1V/cell) cause massive unregulated rush current between packs, overheating traces and cells."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Lithium Polymer Battery Safety & Storage Standards",
+          "publisher": "Battery University / Club Safety SOP",
+          "referenceId": "BU-808-LIPO"
+        },
+        {
+          "title": "LiPo vs Li-Ion Battery Engineering Guide",
+          "publisher": "Oscar Liang Technical Guides",
+          "referenceId": "OL-BATT-2025"
+        }
+      ]
+    },
+    {
+      "id": "mod-04-power-management-esc",
+      "order": 4,
+      "title": "Power Management & ESC Architecture",
+      "subtitle": "Polarity protection, BEC voltage rails, smoke stoppers, and DShot ESC protocols",
+      "track": "ALL_NEW_MEMBERS",
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CRITICAL",
+      "estimatedMinutes": 11,
+      "prerequisiteIds": ["mod-02-frame-motors-props", "mod-03-battery-safety"],
+      "topics": ["POWER_MANAGEMENT", "ESC"],
+      "learningObjectives": [
+        "Verify XT60/XT30 polarity, low-ESR capacitor placement, and regulated BEC voltage rails before power-up.",
+        "Use a current-limiting smoke stopper properly and recognize what it can and cannot protect.",
+        "Configure modern digital ESC protocols (DShot300/600, Bidirectional DShot) and safely reverse motor direction."
+      ],
+      "sections": [
+        {
+          "id": "m4-s1",
+          "heading": "Power Distribution, BEC Rails & Capacitors",
+          "body": "Drone electronics combine high-current battery rails (VBAT) with sensitive low-voltage logic rails (5V, 9V/10V, 3.3V). Connecting a 5V receiver or GPS to VBAT destroys it instantaneously.",
+          "keyPoints": [
+            "Always verify red (+ / positive) and black (- / ground) XT60/XT30 polarity with a multimeter before soldering.",
+            "Install a low-ESR electrolytic capacitor (commonly 35V 470uF-1000uF for 6S) across the main ESC battery pads with exact polarity to absorb voltage spikes.",
+            "Verify the total current draw of peripherals (GPS, receiver, servos, VTX) stays below each BEC regulator's continuous amp rating."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "Electrolytic capacitors are polarized: the striped side is negative (-). Soldering a capacitor backwards causes it to overheat and violently vent on power-up."
+        },
+        {
+          "id": "m4-s2",
+          "heading": "The Smoke Stopper Mandatory First-Power Gate",
+          "body": "A smoke stopper (eFuse or polyfuse current limiter) sits inline between your battery and drone during the first plug-in after building or repairing.",
+          "keyPoints": [
+            "Always test with a multimeter in continuity mode across XT60 positive and negative first (brief beep from capacitor charging is normal; continuous dead short is a fault).",
+            "Plug in via a 1A-2A smoke stopper with PROPS OFF before ever connecting a bare battery.",
+            "A smoke stopper catches dead shorts on VBAT, but does NOT prevent damage from wiring a 5V peripheral onto a 9V/VBAT pad or reverse-polarity battery plugs."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "Trying to spin motors at high throttle through a smoke stopper trips the current limiter immediately. Remove the smoke stopper only after bench idle power-up passes cleanly."
+        },
+        {
+          "id": "m4-s3",
+          "heading": "ESC Firmware & Digital Protocols (DShot)",
+          "body": "Electronic Speed Controllers (4-in-1 or individual) convert DC battery power into 3-phase switched drive for brushless motors. Common firmware families include BLHeli_S / Bluejay, BLHeli_32, and AM32.",
+          "keyPoints": [
+            "DShot300 and DShot600 are digital protocols with CRC checksums and require NO throttle-range calibration.",
+            "Bidirectional DShot sends real-time motor RPM telemetry back to the flight controller, enabling dynamic RPM notch filtering.",
+            "Motor spin direction can be reversed either cleanly in ESC/FC software (ESC Configurator / Betaflight) or by swapping any two of the three motor phase wires."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "For 4kHz PID loops, DShot300 is often more noise-immune than DShot600 while providing identical practical latency."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m4-c1",
+          "text": "Perform a multimeter continuity check across main battery leads before first plug-in.",
+          "verificationHint": "Resistance should climb steadily as the capacitor charges rather than staying near 0 ohms."
+        },
+        {
+          "id": "m4-c2",
+          "text": "Power a props-off test quad through a smoke stopper and verify clean green status LED + 5 ESC startup beeps.",
+          "verificationHint": "First 3 rising tones = ESC powered; final 2 tones = valid FC throttle signal detected."
+        },
+        {
+          "id": "m4-c3",
+          "text": "Confirm ESC protocol (DShot300/600) and verify each motor spins in the configured direction with props removed.",
+          "verificationHint": "Lightly touch a piece of tape on the motor bell to see spin direction clearly."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m4-q1",
+          "prompt": "Why do builders solder a low-ESR electrolytic capacitor across the main ESC battery pads?",
+          "options": [
+            "To increase battery flight time by 20%",
+            "To suppress high-voltage switching spikes and electrical noise that damage electronics and corrupt gyro/video signals",
+            "To convert 6S voltage down to 5V",
+            "To replace the need for a battery balance lead"
+          ],
+          "correctIndex": 1,
+          "explanation": "Active braking and rapid ESC switching generate sharp voltage spikes above pack voltage. A low-ESR capacitor absorbs spikes and protects MOSFETs, regulators, and video feeds."
+        },
+        {
+          "id": "m4-q2",
+          "prompt": "Which statement about a smoke stopper is TRUE?",
+          "options": [
+            "It lets you safely fly with a shorted frame",
+            "It limits current to catch VBAT shorts during first power-up, but cannot protect a 5V component wired to VBAT",
+            "It automatically fixes reversed XT60 polarity",
+            "It must stay connected during flight"
+          ],
+          "correctIndex": 1,
+          "explanation": "A smoke stopper trips on excessive current draw (usually 1A-2A). A 5V chip receiving 25V can still die below the trip threshold, so always verify wiring with a multimeter first."
+        },
+        {
+          "id": "m4-q3",
+          "prompt": "What is a major advantage of Bidirectional DShot over analog PWM/OneShot ESC protocols?",
+          "options": [
+            "It requires manual throttle-range calibration before every flight",
+            "It transmits digital commands with error checking and returns real-time motor RPM data for dynamic notch filtering",
+            "It eliminates the need for 3-phase motor wires",
+            "It doubles battery voltage"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bidirectional DShot uses digital frames with CRC integrity checks and reports motor eRPM back to the FC so gyro noise filters track exact motor harmonics."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Betaflight Bidirectional DShot & RPM Filtering Documentation",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-DSHOT"
+        },
+        {
+          "title": "ESC Firmware & Smoke Stopper Bench Safety Reference",
+          "publisher": "Drone Club Electronics Handbook",
+          "referenceId": "CLUB-ELEC-04"
+        }
+      ]
+    },
+    {
+      "id": "mod-05-flight-controller-wiring",
+      "order": 5,
+      "title": "Flight Controller, Sensors & Bench Integration",
+      "subtitle": "FC anatomy, UART TX/RX rules, I2C compass isolation, and clean wiring",
+      "track": "ALL_NEW_MEMBERS",
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CAUTION",
+      "estimatedMinutes": 10,
+      "prerequisiteIds": ["mod-04-power-management-esc"],
+      "topics": ["FLIGHT_CONTROLLER", "POWER_MANAGEMENT"],
+      "learningObjectives": [
+        "Explain the role of the MCU, gyro/IMU, barometer, OSD, UARTs, and I2C buses on a flight controller.",
+        "Wire serial peripherals correctly using TX-to-RX crossover and verify I2C SDA-to-SDA / SCL-to-SCL rules.",
+        "Isolate sensitive sensors (gyro and magnetometer) from frame vibration and high-current magnetic interference."
+      ],
+      "sections": [
+        {
+          "id": "m5-s1",
+          "heading": "Flight Controller Anatomy & Soft Mounting",
+          "body": "The Flight Controller (FC) is the drone's real-time control computer. Its Microcontroller (STM32 F4/F7/H7) reads IMU gyro/accelerometer samples thousands of times per second and commands the ESCs.",
+          "keyPoints": [
+            "Mount the FC on silicone grommets with clearance above and below so standoffs or wires never bridge vibrations to the board.",
+            "Note the printed forward arrow on the PCB; if rotated for cleaner USB access, you MUST configure the exact board yaw/roll/pitch offset in firmware.",
+            "Never tighten stack locknuts so hard that silicone grommets crush flat."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "Rotating an FC 90 or 180 degrees during assembly without updating Board Alignment in firmware guarantees an immediate uncontrolled flip on takeoff."
+        },
+        {
+          "id": "m5-s2",
+          "heading": "UART Serial vs I2C Wiring Rules",
+          "body": "Peripherals such as ELRS/Crossfire receivers, GPS modules, VTX SmartAudio/MSP, and telemetry radios communicate over numbered hardware UARTs or shared I2C buses.",
+          "keyPoints": [
+            "UART Rule: Always cross Transmit to Receive (Peripheral TX -> FC RX, Peripheral RX -> FC TX) on the same numbered UART (e.g., TX2/RX2).",
+            "I2C Rule (Compass / External Barometer): Do NOT cross lines — connect SDA to SDA and SCL to SCL.",
+            "Power each peripheral from the voltage pad specified in its datasheet (commonly 5V or 4V5 for receiver/GPS, 9V-10V or VBAT for digital/analog VTX)."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "Wiring a GPS and receiver to a '4V5' pad lets them power up over USB during bench configuration without needing a LiPo battery connected."
+        },
+        {
+          "id": "m5-s3",
+          "heading": "Sensor Placement & EMI Hygiene",
+          "body": "High-current battery wires generate strong magnetic fields whenever throttle increases, corrupting nearby compass readings and degrading GPS lock.",
+          "keyPoints": [
+            "Mount GPS/compass modules on a mast or rear tail well away from ESC power leads, VTX antennas, and action cameras.",
+            "Twist power wire pairs lightly where practical to minimize stray magnetic loops.",
+            "Keep barometers covered with open-cell foam so propeller wash and sunlight do not cause false altitude jumps."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "Always verify FC orientation in the configurator 3D preview by tilting the aircraft physically in roll, pitch, and yaw before ever fitting propellers."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m5-c1",
+          "text": "Trace a flight controller wiring diagram and list which UART number serves Receiver, GPS, and VTX.",
+          "verificationHint": "Confirm no two serial devices share the same UART TX/RX pair unintentionally."
+        },
+        {
+          "id": "m5-c2",
+          "text": "Verify the 3D aircraft model in the configurator matches physical pitch, roll, and yaw tilt directions.",
+          "verificationHint": "Tilt nose up -> 3D nose goes up; tilt right wing down -> 3D right wing drops."
+        },
+        {
+          "id": "m5-c3",
+          "text": "Inspect FC stack clearance to confirm zero wires press tightly against the gyro chip or carbon frame.",
+          "verificationHint": "Leave gentle slack in FC-to-ESC harnesses so wires do not transmit vibration."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m5-q1",
+          "prompt": "How should you wire an ExpressLRS receiver's TX and RX pads to UART 2 on a flight controller?",
+          "options": [
+            "Receiver TX to FC TX2, and Receiver RX to FC RX2",
+            "Receiver TX to FC RX2, and Receiver RX to FC TX2",
+            "Receiver TX to FC SDA, and Receiver RX to FC SCL",
+            "Both wires to FC TX2"
+          ],
+          "correctIndex": 1,
+          "explanation": "UART serial communication is directional: one device's transmitter (TX) must connect to the other device's receiver (RX)."
+        },
+        {
+          "id": "m5-q2",
+          "prompt": "How should an external I2C compass (magnetometer) be wired to the flight controller?",
+          "options": [
+            "SDA to SCL and SCL to SDA",
+            "SDA to SDA and SCL to SCL",
+            "SDA to TX1 and SCL to RX1",
+            "Directly to VBAT"
+          ],
+          "correctIndex": 1,
+          "explanation": "I2C is a shared bus with dedicated data (SDA) and clock (SCL) lines, so SDA connects to SDA and SCL connects to SCL."
+        },
+        {
+          "id": "m5-q3",
+          "prompt": "Why should a barometer on a flight controller be shielded with breathable open-cell foam?",
+          "options": [
+            "To make the board waterproof",
+            "To block propeller air turbulence and light sensitivity while still allowing ambient barometric pressure changes",
+            "To increase barometer sampling frequency",
+            "To insulate the USB port"
+          ],
+          "correctIndex": 1,
+          "explanation": "Barometers measure tiny air pressure changes and are sensitive to both airflow gusts and bright light. Open-cell foam damps propwash without sealing out atmospheric pressure."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ArduPilot & Betaflight Flight Controller Wiring Standards",
+          "publisher": "ArduPilot / Betaflight Official Docs",
+          "referenceId": "FC-WIRING-STD-05"
+        }
+      ]
+    },
+    {
+      "id": "mod-06-data-telemetry-blackbox",
+      "order": 6,
+      "title": "Telemetry, OSD Data & Blackbox Diagnostics",
+      "subtitle": "Diagnosing radio link, battery health, and vibrations with real data",
+      "track": "ALL_NEW_MEMBERS",
+      "stage": "FIRST_FLIGHT",
+      "safetyLevel": "STANDARD",
+      "estimatedMinutes": 9,
+      "prerequisiteIds": ["mod-05-flight-controller-wiring"],
+      "topics": ["DATA", "FLIGHT_CONTROLLER", "BATTERY"],
+      "learningObjectives": [
+        "Interpret Link Quality (LQ) vs RSSI dBm correctly on modern ELRS/Crossfire radio links.",
+        "Configure essential OSD/telemetry warnings including average cell voltage and calibrated mAh drawn.",
+        "Use Blackbox and flight log data to diagnose vibration noise, desyncs, or voltage sag objectively."
+      ],
+      "sections": [
+        {
+          "id": "m6-s1",
+          "heading": "Radio Link Data: LQ vs RSSI dBm",
+          "body": "Modern LoRa/packet radio links like ExpressLRS and Crossfire require reading both Link Quality (LQ) and signal strength (RSSI dBm) to judge how close you are to a failsafe.",
+          "keyPoints": [
+            "LQ (0-100%) measures the percentage of valid packets successfully received — it is your primary warning of imminent link loss.",
+            "RSSI dBm shows signal power relative to the packet-rate sensitivity floor (e.g., -105 dBm at 250 Hz ELRS vs -115 dBm at 50 Hz).",
+            "Never rely solely on legacy 0-99 RSSI percentage without understanding what packet rate and sensitivity floor your link uses."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "Display both LQ (with packet-rate prefix like '2:100') and RSSI dBm in your OSD or GCS telemetry view so you notice link degradation early and turn back safely."
+        },
+        {
+          "id": "m6-s2",
+          "heading": "Battery Voltage, Current & mAh Calibration",
+          "body": "Accurate power telemetry prevents mid-air brownouts and over-discharged batteries. Always put Average Cell Voltage and mAh Drawn on your primary OSD or GCS screen.",
+          "keyPoints": [
+            "Average Cell Voltage normalizes battery monitoring automatically across 3S, 4S, and 6S packs.",
+            "Calibrate the FC voltage scale against a trusted multimeter before your first flight.",
+            "Calibrate current sensor scale by comparing OSD mAh consumed against the actual mAh replaced by your balance charger."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "Uncalibrated current sensors can be off by 20-40%. Never trust mAh remaining until you verify it against actual charger refill numbers over 2-3 packs."
+        },
+        {
+          "id": "m6-s3",
+          "heading": "Blackbox & Dataflash Logging",
+          "body": "Guessing at PID oscillations, hot motors, or sudden mid-air flips wastes time and breaks parts. Blackbox (Betaflight/INAV) and Dataflash logs (ArduPilot) record exact gyro, PID, RC command, and battery traces.",
+          "keyPoints": [
+            "Log at least 1 kHz to 2 kHz in Betaflight Blackbox with GYRO_SCALED debug mode when diagnosing mechanical noise or loose hardware.",
+            "Compare raw gyro vs filtered gyro spectrograms to tell bent props/loose arms apart from PID D-term oscillation.",
+            "Review ArduPilot Dataflash VIBE, BAT, and EKF logs after every maiden hover."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "If motors come down too hot to hold for 5 seconds after a 30-second hover, stop flying immediately and inspect mechanical fasteners and Blackbox noise logs."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m6-c1",
+          "text": "Verify FC reported battery voltage against a handheld multimeter within +/- 0.1V.",
+          "verificationHint": "Adjust voltage scale in the Power & Battery tab if readings diverge."
+        },
+        {
+          "id": "m6-c2",
+          "text": "Enable essential OSD/telemetry elements: Average Cell Voltage, LQ, RSSI dBm, Warnings, and Flight Timer.",
+          "verificationHint": "Keep the center of the view uncluttered while placing critical warnings prominently."
+        },
+        {
+          "id": "m6-c3",
+          "text": "Record and open one sample Blackbox or Dataflash hover log to inspect gyro traces and voltage sag.",
+          "verificationHint": "Confirm logging actually writes data to onboard flash or SD card before field tests."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m6-q1",
+          "prompt": "On an ExpressLRS radio link, what does Link Quality (LQ) directly represent?",
+          "options": [
+            "Remaining transmitter battery percentage",
+            "The percentage of valid control packets successfully received by the aircraft",
+            "GPS satellite signal strength",
+            "ESC motor efficiency"
+          ],
+          "correctIndex": 1,
+          "explanation": "LQ measures packet reception success (0-100%). A sudden drop in LQ warns of interference or range limits before full failsafe occurs."
+        },
+        {
+          "id": "m6-q2",
+          "prompt": "How do you accurately calibrate a flight controller's current sensor?",
+          "options": [
+            "Guess the scale value from the ESC box",
+            "Fly a pack, compare OSD mAh drawn to the actual mAh put back by a balance charger, and adjust scale proportionally",
+            "Measure the XT60 resistance with a continuity beeper",
+            "Current sensors cannot be calibrated"
+          ],
+          "correctIndex": 1,
+          "explanation": "Comparing reported mAh consumed against actual mAh restored by a balance charger calibrates the current sensor accurately across real flight loads."
+        },
+        {
+          "id": "m6-q3",
+          "prompt": "Why should you display Average Cell Voltage in your OSD/telemetry instead of total pack voltage alone?",
+          "options": [
+            "It uses less CPU on the flight controller",
+            "It keeps your 3.50V/cell landing threshold consistent whether you fly 3S, 4S, or 6S packs",
+            "Total voltage is never accurate",
+            "It disables battery failsafe"
+          ],
+          "correctIndex": 1,
+          "explanation": "With Average Cell Voltage, 3.50V always means land soon regardless of pack cell count, preventing mental-math errors when switching between 4S and 6S aircraft."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ExpressLRS RSSI dBm & Link Quality Telemetry Guide",
+          "publisher": "ExpressLRS Official Documentation",
+          "referenceId": "ELRS-DOCS-TELEM"
+        },
+        {
+          "title": "Betaflight Blackbox Logging & Tuning Diagnostics",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-BLACKBOX"
+        }
+      ]
+    },
+    {
+      "id": "mod-07-betaflight-setup",
+      "order": 7,
+      "title": "Betaflight FPV Configuration & Failsafe",
+      "subtitle": "Receiver setup, AUX modes, arming flags, motor verification, and failsafe testing",
+      "track": "FPV_BETAFLIGHT",
+      "stage": "FIRST_FLIGHT",
+      "safetyLevel": "CRITICAL",
+      "estimatedMinutes": 11,
+      "prerequisiteIds": ["mod-05-flight-controller-wiring", "mod-06-data-telemetry-blackbox"],
+      "topics": ["BETAFLIGHT", "ESC", "FLIGHT_CONTROLLER"],
+      "learningObjectives": [
+        "Verify Betaflight target firmware, receiver channel map (AETR1234), and stick endpoints (1000-1500-2000).",
+        "Configure Arm, Pre-Arm, Flight Modes, and Beeper cleanly on AUX switches and diagnose Arming Disable Flags.",
+        "Configure and bench-verify Stage 1 and Stage 2 Failsafe behavior with propellers removed."
+      ],
+      "sections": [
+        {
+          "id": "m7-s1",
+          "heading": "Firmware Verification, Receiver & Endpoints",
+          "body": "Before changing PIDs or rates, verify fundamentals: exact FC hardware target, clean receiver protocol (CRSF for ELRS/Crossfire), and properly centered stick channels.",
+          "keyPoints": [
+            "Back up your working config with 'diff all' in the Betaflight CLI before flashing or making major edits.",
+            "Confirm channel map (commonly AETR1234) so Roll, Pitch, Yaw, and Throttle move the correct bars in the Receiver tab.",
+            "Verify stick range spans 1000 to 2000 with Roll/Pitch/Yaw centered precisely at 1500."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "Configure a two-switch Pre-Arm + Arm sequence on larger 5-inch or heavier FPV quads so bumping a single toggle switch on your neck strap can never spin propellers accidentally."
+        },
+        {
+          "id": "m7-s2",
+          "heading": "Arming Disable Flags & Pre-Takeoff Checks",
+          "body": "Betaflight refuses to arm whenever an unsafe condition exists and reports the exact reason as an Arming Disable Flag in the OSD and Setup tab.",
+          "keyPoints": [
+            "MSP: USB configurator is connected (normal on the bench).",
+            "THROTTLE: Throttle stick is not at minimum.",
+            "ANGLE: Aircraft is tilted beyond small_angle limit (often 25 degrees).",
+            "RX_FAILSAFE: Receiver has no valid signal from the transmitter.",
+            "CALIB: Gyro calibration is still in progress — keep the drone still for 2 seconds after plug-in."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "Never ignore a flip-on-takeoff symptom by giving more throttle. Stop immediately and inspect the 4-point checklist: FC alignment, motor order, motor spin direction, and prop orientation."
+        },
+        {
+          "id": "m7-s3",
+          "heading": "Stage 1 & Stage 2 Failsafe Verification",
+          "body": "Failsafe defines what the drone does if the radio link drops. For standard FPV multirotors without verified GPS Rescue, Stage 2 MUST be set to Drop so the aircraft never flies away uncontrollably.",
+          "keyPoints": [
+            "Stage 1 (brief hold, e.g. 0.4s) bridges momentary single-frame glitches without disarming mid-roll.",
+            "Stage 2 triggers after sustained signal loss: Drop disarms motors immediately; GPS Rescue is ONLY enabled after full GPS lock and flight-tested return validation.",
+            "Always bench-test failsafe with PROPS OFF: arm the quad at low idle, turn off your radio transmitter, and confirm motors stop within ~1 second."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "Never fly a newly built or rebound aircraft without first verifying radio failsafe on the bench with propellers removed."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m7-c1",
+          "text": "Export and save a 'diff all' CLI backup before modifying a working Betaflight configuration.",
+          "verificationHint": "Store the backup text file with date and Betaflight firmware version."
+        },
+        {
+          "id": "m7-c2",
+          "text": "Verify all 4 motor locations and spin directions in the Betaflight Motors tab with PROPS OFF.",
+          "verificationHint": "Use the Motor Direction Wizard to confirm Motor 1-4 mapping matches the diagram."
+        },
+        {
+          "id": "m7-c3",
+          "text": "Perform a PROPS-OFF radio failsafe bench test by powering off the transmitter while armed at idle.",
+          "verificationHint": "Confirm motors cut cleanly and do NOT automatically re-arm when the transmitter is turned back on."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m7-q1",
+          "prompt": "A new Betaflight quad flips immediately onto its back the moment you raise throttle on takeoff. What should you check first?",
+          "options": [
+            "Raise PID P-gain by 50%",
+            "The 4-point checklist: FC board alignment, motor order mapping, motor spin direction, and propeller orientation",
+            "Flash a random different flight controller target",
+            "Disable gyro filtering"
+          ],
+          "correctIndex": 1,
+          "explanation": "Immediate takeoff flips are almost always caused by one of four configuration/assembly mismatches: FC orientation, motor order, motor direction, or prop placement."
+        },
+        {
+          "id": "m7-q2",
+          "prompt": "What does the 'MSP' Arming Disable Flag mean in Betaflight?",
+          "options": [
+            "Motor Short Protected",
+            "The flight controller is connected to Betaflight Configurator via USB/MSP, which safely blocks arming",
+            "The battery is empty",
+            "GPS has too many satellites"
+          ],
+          "correctIndex": 1,
+          "explanation": "Betaflight intentionally blocks arming while an active MSP/USB configurator session is open to prevent accidental bench spin-ups."
+        },
+        {
+          "id": "m7-q3",
+          "prompt": "After turning your radio transmitter off during a PROPS-OFF failsafe bench test, what should happen when you turn the transmitter back on with the Arm switch still in the ARM position?",
+          "options": [
+            "Motors should immediately spin back up to full throttle",
+            "The quad must remain disarmed until you cycle the Arm switch to Disarm first and then Arm intentionally",
+            "The FC should reboot continuously",
+            "Betaflight ignores the Arm switch after failsafe"
+          ],
+          "correctIndex": 1,
+          "explanation": "Safe recovery requires explicit pilot action: reconnecting a radio link must never auto-arm or replay stale throttle commands."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Betaflight Arming Prevention Flags & Failsafe Documentation",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-FAILSAFE"
+        }
+      ]
+    },
+    {
+      "id": "mod-08-inav-navigation",
+      "order": 8,
+      "title": "INAV GPS Navigation & Return-to-Home",
+      "subtitle": "Sensor calibration, compass alignment, GPS lock quality, and safe Nav RTH setup",
+      "track": "GPS_INAV",
+      "stage": "FIRST_FLIGHT",
+      "safetyLevel": "CRITICAL",
+      "estimatedMinutes": 11,
+      "prerequisiteIds": ["mod-05-flight-controller-wiring", "mod-06-data-telemetry-blackbox"],
+      "topics": ["INAV", "FLIGHT_CONTROLLER", "MISSION_PLANNING"],
+      "learningObjectives": [
+        "Explain when INAV is preferred over Betaflight for GPS multirotors and fixed-wing aircraft.",
+        "Complete accurate 6-point accelerometer calibration and interference-free magnetometer (compass) calibration.",
+        "Configure and validate Nav PosHold, AltHold, and Nav Return-to-Home (RTH) safely."
+      ],
+      "sections": [
+        {
+          "id": "m8-s1",
+          "heading": "Why INAV & Mandatory 6-Point Sensor Calibration",
+          "body": "INAV focuses on reliable GPS-assisted flight, altitude hold, loiter/position hold, Return-to-Home (RTH), and waypoint navigation for both multirotors and fixed-wing planes.",
+          "keyPoints": [
+            "Unlike Betaflight, INAV requires a full 6-position accelerometer calibration on a flat level surface for accurate horizon and altitude estimation.",
+            "Compass alignment (CW/CCW flip flags) must match the physical magnetometer chip orientation inside your GPS puck, not just the PCB silkscreen.",
+            "Verify North/East/South/West heading accuracy outdoors away from steel rebar, laptops, and cars."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "An inverted or misaligned compass causes multirotors in Nav PosHold or RTH to fly in widening circles ('toilet-bowling') until they crash or fly away."
+        },
+        {
+          "id": "m8-s2",
+          "heading": "GPS Satellite Lock & Home Point Discipline",
+          "body": "Safe GPS navigation depends on a clean 3D fix before arming so INAV records an accurate Home coordinate and altitude reference.",
+          "keyPoints": [
+            "Keep 'nav_extra_arming_safety' enabled so the aircraft cannot arm for GPS missions before achieving solid 3D satellite lock (typically >= 8-10 satellites and low HDOP).",
+            "Allow a cold GPS module 1 to 3 minutes outdoors under clear sky to establish stable ephemeris and Home position.",
+            "Verify Home Arrow and Distance-to-Home in your OSD before flying beyond close range."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "Test Altitude Hold first, then PosHold in an open field with zero obstacles before ever testing autonomous Nav RTH."
+        },
+        {
+          "id": "m8-s3",
+          "heading": "Configuring Safe Return-to-Home (Nav RTH)",
+          "body": "Return-to-Home is a safety net only when altitude policy, climb behavior, and pilot override switches are deliberately configured and flight-tested.",
+          "keyPoints": [
+            "Set RTH altitude policy (commonly AT_LEAST or MAX) high enough to clear the tallest trees, poles, and structures in the flying area.",
+            "Configure 'nav_rth_climb_first' so the aircraft climbs to safe transit altitude before flying horizontally back toward Home.",
+            "Always keep a dedicated manual override mode (Angle/Acro) ready so you can immediately take back control if GPS navigation behaves unexpectedly."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "Never test RTH for the first time at long range or over obstacles. Trigger RTH manually 50-100 meters away in an open field while ready to switch back to manual control instantly."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m8-c1",
+          "text": "Complete a full 6-point accelerometer calibration and verify level pitch/roll indicators.",
+          "verificationHint": "Hold the airframe steady on all 6 axes using a flat block or level tabletop."
+        },
+        {
+          "id": "m8-c2",
+          "text": "Verify compass heading outdoors against a smartphone/magnetic compass at 0, 90, 180, and 270 degrees.",
+          "verificationHint": "Also throttle up briefly (props off) while watching heading to check for magnetic interference from power wires."
+        },
+        {
+          "id": "m8-c3",
+          "text": "Confirm Nav RTH altitude clearance, climb-first policy, and manual takeover switch mapping before maiden flight.",
+          "verificationHint": "Review Failsafe tab to ensure RTH is active only after GPS Home is validated."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m8-q1",
+          "prompt": "A multirotor running INAV begins circling in wider and wider loops ('toilet-bowling') when switched into Nav PosHold. What is the most likely root cause?",
+          "options": [
+            "Battery is fully charged",
+            "Misaligned, uncalibrated, or magnetically disturbed compass (magnetometer)",
+            "DShot300 is selected instead of DShot600",
+            "Propellers have 3 blades instead of 2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Position hold fuses GPS velocity with compass heading. If heading is offset or skewed by power-wire magnetic interference, position corrections steer sideways and spiral outward."
+        },
+        {
+          "id": "m8-q2",
+          "prompt": "Why should 'nav_rth_climb_first' typically be enabled for Nav RTH?",
+          "options": [
+            "To save battery by descending immediately",
+            "So the aircraft climbs above trees and obstacles before flying horizontally toward Home",
+            "To recalibrate the accelerometer mid-flight",
+            "Because INAV cannot steer while climbing"
+          ],
+          "correctIndex": 1,
+          "explanation": "Climbing to safe transit altitude before heading home prevents the drone from flying straight into trees, buildings, or terrain between its current location and Home."
+        },
+        {
+          "id": "m8-q3",
+          "prompt": "What must you always confirm before arming an INAV GPS aircraft for a navigation flight?",
+          "options": [
+            "That 'nav_extra_arming_safety' is turned off",
+            "A solid 3D GPS fix with sufficient satellites and valid Home position recorded",
+            "That compass calibration was performed indoors next to a steel workbench",
+            "That manual Angle mode is removed from the radio"
+          ],
+          "correctIndex": 1,
+          "explanation": "Without a solid 3D fix before arming, the recorded Home coordinate can be wrong or absent, making RTH unreliable."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "INAV Navigation, Compass & RTH Official Wiki",
+          "publisher": "iNavFlight Project",
+          "referenceId": "INAV-WIKI-NAV"
+        }
+      ]
+    },
+    {
+      "id": "mod-09-ardupilot-architecture",
+      "order": 9,
+      "title": "ArduPilot Setup, EKF & Pre-Arm Safety",
+      "subtitle": "Frame setup, MAVLink GCS, Extended Kalman Filter health, and strict pre-arm discipline",
+      "track": "AUTONOMOUS_ARDUPILOT",
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CRITICAL",
+      "estimatedMinutes": 12,
+      "prerequisiteIds": ["mod-05-flight-controller-wiring", "mod-06-data-telemetry-blackbox"],
+      "topics": ["ARDUPILOT", "ANDROID", "DATA", "FLIGHT_CONTROLLER"],
+      "learningObjectives": [
+        "Set up ArduCopter frame class/type, radio calibration, and MAVLink Ground Control Station (QGroundControl / Mission Planner).",
+        "Understand Extended Kalman Filter (EKF) sensor fusion and why Pre-Arm safety checks exist.",
+        "Configure Radio, Battery, and GCS failsafes and maintain clean pilot takeover authority."
+      ],
+      "sections": [
+        {
+          "id": "m9-s1",
+          "heading": "ArduPilot Core Setup & MAVLink GCS",
+          "body": "ArduPilot (ArduCopter, ArduPlane, ArduRover) is a full autonomous autopilot stack communicating over MAVLink to Ground Control Stations like Mission Planner (PC) and QGroundControl (Android/PC).",
+          "keyPoints": [
+            "Set FRAME_CLASS and FRAME_TYPE accurately before testing motors — ArduCopter motor numbering differs from Betaflight!",
+            "Complete Accelerometer, Compass (CompassMot if needed), and Radio RC calibrations in sequence.",
+            "Keep flight modes cleanly mapped (e.g., Stabilize, AltHold, Loiter, RTL, Auto) with Stabilize or AltHold immediately accessible for manual recovery."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "ArduCopter Quad-X motor layout puts Motor 1 at Front-Right, Motor 2 at Rear-Left, Motor 3 at Front-Left, and Motor 4 at Rear-Right — completely different from Betaflight! Always verify with Motor Test (PROPS OFF)."
+        },
+        {
+          "id": "m9-s2",
+          "heading": "EKF Health & Never Blindly Disabling Pre-Arm Checks",
+          "body": "ArduPilot's Extended Kalman Filter (EKF3) fuses IMU, barometer, compass, and GPS data to estimate attitude, velocity, and position. Pre-Arm checks block arming when sensors disagree.",
+          "keyPoints": [
+            "Read exact PreArm messages in your GCS HUD (e.g., 'PreArm: Compass not calibrated', 'PreArm: Need Position Estimate', 'PreArm: Battery 1 below minimum').",
+            "Resolve the underlying hardware or calibration fault instead of setting ARMING_CHECK = 0.",
+            "Monitor EKF innovation/variance indicators; sustained high variance indicates vibration, compass interference, or GPS glitches."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "Setting ARMING_CHECK = 0 disables critical safety interlocks and is prohibited at club flight operations except under supervised bench diagnostics with props removed."
+        },
+        {
+          "id": "m9-s3",
+          "heading": "Layered Failsafes & Pilot Takeover Authority",
+          "body": "Autonomous vehicles must behave predictably when any link or power source degrades. ArduPilot provides independent Radio, Battery, GCS, and EKF failsafes.",
+          "keyPoints": [
+            "Radio Failsafe (FS_THR_ENABLE): Trigger RTL or Land when RC link drops below threshold.",
+            "Battery Failsafe (BATT_FS_LOW_ACT / BATT_FS_CRT_ACT): Trigger RTL at low reserve voltage/mAh and immediate Land at critical floor.",
+            "Pilot Takeover: Switching out of Auto/RTL into Stabilize or Loiter on your RC transmitter immediately returns control authority to the safety pilot."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "When using QGroundControl on an Android tablet at the field, keep screen brightness high, disable battery optimization for the GCS app, and secure telemetry USB OTG cables with strain relief."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m9-c1",
+          "text": "Verify ArduCopter Quad-X motor order and spin direction with PROPS OFF using GCS Motor Test.",
+          "verificationHint": "Remember ArduCopter M1=Front-Right (CCW), M2=Rear-Left (CCW), M3=Front-Left (CW), M4=Rear-Right (CW)."
+        },
+        {
+          "id": "m9-c2",
+          "text": "Confirm ARMING_CHECK is enabled (default = 1 / All) and verify clean Pre-Arm pass outdoors.",
+          "verificationHint": "Resolve every PreArm warning individually rather than bypassing checks."
+        },
+        {
+          "id": "m9-c3",
+          "text": "Verify RC, Battery Low/Critical, and GCS failsafe parameters and confirm manual flight-mode switch override.",
+          "verificationHint": "Confirm moving the flight mode switch from Auto/RTL to Stabilize/Loiter immediately changes mode in GCS HUD."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m9-q1",
+          "prompt": "ArduPilot displays 'PreArm: Compass offsets too high' at the field. What is the correct response?",
+          "options": [
+            "Set ARMING_CHECK = 0 and fly immediately",
+            "Investigate magnetic interference (power wires, steel nearby), reposition/recalibrate the compass, and re-verify EKF health",
+            "Unplug the GPS antenna mid-boot",
+            "Switch the frame class to Hexacopter"
+          ],
+          "correctIndex": 1,
+          "explanation": "High compass offsets warn of severe magnetic distortion or bad calibration, which causes flyaways in Loiter/RTL/Auto. Fix the physical/calibration cause — never silence PreArm safety."
+        },
+        {
+          "id": "m9-q2",
+          "prompt": "Why must Betaflight builders be extra careful when wiring or configuring an ArduCopter Quad-X?",
+          "options": [
+            "ArduCopter cannot use LiPo batteries",
+            "ArduCopter uses a completely different motor numbering order than Betaflight",
+            "ArduCopter only works with brushed motors",
+            "ArduCopter does not support RC transmitters"
+          ],
+          "correctIndex": 1,
+          "explanation": "ArduCopter numbers Quad-X motors M1 Front-Right, M2 Rear-Left, M3 Front-Left, M4 Rear-Right, unlike Betaflight's Rear-Right/Front-Right/Rear-Left/Front-Left layout."
+        },
+        {
+          "id": "m9-q3",
+          "prompt": "What should a safety pilot do immediately if an ArduPilot drone behaves unexpectedly during an autonomous mission?",
+          "options": [
+            "Turn off the radio transmitter",
+            "Flip the RC flight-mode switch to a verified manual/stabilized mode (Loiter, AltHold, or Stabilize) to take direct control authority",
+            "Unplug the Android tablet",
+            "Wait for the battery to run completely empty"
+          ],
+          "correctIndex": 1,
+          "explanation": "Flipping to a manual/stabilized mode immediately cancels Auto/RTL and restores direct pilot authority."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ArduCopter First Time Setup, Pre-Arm Safety & Failsafes",
+          "publisher": "ArduPilot Official Documentation",
+          "referenceId": "AP-DOCS-COPTER-SETUP"
+        }
+      ]
+    },
+    {
+      "id": "mod-10-mission-planning-ops",
+      "order": 10,
+      "title": "Mission Planning, Geofencing & Field Operations",
+      "subtitle": "Altitude frames, geofences, energy reserves, and safe autonomous mission execution",
+      "track": "AUTONOMOUS_ARDUPILOT",
+      "stage": "FIRST_FLIGHT",
+      "safetyLevel": "CRITICAL",
+      "estimatedMinutes": 11,
+      "prerequisiteIds": ["mod-09-ardupilot-architecture"],
+      "topics": ["MISSION_PLANNING", "ARDUPILOT", "INAV", "DATA"],
+      "learningObjectives": [
+        "Distinguish Relative-to-Home, AGL (Terrain), and AMSL altitude frames to prevent terrain collisions.",
+        "Design cylindrical/polygon geofences, obstacle-clearing RTL altitudes, and 20-30% battery/wind reserves.",
+        "Execute a disciplined pre-mission dry-run verification and live telemetry monitoring protocol."
+      ],
+      "sections": [
+        {
+          "id": "m10-s1",
+          "heading": "Altitude Frames: Relative vs AGL vs AMSL",
+          "body": "Mixing up altitude reference frames is one of the most frequent causes of autonomous drone terrain collisions. Always verify the exact altitude frame for every waypoint before uploading a mission.",
+          "keyPoints": [
+            "Relative (to Home): Height above the takeoff launch point (0 m = Home elevation). Safe on flat fields, hazardous when flying upslope toward hills.",
+            "AGL / Terrain Following: Height above local ground using validated terrain elevation data or rangefinder.",
+            "AMSL (Above Mean Sea Level): Absolute elevation above sea level; entering a 30 m height as AMSL at a 200 m elevation field commands the drone underground!"
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "Double-check the altitude frame dropdown (Relative / Terrain / AMSL) on EVERY waypoint and verify the elevation profile graph before uploading any mission to the aircraft."
+        },
+        {
+          "id": "m10-s2",
+          "heading": "Geofencing, RTL Clearance & Reserve Margins",
+          "body": "A reliable mission always includes hard spatial boundaries and conservative energy budgets so wind gusts or detour turns never strand the aircraft.",
+          "keyPoints": [
+            "Enable both maximum altitude fence and radius/inclusion polygon geofence staying strictly inside authorized club airspace.",
+            "Set RTL_ALT (ArduPilot) or Nav RTH altitude (INAV) at least 10-15 meters above the tallest obstacle in the entire operating envelope.",
+            "Plan missions to land with at least 20-30% usable battery reserve (never below 3.50V/cell under load on LiPo) after accounting for headwind return legs."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "Flying downwind on the outbound leg makes cruise draw look artificially low; flying back against a 25 km/h headwind can double energy consumption per kilometer."
+        },
+        {
+          "id": "m10-s3",
+          "heading": "Pre-Mission Dry-Run & Live Execution",
+          "body": "Treat mission upload and verification like an aviation flight release: inspect, read back from the flight controller, hover manually first, then engage autonomous mode.",
+          "keyPoints": [
+            "Upload the mission, then click Read/Download from the FC to verify the exact waypoints stored onboard.",
+            "Confirm Takeoff/Loiter hover stability and clean telemetry (GPS HDOP, EKF, battery voltage, RC link) before switching to Auto.",
+            "Brief the visual spotter and GCS operator on abort criteria and confirm who holds RC takeover authority throughout the flight."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "Test new autonomous mission patterns in Software-In-The-Loop (SITL) simulator first so waypoint order, turn radii, and RTL behavior are proven before risking hardware."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m10-c1",
+          "text": "Build a sample 4-waypoint survey or circuit mission, verify Relative vs Terrain altitude frame, and inspect the elevation profile.",
+          "verificationHint": "Confirm zero waypoints intersect terrain, trees, or no-fly zones."
+        },
+        {
+          "id": "m10-c2",
+          "text": "Configure an inclusion geofence and RTL altitude >= 15 m above local obstacles, then read parameters back from the FC.",
+          "verificationHint": "Verify FENCE_ENABLE and FENCE_ACTION (RTL or Land) match club SOP."
+        },
+        {
+          "id": "m10-c3",
+          "text": "Run a pre-mission team briefing assigning Safety Pilot (RC takeover), Visual Spotter (VLOS), and GCS Telemetry Operator.",
+          "verificationHint": "Single active control authority: Safety Pilot always has final abort/takeover authority."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m10-q1",
+          "prompt": "Your flying field sits at 300 m above sea level. You accidentally set a waypoint to '30 m AMSL' instead of '30 m Relative'. What is the hazard?",
+          "options": [
+            "The drone climbs 330 m too high",
+            "The waypoint altitude is 270 m below the ground, risking a steep descent into terrain",
+            "AMSL automatically converts to Relative on upload",
+            "There is no difference between AMSL and Relative"
+          ],
+          "correctIndex": 1,
+          "explanation": "AMSL is measured from sea level. A 30 m AMSL target at a 300 m elevation field tells the autopilot the target lies below the ground surface."
+        },
+        {
+          "id": "m10-q2",
+          "prompt": "Why should autonomous missions reserve at least 20-30% usable battery capacity?",
+          "options": [
+            "Because LiPo batteries cannot discharge below 80%",
+            "To cover headwinds, unexpected RTH climbs, holding patterns, and safe landing without over-discharging cells",
+            "Only to power the Android tablet",
+            "To make the geofence larger"
+          ],
+          "correctIndex": 1,
+          "explanation": "Headwinds, climb phases, and emergency RTH detours draw significant extra energy. Maintaining a 20-30% reserve prevents forced landings and cell damage."
+        },
+        {
+          "id": "m10-q3",
+          "prompt": "What is the purpose of reading a mission back from the flight controller after uploading it?",
+          "options": [
+            "It clears the Blackbox log",
+            "It verifies that the exact waypoints, altitudes, and commands actually stored in FC memory match your plan",
+            "It calibrates the ESCs",
+            "It disables the geofence"
+          ],
+          "correctIndex": 1,
+          "explanation": "Packet loss or stale mission items in FC memory can produce unintended routes. Reading back confirms exact onboard state before arming."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ArduPilot Mission Planning, Altitude Frames & Geofencing",
+          "publisher": "ArduPilot Official Documentation",
+          "referenceId": "AP-DOCS-MISSION"
+        },
+        {
+          "title": "INAV Waypoint Mission Planning Guide",
+          "publisher": "iNavFlight Project",
+          "referenceId": "INAV-WIKI-MISSIONS"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-01-first-day-gear",
+      "question": "What do I need to bring on my first day at the drone club?",
+      "shortAnswer": "Start with curiosity, closed-toe shoes, safety glasses if working at the bench, and a radio transmitter if you already own one — do NOT buy a full drone before your club orientation.",
+      "detailedAnswer": "New members often waste money buying incompatible parts (wrong receiver protocol, mismatched 4S/6S KV motors, or analog vs digital video gear). On your first day, attend the safety briefing, try the club flight simulators, learn which radio protocol (typically ExpressLRS 2.4 GHz) and battery ecosystem the club uses, and review the Core Club Path in Onboard before ordering hardware.",
+      "commonPitfalls": [
+        "Buying a radio transmitter locked to an obsolete proprietary protocol.",
+        "Buying a high-powered 5-inch quad before practicing in a simulator."
+      ],
+      "topics": ["DRONE", "ANDROID"],
+      "stage": "FIRST_DAY",
+      "safetyLevel": "STANDARD",
+      "tags": ["club", "beginner", "start", "gear", "simulator", "first day", "what to buy"],
+      "relatedModuleId": "mod-01-club-safety-foundations",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Club New Member Orientation Guide",
+          "publisher": "Drone Club Safety Committee",
+          "referenceId": "CLUB-SOP-01"
+        }
+      ]
+    },
+    {
+      "id": "faq-02-props-off-bench",
+      "question": "Why must propellers ALWAYS be removed on the workbench even if the quad is disarmed?",
+      "shortAnswer": "Software bugs, ESC initialization faults, radio glitches, or an accidental tap in a Motors tab can spin props to 20,000+ RPM instantaneously.",
+      "detailedAnswer": "A software disarm state is not a physical safety lock. Every experienced drone club has seen a motor spin unexpectedly during firmware updates, receiver binding, or accidental slider taps. Physically removing all propellers takes 30 seconds and completely eliminates laceration hazards indoors.",
+      "commonPitfalls": [
+        "Thinking 'I am only checking OSD voltage for 5 seconds' and leaving props mounted.",
+        "Holding a drone down by hand while testing motor direction with props on."
+      ],
+      "topics": ["PROPELLER", "DRONE"],
+      "stage": "FIRST_DAY",
+      "safetyLevel": "CRITICAL",
+      "tags": ["props off", "safety", "bench", "injury", "testing", "motors tab"],
+      "relatedModuleId": "mod-01-club-safety-foundations",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Club Standard Operating Procedures — Bench Safety",
+          "publisher": "Drone Club Safety Committee",
+          "referenceId": "CLUB-SOP-01"
+        }
+      ]
+    },
+    {
+      "id": "faq-03-lipo-storage-voltage",
+      "question": "What voltage should I store my LiPo batteries at, and how soon after flying?",
+      "shortAnswer": "Store standard LiPo packs at 3.80V to 3.85V per cell within 24 hours of charging or flying.",
+      "detailedAnswer": "Leaving a LiPo fully charged at 4.20V/cell accelerates electrolyte breakdown, builds internal gas (puffing), raises internal resistance, and significantly increases fire risk if damaged. Leaving a pack depleted below 3.5V risks self-discharge below 3.0V, permanently damaging the cells. Use your charger's 'Storage' program after every session.",
+      "commonPitfalls": [
+        "Leaving 'just in case' fully charged packs sitting in a bag all week.",
+        "Storing batteries in hot cars or direct sunlight."
+      ],
+      "topics": ["BATTERY"],
+      "stage": "FIRST_DAY",
+      "safetyLevel": "CRITICAL",
+      "tags": ["lipo", "storage", "voltage", "3.85", "3.8", "charging", "battery care"],
+      "relatedModuleId": "mod-03-battery-safety",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Lithium Polymer Battery Safety & Storage Standards",
+          "publisher": "Battery University / Club Safety SOP",
+          "referenceId": "BU-808-LIPO"
+        }
+      ]
+    },
+    {
+      "id": "faq-04-puffed-lipo",
+      "question": "My LiPo battery looks puffy or got dented in a crash. Can I still charge or fly it?",
+      "shortAnswer": "No if it is punctured, crushed, smells sweet/chemical, has a dead cell (<2.5V), or gets hot while resting; place it outdoors on concrete/sand and retire it safely.",
+      "detailedAnswer": "A punctured or severely crushed cell can enter thermal runaway minutes or hours after a crash. Never charge a visibly damaged, dented, or heavily swollen pack. Monitor its temperature outdoors away from flammable materials, then follow club hazardous-battery discharge and recycling procedures.",
+      "commonPitfalls": [
+        "Putting a freshly crashed hot battery straight into a backpack.",
+        "Trying to 'revive' a 0V dead cell using NiMH charge mode indoors — major fire hazard."
+      ],
+      "topics": ["BATTERY"],
+      "stage": "TROUBLESHOOTING",
+      "safetyLevel": "CRITICAL",
+      "tags": ["puffed", "swollen", "damaged", "fire", "crash", "disposal", "lipo"],
+      "relatedModuleId": "mod-03-battery-safety",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Club Battery Emergency & Disposal SOP",
+          "publisher": "Drone Club Safety Committee",
+          "referenceId": "CLUB-BATT-FIRE"
+        }
+      ]
+    },
+    {
+      "id": "faq-05-lipo-vs-liion",
+      "question": "Should I use a LiPo or a Li-Ion battery for my drone?",
+      "shortAnswer": "Use LiPo for high-current freestyle, racing, and punch-outs; use Li-Ion (18650/21700) for lightweight long-range cruising where steady low-to-moderate amp draw maximizes flight time.",
+      "detailedAnswer": "LiPo packs handle much higher discharge rates (30C-100C+) with less voltage sag during hard maneuvers. Li-Ion cells pack more Watt-hours per gram and safely discharge down to ~3.0V/cell under light cruise load, but have much lower continuous amp limits (often 15A-35A depending on cell model like Molicel P42A). Exceeding a Li-Ion cell's continuous current rating causes rapid overheating.",
+      "commonPitfalls": [
+        "Doing repeated full-throttle punch-outs on a 18650 Li-Ion pack.",
+        "Applying Li-Ion's 3.0V landing threshold to a standard LiPo (which damages LiPo cells)."
+      ],
+      "topics": ["BATTERY", "POWER_MANAGEMENT"],
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CAUTION",
+      "tags": ["lipo", "li-ion", "18650", "21700", "long range", "c-rating", "flight time"],
+      "relatedModuleId": "mod-03-battery-safety",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "LiPo vs Li-Ion Battery Engineering Guide",
+          "publisher": "Oscar Liang Technical Guides",
+          "referenceId": "OL-BATT-2025"
+        }
+      ]
+    },
+    {
+      "id": "faq-06-smoke-stopper",
+      "question": "Do I still need to check wiring with a multimeter if I own a smoke stopper?",
+      "shortAnswer": "Yes. Always check continuity and voltage rails with a multimeter first, then use a smoke stopper as a second safety net on first power-up.",
+      "detailedAnswer": "A smoke stopper limits current on the main battery rail (typically 1A-2A) to stop dead VBAT shorts from melting traces or starting fires. However, it cannot stop a 5V GPS or receiver from dying if you accidentally soldered it to a 9V or VBAT pad, nor does it fix reverse battery polarity. Multimeter first, smoke stopper second, bare battery third (all with props off).",
+      "commonPitfalls": [
+        "Spooling up motors while plugged through a smoke stopper and mistaking its trip for a broken ESC.",
+        "Skipping polarity checks on XT60 connectors and electrolytic capacitors."
+      ],
+      "topics": ["POWER_MANAGEMENT"],
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CRITICAL",
+      "tags": ["smoke stopper", "multimeter", "short circuit", "first plug in", "capacitor", "xt60"],
+      "relatedModuleId": "mod-04-power-management-esc",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ESC Firmware & Smoke Stopper Bench Safety Reference",
+          "publisher": "Drone Club Electronics Handbook",
+          "referenceId": "CLUB-ELEC-04"
+        }
+      ]
+    },
+    {
+      "id": "faq-07-capacitor-why",
+      "question": "Why does my 4-in-1 ESC come with a capacitor, and does polarity matter?",
+      "shortAnswer": "The low-ESR capacitor absorbs high-voltage switching spikes from the ESC to protect electronics and clean up gyro/video noise. Polarity is critical: stripe goes to negative (-).",
+      "detailedAnswer": "When motors brake rapidly, inductive energy spikes back onto the main battery rail, easily exceeding component voltage ratings on 6S setups. Soldering the provided low-ESR capacitor (e.g., 35V 470uF-1000uF for 6S) as close to the ESC battery pads as possible with short leads suppresses these spikes. Reversing polarity destroys the capacitor violently.",
+      "commonPitfalls": [
+        "Leaving 4 cm long uninsulated capacitor legs that flex, break, or touch the carbon frame.",
+        "Using a 25V-rated capacitor on a 6S pack (fully charged 6S is 25.2V — always use at least 35V rating for 6S)."
+      ],
+      "topics": ["POWER_MANAGEMENT", "ESC"],
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CRITICAL",
+      "tags": ["capacitor", "low-esr", "voltage spike", "6s", "polarity", "noise"],
+      "relatedModuleId": "mod-04-power-management-esc",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ESC Power Filtering & Capacitor Guidelines",
+          "publisher": "Drone Club Electronics Handbook",
+          "referenceId": "CLUB-ELEC-04"
+        }
+      ]
+    },
+    {
+      "id": "faq-08-carbon-conductive",
+      "question": "Is a carbon fiber drone frame electrically conductive?",
+      "shortAnswer": "Yes — carbon fiber conducts electricity and will short-circuit exposed battery pads, ESC pins, or motor wires that touch it.",
+      "detailedAnswer": "Although resin covers the flat surface slightly, cut edges, screw holes, and scratches expose conductive carbon fibers directly. Always use insulating standoffs/grommets under PCBs, heat-shrink exposed solder joints, ensure motor screws never touch windings, and insulate antenna SMA/UFL connectors where required.",
+      "commonPitfalls": [
+        "Zip-tying an uninsulated receiver directly onto a carbon arm.",
+        "Allowing ESC battery pad solder blobs to protrude downward onto the bottom carbon plate."
+      ],
+      "topics": ["FRAME", "POWER_MANAGEMENT"],
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CRITICAL",
+      "tags": ["carbon fiber", "conductive", "short", "frame", "insulation", "stack"],
+      "relatedModuleId": "mod-02-frame-motors-props",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Multirotor Frame Assembly Best Practices",
+          "publisher": "Drone Club Build Standards",
+          "referenceId": "CLUB-BUILD-02"
+        }
+      ]
+    },
+    {
+      "id": "faq-09-motor-kv-matching",
+      "question": "Can I plug a 6S battery into a quad built with 4S motors (e.g., 2400 KV)?",
+      "shortAnswer": "Not without proper throttle/motor output limiting — running 2400 KV 5-inch motors uncapped on 6S will overheat motors and burn ESCs.",
+      "detailedAnswer": "Motor RPM scales with Voltage x KV. Jumping from 4S (16.8V max) to 6S (25.2V max) increases unloaded RPM by 50% and power draw dramatically. While experienced pilots sometimes apply a ~66% Motor Output Limit in Betaflight as a temporary workaround, the clean engineering solution is matching KV to cell count (~1700-1950 KV for 5-inch 6S) AND verifying ESC, FC, VTX, and capacitor voltage ratings support 6S (at least 35V capacitor).",
+      "commonPitfalls": [
+        "Forgetting to check if the VTX or BEC is rated for 6S input voltage.",
+        "Using a throttle limit instead of Motor Output Limit (PID controller can still push full voltage during corrections)."
+      ],
+      "topics": ["MOTOR", "BATTERY", "POWER_MANAGEMENT"],
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CAUTION",
+      "tags": ["kv", "4s", "6s", "motor", "overheat", "motor output limit"],
+      "relatedModuleId": "mod-02-frame-motors-props",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Multirotor Motor KV & Cell Count Reference",
+          "publisher": "Oscar Liang Technical Guides",
+          "referenceId": "OL-HW-MOTORS-2025"
+        }
+      ]
+    },
+    {
+      "id": "faq-10-props-in-vs-out",
+      "question": "What is the difference between Props-In and Props-Out, and how do I know which to use?",
+      "shortAnswer": "Props-In spins front props inward toward the camera; Props-Out ('Reversed') spins front props outward away from the camera. Both fly well as long as motor spin, prop placement, and firmware toggle match 100%.",
+      "detailedAnswer": "Props-In is the historical default, while Props-Out is widely popular on FPV quads because it throws grass/debris away from the camera lens and can deflect off branches slightly more cleanly. The critical rule is consistency: your physical motor spin directions, installed CW/CCW propellers, and firmware 'Motor direction is reversed' setting MUST all agree.",
+      "commonPitfalls": [
+        "Reversing motor spin in ESC Configurator but forgetting to enable 'Motor direction is reversed' in Betaflight (causes immediate yaw spinout / flip).",
+        "Moving props without verifying which corner spins CW vs CCW."
+      ],
+      "topics": ["PROPELLER", "BETAFLIGHT", "MOTOR"],
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CRITICAL",
+      "tags": ["props in", "props out", "cw", "ccw", "motor direction", "flip"],
+      "relatedModuleId": "mod-02-frame-motors-props",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Betaflight Motor & Propeller Direction Setup",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-MOTORS"
+        }
+      ]
+    },
+    {
+      "id": "faq-11-esc-reverse-motor",
+      "question": "One of my motors spins the wrong way. Do I have to desolder and swap wires?",
+      "shortAnswer": "No — with modern BLHeli_S, Bluejay, BLHeli_32, or AM32 ESCs, you can reverse individual motor direction safely in software via Betaflight Motors tab or ESC Configurator (with PROPS OFF).",
+      "detailedAnswer": "Software reversal via ESC passthrough is clean, reversible, and keeps your 3-phase motor wires straight and neat. Swapping any two of the three motor phase wires also works physically if you prefer hardware matching, but software reversal is standard on modern builds. Always remove propellers before testing motor spin.",
+      "commonPitfalls": [
+        "Leaving props installed while testing motor direction.",
+        "Forgetting to click Save/Write Settings after flipping direction in ESC Configurator."
+      ],
+      "topics": ["ESC", "MOTOR"],
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CAUTION",
+      "tags": ["esc", "reverse motor", "direction", "blheli", "bluejay", "am32", "dshot"],
+      "relatedModuleId": "mod-04-power-management-esc",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Betaflight Motor Direction Wizard Documentation",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-MOTORS"
+        }
+      ]
+    },
+    {
+      "id": "faq-12-uart-tx-rx",
+      "question": "My receiver or GPS has power lights on, but the flight controller gets zero data. What is wrong?",
+      "shortAnswer": "The most common cause is wiring TX to TX and RX to RX instead of crossing TX-to-RX, or forgetting to enable the matching UART port in the firmware Ports tab.",
+      "detailedAnswer": "Serial UART peripherals require TX on the peripheral to connect to RX on the FC, and RX on the peripheral to connect to TX on the FC on the exact same UART number. Next, check the Ports tab (Serial Rx for receiver, GPS sensor input for GPS), verify baud rate/protocol (CRSF for ELRS/Crossfire, UBLOX for GPS), and confirm no other peripheral is assigned to the same UART.",
+      "commonPitfalls": [
+        "Wiring Receiver TX to FC TX instead of FC RX.",
+        "Expecting a GPS module indoors to get satellite lock immediately (test near a window or outdoors)."
+      ],
+      "topics": ["FLIGHT_CONTROLLER"],
+      "stage": "TROUBLESHOOTING",
+      "safetyLevel": "STANDARD",
+      "tags": ["uart", "tx", "rx", "receiver", "gps", "no data", "wiring", "elrs"],
+      "relatedModuleId": "mod-05-flight-controller-wiring",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Flight Controller UART & Serial Peripheral Setup",
+          "publisher": "Betaflight / ArduPilot Official Docs",
+          "referenceId": "FC-WIRING-STD-05"
+        }
+      ]
+    },
+    {
+      "id": "faq-13-usb-not-connecting",
+      "question": "My flight controller lights up on USB, but Betaflight/INAV/Mission Planner will not detect a COM port.",
+      "shortAnswer": "First swap to a verified data-capable USB cable (many charging cables lack data wires); next check USB drivers (CP210x/STM32 VCP/WinUSB) and avoid holding the BOOT button unless flashing DFU.",
+      "detailedAnswer": "Over half of club USB connection issues are charge-only cables or loose USB-C ports. If the FC enters DFU mode instead of normal VCP mode, inspect whether the physical BOOT button is stuck or whether the firmware flash was incomplete. On Android OTG connections, confirm your USB-C/OTG adapter supports host data transfer.",
+      "commonPitfalls": [
+        "Trying three different apps before testing a known-good USB data cable.",
+        "Leaving another configurator or GCS open in the background locking the same COM port."
+      ],
+      "topics": ["FLIGHT_CONTROLLER", "ANDROID"],
+      "stage": "TROUBLESHOOTING",
+      "safetyLevel": "STANDARD",
+      "tags": ["usb", "com port", "dfu", "driver", "cable", "connect", "android otg"],
+      "relatedModuleId": "mod-05-flight-controller-wiring",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Betaflight USB & DFU Troubleshooting Guide",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-USB"
+        }
+      ]
+    },
+    {
+      "id": "faq-14-betaflight-wont-arm",
+      "question": "Why won't my Betaflight drone arm when I flip the Arm switch?",
+      "shortAnswer": "Enable 'Warnings' in your OSD or check the Setup tab to read the exact Arming Disable Flag (such as MSP, THROTTLE, ANGLE, RX_FAILSAFE, or CALIB).",
+      "detailedAnswer": "Betaflight always tells you why it blocked arming. Common causes: 'MSP' (USB still plugged in), 'THROTTLE' (throttle stick above minimum or min_check too low), 'ANGLE' (drone tilted >25 deg or accelerometer uncalibrated), 'RX_FAILSAFE' (radio unbound or receiver protocol mismatch), 'ARM_SWITCH' (switch was already in Arm position at power-up — toggle off then on), or 'DSHOT_TELEM' (bidirectional DShot enabled on an ESC that lacks Bluejay/BLHeli_32/AM32 support).",
+      "commonPitfalls": [
+        "Leaving the USB cable connected while trying to arm.",
+        "Enabling Bidirectional DShot on stock BLHeli_S firmware without flashing Bluejay first (triggers RPMFILTER / DSHOT_TELEM block)."
+      ],
+      "topics": ["BETAFLIGHT", "ESC"],
+      "stage": "TROUBLESHOOTING",
+      "safetyLevel": "CAUTION",
+      "tags": ["wont arm", "arming", "flags", "msp", "throttle", "betaflight", "dshot"],
+      "relatedModuleId": "mod-07-betaflight-setup",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Betaflight Arming Prevention Flags Reference",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-FAILSAFE"
+        }
+      ]
+    },
+    {
+      "id": "faq-15-flip-on-takeoff",
+      "question": "My drone flips violently onto its back the instant I arm or raise throttle! What caused it?",
+      "shortAnswer": "Disarm immediately and check the 4-point checklist: (1) FC board alignment, (2) motor order mapping, (3) motor spin direction, and (4) propeller CW/CCW installation.",
+      "detailedAnswer": "When any one of those four items is wrong, the flight controller's gyro tries to correct a tiny tilt and accidentally pushes the tilt harder, flipping the drone in milliseconds. Remove props, verify the 3D preview tilts accurately in the Setup tab, verify motors 1-4 spin in the right positions and directions in the Motors tab, confirm the Props-In/Props-Out toggle matches, and double-check every blade's leading edge.",
+      "commonPitfalls": [
+        "Re-arming repeatedly hoping it will fly straight — this burns ESCs and snaps arms.",
+        "Checking props visually without also verifying the 3D gyro orientation in Setup."
+      ],
+      "topics": ["BETAFLIGHT", "PROPELLER", "MOTOR", "FLIGHT_CONTROLLER"],
+      "stage": "TROUBLESHOOTING",
+      "safetyLevel": "CRITICAL",
+      "tags": ["flip", "takeoff", "freakout", "spaz", "runaway", "motor order", "orientation"],
+      "relatedModuleId": "mod-07-betaflight-setup",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Betaflight Runaway Takeoff & 4-Point Verification",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-MOTORS"
+        }
+      ]
+    },
+    {
+      "id": "faq-16-betaflight-vs-inav-vs-ardupilot",
+      "question": "Should my club build use Betaflight, INAV, or ArduPilot?",
+      "shortAnswer": "Choose Betaflight for agile FPV freestyle/racing, INAV for GPS cruising/fixed-wing/simple RTH, and ArduPilot for autonomous missions, payloads, MAVLink telemetry, and research UAVs.",
+      "detailedAnswer": "All three firmwares are free and open source, but optimized for different missions. Betaflight excels at high-rate acro flight performance and simple setup. INAV adds strong GPS position hold, fixed-wing stabilization, and reliable Return-to-Home on standard FPV flight controllers. ArduPilot provides industrial-grade EKF3 estimation, complex multi-waypoint missions, terrain following, companion-computer integration, and granular failsafes.",
+      "commonPitfalls": [
+        "Trying to run complex autonomous research missions on Betaflight.",
+        "Using ArduPilot on an underpowered STM32F411 FC with insufficient flash/RAM."
+      ],
+      "topics": ["BETAFLIGHT", "INAV", "ARDUPILOT", "FLIGHT_CONTROLLER"],
+      "stage": "FIRST_DAY",
+      "safetyLevel": "STANDARD",
+      "tags": ["betaflight", "inav", "ardupilot", "compare", "firmware", "which firmware"],
+      "relatedModuleId": "mod-08-inav-navigation",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Open-Source Flight Stack Selection Guide",
+          "publisher": "Drone Club Systems Engineering",
+          "referenceId": "CLUB-ARCH-01"
+        }
+      ]
+    },
+    {
+      "id": "faq-17-inav-toilet-bowl",
+      "question": "Why does my INAV quad circle ('toilet-bowl') in Nav PosHold or wander during RTH?",
+      "shortAnswer": "Almost always a misaligned compass orientation, skipped outdoor compass calibration, or magnetic interference from nearby ESC/battery power wires.",
+      "detailedAnswer": "In INAV, GPS gives velocity vectors while the magnetometer tells the FC which way the nose points. If the compass heading is off by even 20-30 degrees, position hold thrusts sideways, feeding a growing spiral. Verify physical magnetometer alignment outdoors against a real compass (0/90/180/270 deg), mount the GPS/compass away from high-current wires, and recalibrate away from metal structures.",
+      "commonPitfalls": [
+        "Calibrating the compass next to a steel table, laptop, or concrete slab with rebar.",
+        "Assuming the GPS module's silkscreen arrow matches the internal compass chip orientation without checking the compass datasheet."
+      ],
+      "topics": ["INAV", "FLIGHT_CONTROLLER"],
+      "stage": "TROUBLESHOOTING",
+      "safetyLevel": "CRITICAL",
+      "tags": ["inav", "toilet bowl", "poshold", "compass", "magnetometer", "rth", "circling"],
+      "relatedModuleId": "mod-08-inav-navigation",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "INAV Compass Calibration & PosHold Troubleshooting",
+          "publisher": "iNavFlight Project",
+          "referenceId": "INAV-WIKI-NAV"
+        }
+      ]
+    },
+    {
+      "id": "faq-18-ardupilot-prearm",
+      "question": "ArduPilot refuses to arm with a 'PreArm:' error. Should I set ARMING_CHECK to 0?",
+      "shortAnswer": "No! PreArm errors protect you from flyaways and crashes. Read the exact message in your GCS HUD and fix the specific sensor, calibration, RC, or battery fault.",
+      "detailedAnswer": "ArduPilot checks accelerometer consistency, compass health, EKF variance, GPS lock (in GPS modes), RC calibration, voltage, and logging before allowing motors to arm. Disabling ARMING_CHECK masks real hardware failures like a detached compass or uncalibrated radio. Fix the root cause — for example calibrating sensors outdoors or checking battery voltage monitor scaling.",
+      "commonPitfalls": [
+        "Trying to arm in Loiter mode indoors where there is no GPS lock (test bench arming without props in Stabilize, or test Loiter outdoors with 3D fix).",
+        "Copying random parameter files from the internet without inspecting ARMING_CHECK and failsafe values."
+      ],
+      "topics": ["ARDUPILOT", "DATA"],
+      "stage": "TROUBLESHOOTING",
+      "safetyLevel": "CRITICAL",
+      "tags": ["ardupilot", "prearm", "arming_check", "ekf", "wont arm", "qgroundcontrol", "mission planner"],
+      "relatedModuleId": "mod-09-ardupilot-architecture",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ArduPilot Pre-Arm Safety Checks Reference",
+          "publisher": "ArduPilot Official Documentation",
+          "referenceId": "AP-DOCS-PREARM"
+        }
+      ]
+    },
+    {
+      "id": "faq-19-altitude-frames",
+      "question": "What is the difference between Relative, AGL (Terrain), and AMSL altitude in Mission Planning?",
+      "shortAnswer": "Relative is height above your takeoff Home point; AGL/Terrain is height above the ground directly under each waypoint; AMSL is height above sea level.",
+      "detailedAnswer": "On flat ground, Relative altitude is simple and predictable. On sloped hills, a 30 m Relative waypoint over a hill that rises 35 m above Home will crash into the hillside — use Terrain/AGL with verified elevation data or raise altitude safely. Never accidentally enter a low number like 30 m in AMSL mode when your launch site is above 30 m elevation.",
+      "commonPitfalls": [
+        "Mixing AMSL and Relative waypoints in the same mission.",
+        "Assuming Relative altitude automatically climbs over hills or trees."
+      ],
+      "topics": ["MISSION_PLANNING", "ARDUPILOT", "INAV"],
+      "stage": "FIRST_FLIGHT",
+      "safetyLevel": "CRITICAL",
+      "tags": ["mission planning", "altitude", "agl", "amsl", "relative", "terrain", "waypoints"],
+      "relatedModuleId": "mod-10-mission-planning-ops",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ArduPilot Mission Planning Altitude Frames",
+          "publisher": "ArduPilot Official Documentation",
+          "referenceId": "AP-DOCS-MISSION"
+        }
+      ]
+    },
+    {
+      "id": "faq-20-geofence-rth-altitude",
+      "question": "How high should I set my Return-to-Home (RTL/RTH) altitude and geofence?",
+      "shortAnswer": "Set RTL/RTH altitude at least 10-15 meters above the tallest obstacle in your flying area, and set your geofence strictly below legal airspace ceilings and inside your club boundary.",
+      "detailedAnswer": "Walk or inspect your field perimeter to estimate the tallest trees, light poles, and buildings. If the tallest tree is 20 m, an RTL altitude of 35 m gives clean clearance even with barometer drift. Keep geofence radius tight enough to maintain Visual Line of Sight (VLOS) and verify FENCE_ACTION is set to RTL or Land.",
+      "commonPitfalls": [
+        "Leaving default RTL altitude at 15 m at a field surrounded by 25 m trees.",
+        "Setting a geofence altitude lower than the RTL altitude (causes immediate fence breach during RTL)."
+      ],
+      "topics": ["MISSION_PLANNING", "INAV", "ARDUPILOT"],
+      "stage": "FIRST_FLIGHT",
+      "safetyLevel": "CRITICAL",
+      "tags": ["geofence", "rtl", "rth", "altitude", "fence", "safety", "obstacles"],
+      "relatedModuleId": "mod-10-mission-planning-ops",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ArduPilot Cylindrical & Polygon Geofencing Guide",
+          "publisher": "ArduPilot Official Documentation",
+          "referenceId": "AP-DOCS-FENCE"
+        }
+      ]
+    },
+    {
+      "id": "faq-21-lq-vs-rssi",
+      "question": "What is the difference between Link Quality (LQ) and RSSI dBm in my telemetry/OSD?",
+      "shortAnswer": "LQ (0-100%) tells you what percentage of radio packets are actually getting through; RSSI dBm tells you raw signal power relative to your packet rate's sensitivity floor.",
+      "detailedAnswer": "On ExpressLRS and Crossfire, LQ can remain near 100% even at -95 dBm until you approach the noise floor, then drop rapidly. Conversely, strong local RF interference can cause LQ to drop even when RSSI dBm looks strong. Put BOTH LQ and RSSI dBm on your OSD/telemetry screen and turn back well before LQ drops below 70% or RSSI approaches your packet-rate limit.",
+      "commonPitfalls": [
+        "Watching only RSSI dBm and missing RF interference that crashes LQ.",
+        "Running 500 Hz packet rate for long-range flight instead of a higher-sensitivity rate like 50 Hz or 150 Hz."
+      ],
+      "topics": ["DATA", "BETAFLIGHT"],
+      "stage": "FIRST_FLIGHT",
+      "safetyLevel": "CAUTION",
+      "tags": ["lq", "rssi", "dbm", "telemetry", "elrs", "crossfire", "osd", "range"],
+      "relatedModuleId": "mod-06-data-telemetry-blackbox",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "ExpressLRS Telemetry & Link Quality Guide",
+          "publisher": "ExpressLRS Official Documentation",
+          "referenceId": "ELRS-DOCS-TELEM"
+        }
+      ]
+    },
+    {
+      "id": "faq-22-blackbox-hot-motors",
+      "question": "My motors come down very hot after a short flight. How do I diagnose the cause using data?",
+      "shortAnswer": "Stop flying immediately, inspect for loose frame/prop screws and bent props, then record a 20-second hover in Blackbox/Dataflash to separate mechanical vibration noise from excessive PID D-term gain.",
+      "detailedAnswer": "Hot motors waste battery and can demagnetize magnets or melt winding enamel. Common causes in order of likelihood: (1) loose frame bolts, loose FC stack, or damaged props injecting high-frequency gyro noise; (2) too little gyro/D-term filtering or overly high D-gain; (3) motor mounting screws touching stator windings; (4) prop pitch/motor KV mismatch for the battery voltage. Always fix mechanical noise before tweaking software filters.",
+      "commonPitfalls": [
+        "Keeping flying while motors are too hot to touch for 5 seconds.",
+        "Raising PID gains when the real issue is a cracked frame arm or bent propeller."
+      ],
+      "topics": ["DATA", "MOTOR", "BETAFLIGHT", "FRAME"],
+      "stage": "TROUBLESHOOTING",
+      "safetyLevel": "CAUTION",
+      "tags": ["hot motors", "blackbox", "vibration", "noise", "pid", "desync", "logging"],
+      "relatedModuleId": "mod-06-data-telemetry-blackbox",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Betaflight Blackbox Noise Analysis & Tuning Guide",
+          "publisher": "Betaflight Official Documentation",
+          "referenceId": "BF-DOCS-BLACKBOX"
+        }
+      ]
+    }
+  ],
+  "fieldChecklists": [
+    {
+      "id": "chk-bench-powerup",
+      "title": "Bench Power-Up Gate (First Plug-In / Post-Repair)",
+      "description": "Complete in exact order every time before connecting a battery on a workbench.",
+      "safetyLevel": "CRITICAL",
+      "items": [
+        {
+          "id": "bp-1",
+          "text": "PROPS OFF: All propellers physically removed and placed away from the aircraft.",
+          "verificationHint": "Never rely on a software disarm switch on the bench."
+        },
+        {
+          "id": "bp-2",
+          "text": "Visual & Mechanical Clearance: Motor screws clear windings; zero bare pads touch carbon fiber.",
+          "verificationHint": "Inspect underside of ESC, FC, and capacitor leads."
+        },
+        {
+          "id": "bp-3",
+          "text": "Polarity & Continuity Check: XT60/XT30 and capacitor polarity verified; multimeter shows no dead short.",
+          "verificationHint": "Brief continuity beep while capacitor charges is normal; sustained tone = STOP."
+        },
+        {
+          "id": "bp-4",
+          "text": "Smoke Stopper Inline: Connect battery through 1A-2A smoke stopper first.",
+          "verificationHint": "Confirm green status LED, clean ESC startup tones, and zero hot components."
+        },
+        {
+          "id": "bp-5",
+          "text": "VTX Antenna Attached: Ensure VTX/telemetry RF antennas are screwed on before powering transmitters.",
+          "verificationHint": "Powering an RF transmitter without an antenna can burn its power amplifier."
+        }
+      ]
+    },
+    {
+      "id": "chk-preflight-field",
+      "title": "Pre-Flight Field Gate (Before Every Pack)",
+      "description": "Sequential field verification before arming any multirotor or autonomous UAV.",
+      "safetyLevel": "CRITICAL",
+      "items": [
+        {
+          "id": "pf-1",
+          "text": "Airspace, Weather & Spotter: Clear VLOS, safe wind margin, spotter briefed, people behind flight line.",
+          "verificationHint": "Announce 'Plugged in' and 'Arming' clearly to nearby pilots."
+        },
+        {
+          "id": "pf-2",
+          "text": "Airframe & Propellers: Frame screws snug, props undamaged, CW/CCW orientation right, prop nuts tight.",
+          "verificationHint": "Check for hairline cracks near prop hubs and motor arms."
+        },
+        {
+          "id": "pf-3",
+          "text": "Battery & CG: Pack balanced (~4.20V/cell for full LiPo), double-strapped tightly, balance lead tucked clear of props.",
+          "verificationHint": "Verify center of gravity sits centered over the thrust plane."
+        },
+        {
+          "id": "pf-4",
+          "text": "Radio, Modes & Failsafe: Transmitter on right model, throttle low, Arm switch disarmed, valid OSD/GCS telemetry & LQ.",
+          "verificationHint": "For GPS/Autonomous craft, confirm solid 3D fix, Home set, and zero PreArm errors."
+        },
+        {
+          "id": "pf-5",
+          "text": "Launch Zone Clear: Place craft facing away from pilots, step back safely, confirm clear launch area before arming.",
+          "verificationHint": "Perform a brief 2-meter stability hover check before flying away."
+        }
+      ]
+    }
+  ]
+}

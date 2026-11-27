@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI — App identity strings
+     Edit app_name to rename the launcher label displayed on Android devices. -->
+<resources>
+    <string name="app_name">Onboard</string>
+</resources>

@@ -1,0 +1,55 @@
+# CI — Build, Content Integrity Tests, Android Lint & Test Candidate Packaging
+name: Android CI
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify-and-package:
+    name: Build, Test, Lint & Package APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Unit & Knowledge Base Integrity Tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Run Android Lint Static Checks
+        run: ./gradlew lintDebug --stacktrace
+
+      - name: Build Debug and Unsigned Release Candidate APKs
+        run: ./gradlew assembleDebug assembleRelease --stacktrace
+
+      - name: Generate SHA-256 Checksums
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/onboard-0.1.0-rc.1-${GITHUB_SHA::7}-debug.apk"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "dist/onboard-0.1.0-rc.1-${GITHUB_SHA::7}-release-unsigned.apk"
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload Candidate APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: onboard-candidate-apks
+          path: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/reports/lint-results-debug.html
+          retention-days: 14

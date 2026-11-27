@@ -1,0 +1,25 @@
+# Gradle & Android build outputs
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# IDE & OS metadata
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Keystores and signing secrets (never commit!)
+*.jks
+*.keystore
+signing.properties
+keystore.properties
+
+# Local release packaging staging (keep versioned artifacts outside git history)
+dist/
