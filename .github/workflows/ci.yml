@@ -1,11 +1,15 @@
-# CI — Build, Content Integrity Tests, Android Lint & Test Candidate Packaging
+# CI — Build, Content Integrity Tests, Android Lint, Candidate Packaging & Tag Prerelease
 name: Android CI
 
 on:
   push:
     branches: ["main", "feat/**"]
+    tags: ["v*"]
   pull_request:
     branches: ["main"]
+
+permissions:
+  contents: write
 
 jobs:
   verify-and-package:
@@ -55,3 +59,22 @@ jobs:
             app/build/reports/tests/testDebugUnitTest/
             app/build/reports/lint-results-debug.html
           retention-days: 14
+
+      - name: Publish GitHub Release on Version Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PRERELEASE_FLAG=""
+          TIER_LABEL="Release"
+          if [[ "$TAG" == *"-"* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+            TIER_LABEL="Test Candidate (Prerelease)"
+          fi
+          gh release create "$TAG" \
+            dist/*.apk \
+            dist/SHA256SUMS.txt \
+            $PRERELEASE_FLAG \
+            --title "Onboard ${TAG} — ${TIER_LABEL}" \
+            --notes-file CHANGELOG.md
