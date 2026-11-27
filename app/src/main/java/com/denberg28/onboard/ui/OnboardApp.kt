@@ -152,7 +152,14 @@ fun OnboardApp(viewModel: OnboardViewModel) {
                             onSelectCellCount = viewModel::selectCellCount,
                             onCapacityChange = viewModel::updateCapacityInput,
                             onCRatingChange = viewModel::updateCRatingInput,
-                            onDrawChange = viewModel::updateEstimatedDrawInput
+                            onDrawChange = viewModel::updateEstimatedDrawInput,
+                            onSelectAirframe = viewModel::selectSizerAirframe,
+                            onSelectMission = viewModel::selectSizerMission,
+                            onSelectOperation = viewModel::selectSizerOperation,
+                            onAirframeGramsChange = viewModel::updateSizerAirframeGrams,
+                            onBatteryGramsChange = viewModel::updateSizerBatteryGrams,
+                            onPayloadGramsChange = viewModel::updateSizerPayloadGrams,
+                            onThrustPerMotorChange = viewModel::updateSizerThrustPerMotor
                         )
                         MainTab.CLUB -> ClubScreen(
                             knowledgeBase = kb,

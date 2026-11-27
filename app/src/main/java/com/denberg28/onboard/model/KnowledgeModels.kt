@@ -3,12 +3,13 @@ package com.denberg28.onboard.model
 import kotlinx.serialization.Serializable
 
 // Domain — Authoritative topic taxonomy
-// Covers all 14 core drone club onboarding domains. Every entry must have verified
-// learning module and FAQ coverage (enforced by KnowledgeBaseIntegrityTest).
+// Covers all 15 core drone club onboarding domains (hardware, firmware, ops, and CAAP regulations).
+// Every entry must have verified learning module and FAQ coverage (enforced by KnowledgeBaseIntegrityTest).
 @Serializable
 enum class DomainTopic(val displayName: String) {
     ANDROID("Android Field Tools"),
     DRONE("Drone Fundamentals"),
+    CAAP_REGULATIONS("CAAP Regulations"),
     DATA("Data & Telemetry"),
     BETAFLIGHT("Betaflight"),
     INAV("INAV"),

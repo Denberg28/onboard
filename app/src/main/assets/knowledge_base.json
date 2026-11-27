@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.1.0",
+  "contentVersion": "0.2.0",
   "lastReviewedDate": "2026-11-27",
   "clubName": "Drone Club Onboarding",
   "modules": [
@@ -14,7 +14,11 @@
       "safetyLevel": "CRITICAL",
       "estimatedMinutes": 8,
       "prerequisiteIds": [],
-      "topics": ["DRONE", "PROPELLER", "ANDROID"],
+      "topics": [
+        "DRONE",
+        "PROPELLER",
+        "ANDROID"
+      ],
       "learningObjectives": [
         "Apply the club's Props-Off bench rule and active pilot callouts before powering any aircraft.",
         "Explain how opposing CW and CCW rotors cancel yaw torque and produce pitch, roll, yaw, and thrust.",
@@ -118,9 +122,9 @@
       "lastReviewedDate": "2026-11-27",
       "sources": [
         {
-          "title": "FAA Recreational Flyers & Safety Guidelines",
-          "publisher": "Federal Aviation Administration",
-          "referenceId": "FAA-44809-VLOS"
+          "title": "PCAR Part 11 — Remotely Piloted Aircraft Systems (RPAS)",
+          "publisher": "Civil Aviation Authority of the Philippines (CAAP)",
+          "referenceId": "CAAP-PCAR-11"
         },
         {
           "title": "Club Standard Operating Procedures — Flight Line & Bench Safety",
@@ -130,16 +134,153 @@
       ]
     },
     {
-      "id": "mod-02-frame-motors-props",
+      "id": "mod-02-caap-regulations",
       "order": 2,
+      "title": "CAAP Regulations & Vital Flight Operations",
+      "subtitle": "Philippine PCAR Part 11 airspace limits, 7 kg rule, permits, wind, and emergency response",
+      "track": "ALL_NEW_MEMBERS",
+      "stage": "FIRST_DAY",
+      "safetyLevel": "CRITICAL",
+      "estimatedMinutes": 9,
+      "prerequisiteIds": [
+        "mod-01-club-safety-foundations"
+      ],
+      "topics": [
+        "CAAP_REGULATIONS",
+        "DRONE",
+        "MISSION_PLANNING"
+      ],
+      "learningObjectives": [
+        "Memorize CAAP PCAR Part 11 hard limits: 7 kg MTOW cutoff, 400 ft AGL ceiling, 10 km airport buffer, and 30 m people clearance.",
+        "Distinguish non-commercial recreational operations from commercial operations requiring CAAP registration, Controller Certificate, and ROC.",
+        "Apply vital field survival habits: headwind outbound planning, Vortex Ring State (VRS) escape, MTOW margins, and manned-aircraft right-of-way."
+      ],
+      "sections": [
+        {
+          "id": "m2c-s1",
+          "heading": "CAAP PCAR Part 11 — The Four Hard Numbers",
+          "body": "Philippine airspace is regulated by the Civil Aviation Authority of the Philippines (CAAP) under PCAR Parts 2, 4, and 11. Every club pilot must know the mandatory operational boundaries before launching.",
+          "keyPoints": [
+            "Max Altitude: 400 ft (122 m) AGL in uncontrolled airspace.",
+            "Airport Buffer: Stay at least 10 km from any Airport Reference Point (ARP).",
+            "People & Crowds: Keep >= 30 m horizontal distance from uninvolved persons; never fly over schools, marketplaces, or crowds.",
+            "Visibility: Daylight hours only, good weather (VMC), and continuous Visual Line of Sight (VLOS); never fly near fires or emergency operations."
+          ],
+          "calloutKind": "SAFETY",
+          "calloutText": "Night flights, BVLOS, flying above 400 ft AGL, inside a 10 km airport zone, or over populated areas require an approved CAAP Special Flight Permit."
+        },
+        {
+          "id": "m2c-s2",
+          "heading": "7 kg MTOW Rule, Commercial Permits & Local LGUs",
+          "body": "CAAP classifies operations by both aircraft gross weight (MTOW) and commercial intent. Misunderstanding the commercial definition is one of the most common legal violations.",
+          "keyPoints": [
+            "Small RPA (<= 7 kg gross weight) for pure recreational/hobby flight: No CAAP registration or Controller Certificate required when flying strictly inside PCAR Part 11 limits.",
+            "Large RPA (> 7 kg MTOW) OR ANY Commercial flight (paid shoot, mapping, inspection, crop spraying — even sub-250g): Mandatory CAAP Registration & Marking, RPA Controller Certificate, and RPAS Operator Certificate (ROC).",
+            "LGU & Privacy Rules: Tourist islands, parks, and barangays (e.g., Boracay, El Nido) enforce separate LGU permits; filming must also comply with the Data Privacy Act (RA 10173) and Anti-Voyeurism Act (RA 9995)."
+          ],
+          "calloutKind": "COMMON_MISTAKE",
+          "calloutText": "A single paid brand clip, wedding shot, or sponsored social media shoot counts as Commercial under CAAP regardless of how small the drone is — always verify latest CAAP circulars at caap.gov.ph."
+        },
+        {
+          "id": "m2c-s3",
+          "heading": "Vital Field Survival Habits Every Pilot Must Know",
+          "body": "Legal compliance keeps the club flying; operational discipline keeps aircraft intact and bystanders safe when conditions change mid-flight.",
+          "keyPoints": [
+            "Manned Aircraft Right-of-Way: Immediately descend and land whenever helicopters or low-flying aircraft approach.",
+            "Wind Strategy: Fly outbound INTO the headwind so the tailwind assists your return leg on lower battery.",
+            "Vortex Ring State (VRS): Rapid vertical descent into your own propwash causes sudden wobble and loss of lift — escape by pitching forward/sideways into clean air, NOT just slamming full throttle vertically.",
+            "MTOW & TWR Margin: Keep Thrust-to-Weight >= 2.0:1 (hover <= 50% thrust) so the aircraft retains recovery authority in gusts. Use Tools -> Sizer to verify before building."
+          ],
+          "calloutKind": "FIELD_TIP",
+          "calloutText": "Verify your launch site distance to the nearest airport (10 km radius) and check local barangay/LGU advisories before unpacking batteries."
+        }
+      ],
+      "skillTransferChecklist": [
+        {
+          "id": "m2c-c1",
+          "text": "Measure your flying site's distance to the nearest airport ARP and confirm >= 10 km clearance (or valid CAAP permit).",
+          "verificationHint": "Check on a map app before heading out — major urban areas like Metro Manila sit largely inside the 10 km NAIA buffer."
+        },
+        {
+          "id": "m2c-c2",
+          "text": "Weigh a flight-ready aircraft (with battery and payload) and classify its CAAP status in Onboard Tools -> Sizer.",
+          "verificationHint": "Confirm MTOW <= 7.0 kg for recreational Small RPA and TWR >= 2.0:1."
+        },
+        {
+          "id": "m2c-c3",
+          "text": "Brief your spotter on manned-aircraft abort calls and wind-direction outbound/return planning before launch.",
+          "verificationHint": "Agree on immediate 'Manned aircraft — descend now!' callout protocol."
+        }
+      ],
+      "masteryQuiz": [
+        {
+          "id": "m2c-q1",
+          "prompt": "Under CAAP PCAR Part 11, what are the standard recreational Small RPA limits without a Special Flight Permit?",
+          "options": [
+            "Up to 15 kg, 1000 ft AGL, 2 km from airports, night allowed",
+            "Up to 7 kg MTOW, max 400 ft (122 m) AGL, >= 10 km from airports, >= 30 m from uninvolved people, daylight & VLOS",
+            "Up to 25 kg, 500 ft AGL, 5 km from airports, BVLOS allowed",
+            "No altitude or airport distance limits apply to hobbyists"
+          ],
+          "correctIndex": 1,
+          "explanation": "CAAP PCAR Part 11 sets 7 kg MTOW for non-commercial Small RPA, 400 ft (122 m) AGL max altitude, 10 km airport ARP buffer, 30 m distance from uninvolved persons, and daylight VLOS."
+        },
+        {
+          "id": "m2c-q2",
+          "prompt": "A club member is hired to film a paid real-estate video using a 249 g drone. Which CAAP rule applies?",
+          "options": [
+            "Exempt from CAAP rules because the drone is under 250 g",
+            "Commercial operation requires CAAP Aircraft Registration, RPA Controller Certificate, and RPAS Operator Certificate regardless of weight",
+            "Only needs verbal approval from the property guard",
+            "Exempt as long as the flight is under 5 minutes"
+          ],
+          "correctIndex": 1,
+          "explanation": "CAAP classifies any revenue/commercial flight as Commercial RPAS regardless of aircraft weight, requiring registration, Controller Certificate, and ROC."
+        },
+        {
+          "id": "m2c-q3",
+          "prompt": "Your multirotor begins wobbling violently and sinking fast during a steep straight-down descent (Vortex Ring State). What is the safest recovery action?",
+          "options": [
+            "Cut throttle to zero immediately at high altitude",
+            "Pitch forward or roll sideways smoothly out of your own downwash while adding moderate throttle",
+            "Spin full yaw left and right while descending vertically",
+            "Turn off the radio transmitter"
+          ],
+          "correctIndex": 1,
+          "explanation": "In VRS, the rotors recirculate turbulent air directly beneath them. Moving horizontally out of the downwash column restores clean lift immediately."
+        }
+      ],
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "PCAR Parts 2, 4 & 11 — Remotely Piloted Aircraft Systems (RPAS) Framework",
+          "publisher": "Civil Aviation Authority of the Philippines (CAAP)",
+          "referenceId": "CAAP-PCAR-11"
+        },
+        {
+          "title": "RA 10173 (Data Privacy Act) & RA 9995 — Aerial Imaging Compliance Notes",
+          "publisher": "Philippine Statutory Reference / Club SOP",
+          "referenceId": "PH-RA10173-9995"
+        }
+      ]
+    },
+    {
+      "id": "mod-02-frame-motors-props",
+      "order": 3,
       "title": "Frame, Motors & Propellers",
       "subtitle": "Airframe assembly, carbon conductivity, motor KV matching, and prop geometry",
       "track": "ALL_NEW_MEMBERS",
       "stage": "BENCH_BUILD",
       "safetyLevel": "CRITICAL",
       "estimatedMinutes": 10,
-      "prerequisiteIds": ["mod-01-club-safety-foundations"],
-      "topics": ["FRAME", "MOTOR", "PROPELLER"],
+      "prerequisiteIds": [
+        "mod-01-club-safety-foundations"
+      ],
+      "topics": [
+        "FRAME",
+        "MOTOR",
+        "PROPELLER"
+      ],
       "learningObjectives": [
         "Prevent electrical shorts caused by conductive carbon fiber frames and oversized motor screws.",
         "Match brushless motor stator size and KV rating appropriately to battery cell count (4S vs 6S).",
@@ -254,15 +395,20 @@
     },
     {
       "id": "mod-03-battery-safety",
-      "order": 3,
+      "order": 4,
       "title": "LiPo & Li-Ion Battery Mastery",
       "subtitle": "Cell chemistry limits, safe charging, storage voltage, and fire prevention",
       "track": "ALL_NEW_MEMBERS",
       "stage": "FIRST_DAY",
       "safetyLevel": "CRITICAL",
       "estimatedMinutes": 10,
-      "prerequisiteIds": ["mod-01-club-safety-foundations"],
-      "topics": ["BATTERY", "POWER_MANAGEMENT"],
+      "prerequisiteIds": [
+        "mod-01-club-safety-foundations"
+      ],
+      "topics": [
+        "BATTERY",
+        "POWER_MANAGEMENT"
+      ],
       "learningObjectives": [
         "Recall exact safe voltage limits for standard LiPo, LiHV, and Li-Ion packs.",
         "Charge packs safely at 1C using balance mode and recognize parallel-charging hazards.",
@@ -377,15 +523,21 @@
     },
     {
       "id": "mod-04-power-management-esc",
-      "order": 4,
+      "order": 5,
       "title": "Power Management & ESC Architecture",
       "subtitle": "Polarity protection, BEC voltage rails, smoke stoppers, and DShot ESC protocols",
       "track": "ALL_NEW_MEMBERS",
       "stage": "BENCH_BUILD",
       "safetyLevel": "CRITICAL",
       "estimatedMinutes": 11,
-      "prerequisiteIds": ["mod-02-frame-motors-props", "mod-03-battery-safety"],
-      "topics": ["POWER_MANAGEMENT", "ESC"],
+      "prerequisiteIds": [
+        "mod-02-frame-motors-props",
+        "mod-03-battery-safety"
+      ],
+      "topics": [
+        "POWER_MANAGEMENT",
+        "ESC"
+      ],
       "learningObjectives": [
         "Verify XT60/XT30 polarity, low-ESR capacitor placement, and regulated BEC voltage rails before power-up.",
         "Use a current-limiting smoke stopper properly and recognize what it can and cannot protect.",
@@ -500,15 +652,20 @@
     },
     {
       "id": "mod-05-flight-controller-wiring",
-      "order": 5,
+      "order": 6,
       "title": "Flight Controller, Sensors & Bench Integration",
       "subtitle": "FC anatomy, UART TX/RX rules, I2C compass isolation, and clean wiring",
       "track": "ALL_NEW_MEMBERS",
       "stage": "BENCH_BUILD",
       "safetyLevel": "CAUTION",
       "estimatedMinutes": 10,
-      "prerequisiteIds": ["mod-04-power-management-esc"],
-      "topics": ["FLIGHT_CONTROLLER", "POWER_MANAGEMENT"],
+      "prerequisiteIds": [
+        "mod-04-power-management-esc"
+      ],
+      "topics": [
+        "FLIGHT_CONTROLLER",
+        "POWER_MANAGEMENT"
+      ],
       "learningObjectives": [
         "Explain the role of the MCU, gyro/IMU, barometer, OSD, UARTs, and I2C buses on a flight controller.",
         "Wire serial peripherals correctly using TX-to-RX crossover and verify I2C SDA-to-SDA / SCL-to-SCL rules.",
@@ -618,15 +775,21 @@
     },
     {
       "id": "mod-06-data-telemetry-blackbox",
-      "order": 6,
+      "order": 7,
       "title": "Telemetry, OSD Data & Blackbox Diagnostics",
       "subtitle": "Diagnosing radio link, battery health, and vibrations with real data",
       "track": "ALL_NEW_MEMBERS",
       "stage": "FIRST_FLIGHT",
       "safetyLevel": "STANDARD",
       "estimatedMinutes": 9,
-      "prerequisiteIds": ["mod-05-flight-controller-wiring"],
-      "topics": ["DATA", "FLIGHT_CONTROLLER", "BATTERY"],
+      "prerequisiteIds": [
+        "mod-05-flight-controller-wiring"
+      ],
+      "topics": [
+        "DATA",
+        "FLIGHT_CONTROLLER",
+        "BATTERY"
+      ],
       "learningObjectives": [
         "Interpret Link Quality (LQ) vs RSSI dBm correctly on modern ELRS/Crossfire radio links.",
         "Configure essential OSD/telemetry warnings including average cell voltage and calibrated mAh drawn.",
@@ -741,15 +904,22 @@
     },
     {
       "id": "mod-07-betaflight-setup",
-      "order": 7,
+      "order": 8,
       "title": "Betaflight FPV Configuration & Failsafe",
       "subtitle": "Receiver setup, AUX modes, arming flags, motor verification, and failsafe testing",
       "track": "FPV_BETAFLIGHT",
       "stage": "FIRST_FLIGHT",
       "safetyLevel": "CRITICAL",
       "estimatedMinutes": 11,
-      "prerequisiteIds": ["mod-05-flight-controller-wiring", "mod-06-data-telemetry-blackbox"],
-      "topics": ["BETAFLIGHT", "ESC", "FLIGHT_CONTROLLER"],
+      "prerequisiteIds": [
+        "mod-05-flight-controller-wiring",
+        "mod-06-data-telemetry-blackbox"
+      ],
+      "topics": [
+        "BETAFLIGHT",
+        "ESC",
+        "FLIGHT_CONTROLLER"
+      ],
       "learningObjectives": [
         "Verify Betaflight target firmware, receiver channel map (AETR1234), and stick endpoints (1000-1500-2000).",
         "Configure Arm, Pre-Arm, Flight Modes, and Beeper cleanly on AUX switches and diagnose Arming Disable Flags.",
@@ -861,15 +1031,22 @@
     },
     {
       "id": "mod-08-inav-navigation",
-      "order": 8,
+      "order": 9,
       "title": "INAV GPS Navigation & Return-to-Home",
       "subtitle": "Sensor calibration, compass alignment, GPS lock quality, and safe Nav RTH setup",
       "track": "GPS_INAV",
       "stage": "FIRST_FLIGHT",
       "safetyLevel": "CRITICAL",
       "estimatedMinutes": 11,
-      "prerequisiteIds": ["mod-05-flight-controller-wiring", "mod-06-data-telemetry-blackbox"],
-      "topics": ["INAV", "FLIGHT_CONTROLLER", "MISSION_PLANNING"],
+      "prerequisiteIds": [
+        "mod-05-flight-controller-wiring",
+        "mod-06-data-telemetry-blackbox"
+      ],
+      "topics": [
+        "INAV",
+        "FLIGHT_CONTROLLER",
+        "MISSION_PLANNING"
+      ],
       "learningObjectives": [
         "Explain when INAV is preferred over Betaflight for GPS multirotors and fixed-wing aircraft.",
         "Complete accurate 6-point accelerometer calibration and interference-free magnetometer (compass) calibration.",
@@ -979,15 +1156,23 @@
     },
     {
       "id": "mod-09-ardupilot-architecture",
-      "order": 9,
+      "order": 10,
       "title": "ArduPilot Setup, EKF & Pre-Arm Safety",
       "subtitle": "Frame setup, MAVLink GCS, Extended Kalman Filter health, and strict pre-arm discipline",
       "track": "AUTONOMOUS_ARDUPILOT",
       "stage": "BENCH_BUILD",
       "safetyLevel": "CRITICAL",
       "estimatedMinutes": 12,
-      "prerequisiteIds": ["mod-05-flight-controller-wiring", "mod-06-data-telemetry-blackbox"],
-      "topics": ["ARDUPILOT", "ANDROID", "DATA", "FLIGHT_CONTROLLER"],
+      "prerequisiteIds": [
+        "mod-05-flight-controller-wiring",
+        "mod-06-data-telemetry-blackbox"
+      ],
+      "topics": [
+        "ARDUPILOT",
+        "ANDROID",
+        "DATA",
+        "FLIGHT_CONTROLLER"
+      ],
       "learningObjectives": [
         "Set up ArduCopter frame class/type, radio calibration, and MAVLink Ground Control Station (QGroundControl / Mission Planner).",
         "Understand Extended Kalman Filter (EKF) sensor fusion and why Pre-Arm safety checks exist.",
@@ -1097,15 +1282,22 @@
     },
     {
       "id": "mod-10-mission-planning-ops",
-      "order": 10,
+      "order": 11,
       "title": "Mission Planning, Geofencing & Field Operations",
       "subtitle": "Altitude frames, geofences, energy reserves, and safe autonomous mission execution",
       "track": "AUTONOMOUS_ARDUPILOT",
       "stage": "FIRST_FLIGHT",
       "safetyLevel": "CRITICAL",
       "estimatedMinutes": 11,
-      "prerequisiteIds": ["mod-09-ardupilot-architecture"],
-      "topics": ["MISSION_PLANNING", "ARDUPILOT", "INAV", "DATA"],
+      "prerequisiteIds": [
+        "mod-09-ardupilot-architecture"
+      ],
+      "topics": [
+        "MISSION_PLANNING",
+        "ARDUPILOT",
+        "INAV",
+        "DATA"
+      ],
       "learningObjectives": [
         "Distinguish Relative-to-Home, AGL (Terrain), and AMSL altitude frames to prevent terrain collisions.",
         "Design cylindrical/polygon geofences, obstacle-clearing RTL altitudes, and 20-30% battery/wind reserves.",
@@ -1229,10 +1421,21 @@
         "Buying a radio transmitter locked to an obsolete proprietary protocol.",
         "Buying a high-powered 5-inch quad before practicing in a simulator."
       ],
-      "topics": ["DRONE", "ANDROID"],
+      "topics": [
+        "DRONE",
+        "ANDROID"
+      ],
       "stage": "FIRST_DAY",
       "safetyLevel": "STANDARD",
-      "tags": ["club", "beginner", "start", "gear", "simulator", "first day", "what to buy"],
+      "tags": [
+        "club",
+        "beginner",
+        "start",
+        "gear",
+        "simulator",
+        "first day",
+        "what to buy"
+      ],
       "relatedModuleId": "mod-01-club-safety-foundations",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1252,10 +1455,20 @@
         "Thinking 'I am only checking OSD voltage for 5 seconds' and leaving props mounted.",
         "Holding a drone down by hand while testing motor direction with props on."
       ],
-      "topics": ["PROPELLER", "DRONE"],
+      "topics": [
+        "PROPELLER",
+        "DRONE"
+      ],
       "stage": "FIRST_DAY",
       "safetyLevel": "CRITICAL",
-      "tags": ["props off", "safety", "bench", "injury", "testing", "motors tab"],
+      "tags": [
+        "props off",
+        "safety",
+        "bench",
+        "injury",
+        "testing",
+        "motors tab"
+      ],
       "relatedModuleId": "mod-01-club-safety-foundations",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1275,10 +1488,20 @@
         "Leaving 'just in case' fully charged packs sitting in a bag all week.",
         "Storing batteries in hot cars or direct sunlight."
       ],
-      "topics": ["BATTERY"],
+      "topics": [
+        "BATTERY"
+      ],
       "stage": "FIRST_DAY",
       "safetyLevel": "CRITICAL",
-      "tags": ["lipo", "storage", "voltage", "3.85", "3.8", "charging", "battery care"],
+      "tags": [
+        "lipo",
+        "storage",
+        "voltage",
+        "3.85",
+        "3.8",
+        "charging",
+        "battery care"
+      ],
       "relatedModuleId": "mod-03-battery-safety",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1298,10 +1521,20 @@
         "Putting a freshly crashed hot battery straight into a backpack.",
         "Trying to 'revive' a 0V dead cell using NiMH charge mode indoors — major fire hazard."
       ],
-      "topics": ["BATTERY"],
+      "topics": [
+        "BATTERY"
+      ],
       "stage": "TROUBLESHOOTING",
       "safetyLevel": "CRITICAL",
-      "tags": ["puffed", "swollen", "damaged", "fire", "crash", "disposal", "lipo"],
+      "tags": [
+        "puffed",
+        "swollen",
+        "damaged",
+        "fire",
+        "crash",
+        "disposal",
+        "lipo"
+      ],
       "relatedModuleId": "mod-03-battery-safety",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1321,10 +1554,21 @@
         "Doing repeated full-throttle punch-outs on a 18650 Li-Ion pack.",
         "Applying Li-Ion's 3.0V landing threshold to a standard LiPo (which damages LiPo cells)."
       ],
-      "topics": ["BATTERY", "POWER_MANAGEMENT"],
+      "topics": [
+        "BATTERY",
+        "POWER_MANAGEMENT"
+      ],
       "stage": "BENCH_BUILD",
       "safetyLevel": "CAUTION",
-      "tags": ["lipo", "li-ion", "18650", "21700", "long range", "c-rating", "flight time"],
+      "tags": [
+        "lipo",
+        "li-ion",
+        "18650",
+        "21700",
+        "long range",
+        "c-rating",
+        "flight time"
+      ],
       "relatedModuleId": "mod-03-battery-safety",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1344,10 +1588,19 @@
         "Spooling up motors while plugged through a smoke stopper and mistaking its trip for a broken ESC.",
         "Skipping polarity checks on XT60 connectors and electrolytic capacitors."
       ],
-      "topics": ["POWER_MANAGEMENT"],
+      "topics": [
+        "POWER_MANAGEMENT"
+      ],
       "stage": "BENCH_BUILD",
       "safetyLevel": "CRITICAL",
-      "tags": ["smoke stopper", "multimeter", "short circuit", "first plug in", "capacitor", "xt60"],
+      "tags": [
+        "smoke stopper",
+        "multimeter",
+        "short circuit",
+        "first plug in",
+        "capacitor",
+        "xt60"
+      ],
       "relatedModuleId": "mod-04-power-management-esc",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1367,10 +1620,20 @@
         "Leaving 4 cm long uninsulated capacitor legs that flex, break, or touch the carbon frame.",
         "Using a 25V-rated capacitor on a 6S pack (fully charged 6S is 25.2V — always use at least 35V rating for 6S)."
       ],
-      "topics": ["POWER_MANAGEMENT", "ESC"],
+      "topics": [
+        "POWER_MANAGEMENT",
+        "ESC"
+      ],
       "stage": "BENCH_BUILD",
       "safetyLevel": "CRITICAL",
-      "tags": ["capacitor", "low-esr", "voltage spike", "6s", "polarity", "noise"],
+      "tags": [
+        "capacitor",
+        "low-esr",
+        "voltage spike",
+        "6s",
+        "polarity",
+        "noise"
+      ],
       "relatedModuleId": "mod-04-power-management-esc",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1390,10 +1653,20 @@
         "Zip-tying an uninsulated receiver directly onto a carbon arm.",
         "Allowing ESC battery pad solder blobs to protrude downward onto the bottom carbon plate."
       ],
-      "topics": ["FRAME", "POWER_MANAGEMENT"],
+      "topics": [
+        "FRAME",
+        "POWER_MANAGEMENT"
+      ],
       "stage": "BENCH_BUILD",
       "safetyLevel": "CRITICAL",
-      "tags": ["carbon fiber", "conductive", "short", "frame", "insulation", "stack"],
+      "tags": [
+        "carbon fiber",
+        "conductive",
+        "short",
+        "frame",
+        "insulation",
+        "stack"
+      ],
       "relatedModuleId": "mod-02-frame-motors-props",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1413,10 +1686,21 @@
         "Forgetting to check if the VTX or BEC is rated for 6S input voltage.",
         "Using a throttle limit instead of Motor Output Limit (PID controller can still push full voltage during corrections)."
       ],
-      "topics": ["MOTOR", "BATTERY", "POWER_MANAGEMENT"],
+      "topics": [
+        "MOTOR",
+        "BATTERY",
+        "POWER_MANAGEMENT"
+      ],
       "stage": "BENCH_BUILD",
       "safetyLevel": "CAUTION",
-      "tags": ["kv", "4s", "6s", "motor", "overheat", "motor output limit"],
+      "tags": [
+        "kv",
+        "4s",
+        "6s",
+        "motor",
+        "overheat",
+        "motor output limit"
+      ],
       "relatedModuleId": "mod-02-frame-motors-props",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1436,10 +1720,21 @@
         "Reversing motor spin in ESC Configurator but forgetting to enable 'Motor direction is reversed' in Betaflight (causes immediate yaw spinout / flip).",
         "Moving props without verifying which corner spins CW vs CCW."
       ],
-      "topics": ["PROPELLER", "BETAFLIGHT", "MOTOR"],
+      "topics": [
+        "PROPELLER",
+        "BETAFLIGHT",
+        "MOTOR"
+      ],
       "stage": "BENCH_BUILD",
       "safetyLevel": "CRITICAL",
-      "tags": ["props in", "props out", "cw", "ccw", "motor direction", "flip"],
+      "tags": [
+        "props in",
+        "props out",
+        "cw",
+        "ccw",
+        "motor direction",
+        "flip"
+      ],
       "relatedModuleId": "mod-02-frame-motors-props",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1459,10 +1754,21 @@
         "Leaving props installed while testing motor direction.",
         "Forgetting to click Save/Write Settings after flipping direction in ESC Configurator."
       ],
-      "topics": ["ESC", "MOTOR"],
+      "topics": [
+        "ESC",
+        "MOTOR"
+      ],
       "stage": "BENCH_BUILD",
       "safetyLevel": "CAUTION",
-      "tags": ["esc", "reverse motor", "direction", "blheli", "bluejay", "am32", "dshot"],
+      "tags": [
+        "esc",
+        "reverse motor",
+        "direction",
+        "blheli",
+        "bluejay",
+        "am32",
+        "dshot"
+      ],
       "relatedModuleId": "mod-04-power-management-esc",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1482,10 +1788,21 @@
         "Wiring Receiver TX to FC TX instead of FC RX.",
         "Expecting a GPS module indoors to get satellite lock immediately (test near a window or outdoors)."
       ],
-      "topics": ["FLIGHT_CONTROLLER"],
+      "topics": [
+        "FLIGHT_CONTROLLER"
+      ],
       "stage": "TROUBLESHOOTING",
       "safetyLevel": "STANDARD",
-      "tags": ["uart", "tx", "rx", "receiver", "gps", "no data", "wiring", "elrs"],
+      "tags": [
+        "uart",
+        "tx",
+        "rx",
+        "receiver",
+        "gps",
+        "no data",
+        "wiring",
+        "elrs"
+      ],
       "relatedModuleId": "mod-05-flight-controller-wiring",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1505,10 +1822,21 @@
         "Trying three different apps before testing a known-good USB data cable.",
         "Leaving another configurator or GCS open in the background locking the same COM port."
       ],
-      "topics": ["FLIGHT_CONTROLLER", "ANDROID"],
+      "topics": [
+        "FLIGHT_CONTROLLER",
+        "ANDROID"
+      ],
       "stage": "TROUBLESHOOTING",
       "safetyLevel": "STANDARD",
-      "tags": ["usb", "com port", "dfu", "driver", "cable", "connect", "android otg"],
+      "tags": [
+        "usb",
+        "com port",
+        "dfu",
+        "driver",
+        "cable",
+        "connect",
+        "android otg"
+      ],
       "relatedModuleId": "mod-05-flight-controller-wiring",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1528,10 +1856,21 @@
         "Leaving the USB cable connected while trying to arm.",
         "Enabling Bidirectional DShot on stock BLHeli_S firmware without flashing Bluejay first (triggers RPMFILTER / DSHOT_TELEM block)."
       ],
-      "topics": ["BETAFLIGHT", "ESC"],
+      "topics": [
+        "BETAFLIGHT",
+        "ESC"
+      ],
       "stage": "TROUBLESHOOTING",
       "safetyLevel": "CAUTION",
-      "tags": ["wont arm", "arming", "flags", "msp", "throttle", "betaflight", "dshot"],
+      "tags": [
+        "wont arm",
+        "arming",
+        "flags",
+        "msp",
+        "throttle",
+        "betaflight",
+        "dshot"
+      ],
       "relatedModuleId": "mod-07-betaflight-setup",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1551,10 +1890,23 @@
         "Re-arming repeatedly hoping it will fly straight — this burns ESCs and snaps arms.",
         "Checking props visually without also verifying the 3D gyro orientation in Setup."
       ],
-      "topics": ["BETAFLIGHT", "PROPELLER", "MOTOR", "FLIGHT_CONTROLLER"],
+      "topics": [
+        "BETAFLIGHT",
+        "PROPELLER",
+        "MOTOR",
+        "FLIGHT_CONTROLLER"
+      ],
       "stage": "TROUBLESHOOTING",
       "safetyLevel": "CRITICAL",
-      "tags": ["flip", "takeoff", "freakout", "spaz", "runaway", "motor order", "orientation"],
+      "tags": [
+        "flip",
+        "takeoff",
+        "freakout",
+        "spaz",
+        "runaway",
+        "motor order",
+        "orientation"
+      ],
       "relatedModuleId": "mod-07-betaflight-setup",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1574,10 +1926,22 @@
         "Trying to run complex autonomous research missions on Betaflight.",
         "Using ArduPilot on an underpowered STM32F411 FC with insufficient flash/RAM."
       ],
-      "topics": ["BETAFLIGHT", "INAV", "ARDUPILOT", "FLIGHT_CONTROLLER"],
+      "topics": [
+        "BETAFLIGHT",
+        "INAV",
+        "ARDUPILOT",
+        "FLIGHT_CONTROLLER"
+      ],
       "stage": "FIRST_DAY",
       "safetyLevel": "STANDARD",
-      "tags": ["betaflight", "inav", "ardupilot", "compare", "firmware", "which firmware"],
+      "tags": [
+        "betaflight",
+        "inav",
+        "ardupilot",
+        "compare",
+        "firmware",
+        "which firmware"
+      ],
       "relatedModuleId": "mod-08-inav-navigation",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1597,10 +1961,21 @@
         "Calibrating the compass next to a steel table, laptop, or concrete slab with rebar.",
         "Assuming the GPS module's silkscreen arrow matches the internal compass chip orientation without checking the compass datasheet."
       ],
-      "topics": ["INAV", "FLIGHT_CONTROLLER"],
+      "topics": [
+        "INAV",
+        "FLIGHT_CONTROLLER"
+      ],
       "stage": "TROUBLESHOOTING",
       "safetyLevel": "CRITICAL",
-      "tags": ["inav", "toilet bowl", "poshold", "compass", "magnetometer", "rth", "circling"],
+      "tags": [
+        "inav",
+        "toilet bowl",
+        "poshold",
+        "compass",
+        "magnetometer",
+        "rth",
+        "circling"
+      ],
       "relatedModuleId": "mod-08-inav-navigation",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1620,10 +1995,21 @@
         "Trying to arm in Loiter mode indoors where there is no GPS lock (test bench arming without props in Stabilize, or test Loiter outdoors with 3D fix).",
         "Copying random parameter files from the internet without inspecting ARMING_CHECK and failsafe values."
       ],
-      "topics": ["ARDUPILOT", "DATA"],
+      "topics": [
+        "ARDUPILOT",
+        "DATA"
+      ],
       "stage": "TROUBLESHOOTING",
       "safetyLevel": "CRITICAL",
-      "tags": ["ardupilot", "prearm", "arming_check", "ekf", "wont arm", "qgroundcontrol", "mission planner"],
+      "tags": [
+        "ardupilot",
+        "prearm",
+        "arming_check",
+        "ekf",
+        "wont arm",
+        "qgroundcontrol",
+        "mission planner"
+      ],
       "relatedModuleId": "mod-09-ardupilot-architecture",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1643,10 +2029,22 @@
         "Mixing AMSL and Relative waypoints in the same mission.",
         "Assuming Relative altitude automatically climbs over hills or trees."
       ],
-      "topics": ["MISSION_PLANNING", "ARDUPILOT", "INAV"],
+      "topics": [
+        "MISSION_PLANNING",
+        "ARDUPILOT",
+        "INAV"
+      ],
       "stage": "FIRST_FLIGHT",
       "safetyLevel": "CRITICAL",
-      "tags": ["mission planning", "altitude", "agl", "amsl", "relative", "terrain", "waypoints"],
+      "tags": [
+        "mission planning",
+        "altitude",
+        "agl",
+        "amsl",
+        "relative",
+        "terrain",
+        "waypoints"
+      ],
       "relatedModuleId": "mod-10-mission-planning-ops",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1666,10 +2064,22 @@
         "Leaving default RTL altitude at 15 m at a field surrounded by 25 m trees.",
         "Setting a geofence altitude lower than the RTL altitude (causes immediate fence breach during RTL)."
       ],
-      "topics": ["MISSION_PLANNING", "INAV", "ARDUPILOT"],
+      "topics": [
+        "MISSION_PLANNING",
+        "INAV",
+        "ARDUPILOT"
+      ],
       "stage": "FIRST_FLIGHT",
       "safetyLevel": "CRITICAL",
-      "tags": ["geofence", "rtl", "rth", "altitude", "fence", "safety", "obstacles"],
+      "tags": [
+        "geofence",
+        "rtl",
+        "rth",
+        "altitude",
+        "fence",
+        "safety",
+        "obstacles"
+      ],
       "relatedModuleId": "mod-10-mission-planning-ops",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1689,10 +2099,22 @@
         "Watching only RSSI dBm and missing RF interference that crashes LQ.",
         "Running 500 Hz packet rate for long-range flight instead of a higher-sensitivity rate like 50 Hz or 150 Hz."
       ],
-      "topics": ["DATA", "BETAFLIGHT"],
+      "topics": [
+        "DATA",
+        "BETAFLIGHT"
+      ],
       "stage": "FIRST_FLIGHT",
       "safetyLevel": "CAUTION",
-      "tags": ["lq", "rssi", "dbm", "telemetry", "elrs", "crossfire", "osd", "range"],
+      "tags": [
+        "lq",
+        "rssi",
+        "dbm",
+        "telemetry",
+        "elrs",
+        "crossfire",
+        "osd",
+        "range"
+      ],
       "relatedModuleId": "mod-06-data-telemetry-blackbox",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1712,10 +2134,23 @@
         "Keeping flying while motors are too hot to touch for 5 seconds.",
         "Raising PID gains when the real issue is a cracked frame arm or bent propeller."
       ],
-      "topics": ["DATA", "MOTOR", "BETAFLIGHT", "FRAME"],
+      "topics": [
+        "DATA",
+        "MOTOR",
+        "BETAFLIGHT",
+        "FRAME"
+      ],
       "stage": "TROUBLESHOOTING",
       "safetyLevel": "CAUTION",
-      "tags": ["hot motors", "blackbox", "vibration", "noise", "pid", "desync", "logging"],
+      "tags": [
+        "hot motors",
+        "blackbox",
+        "vibration",
+        "noise",
+        "pid",
+        "desync",
+        "logging"
+      ],
       "relatedModuleId": "mod-06-data-telemetry-blackbox",
       "lastReviewedDate": "2026-11-27",
       "sources": [
@@ -1723,6 +2158,187 @@
           "title": "Betaflight Blackbox Noise Analysis & Tuning Guide",
           "publisher": "Betaflight Official Documentation",
           "referenceId": "BF-DOCS-BLACKBOX"
+        }
+      ]
+    },
+    {
+      "id": "faq-23-caap-7kg-registration",
+      "question": "When do I need CAAP registration, an RPA Controller Certificate, and an ROC in the Philippines?",
+      "shortAnswer": "Required for ALL commercial flights (regardless of weight, even sub-250 g) and for ANY aircraft weighing more than 7 kg gross takeoff weight (MTOW).",
+      "detailedAnswer": "Under CAAP PCAR Parts 2, 4, and 11, pure recreational/sport flights with a Small RPA weighing 7 kg or less do not require CAAP registration, Controller Certificate, or RPAS Operator Certificate (ROC), provided you follow every operating limit. The moment a flight is commercial (paid shoots, mapping, spraying, business use) or gross weight exceeds 7 kg, CAAP Aircraft Registration & Marking, an RPA Controller Certificate (exam + training + demo flight), ROC, and commercial liability insurance become mandatory. Always check caap.gov.ph for current Memorandum Circular updates.",
+      "commonPitfalls": [
+        "Assuming a sub-250 g drone can fly paid commercial jobs without CAAP permits.",
+        "Forgetting that battery + gimbal + payload count toward gross weight (MTOW), not dry frame weight."
+      ],
+      "topics": [
+        "CAAP_REGULATIONS",
+        "DRONE"
+      ],
+      "stage": "FIRST_DAY",
+      "safetyLevel": "CRITICAL",
+      "tags": [
+        "caap",
+        "philippines",
+        "7kg",
+        "registration",
+        "controller certificate",
+        "roc",
+        "commercial",
+        "license",
+        "permit"
+      ],
+      "relatedModuleId": "mod-02-caap-regulations",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "PCAR Parts 2, 4 & 11 — RPAS Certification & Registration",
+          "publisher": "Civil Aviation Authority of the Philippines (CAAP)",
+          "referenceId": "CAAP-PCAR-11"
+        }
+      ]
+    },
+    {
+      "id": "faq-24-caap-hard-limits",
+      "question": "What are CAAP's mandatory altitude, airport distance, crowd, and daylight limits?",
+      "shortAnswer": "Max 400 ft (122 m) AGL, >= 10 km from any Airport Reference Point, >= 30 m from uninvolved people, never over populated areas/crowds/emergencies, daylight VMC & VLOS only.",
+      "detailedAnswer": "Without a CAAP Special Flight Permit, recreational and standard RPAS flights must stay at or below 400 ft (122 m) above ground level, outside a 10 km radius of airports/aerodromes, at least 30 meters away from uninvolved persons, and clear of schools, marketplaces, public gatherings, and disaster/firefighting zones. Night flying, BVLOS, flying over populated areas, exceeding 400 ft, or operating within 10 km of an airport require explicit prior CAAP Special Flight Permit approval.",
+      "commonPitfalls": [
+        "Flying inside Metro Manila without realizing NAIA's 10 km ARP buffer covers Pasay, Makati, Parañaque, Taguig, and parts of nearby cities.",
+        "Flying FPV goggles solo without a visual spotter maintaining unaided VLOS."
+      ],
+      "topics": [
+        "CAAP_REGULATIONS",
+        "MISSION_PLANNING"
+      ],
+      "stage": "FIRST_FLIGHT",
+      "safetyLevel": "CRITICAL",
+      "tags": [
+        "caap",
+        "400ft",
+        "122m",
+        "10km",
+        "airport",
+        "30m",
+        "vlos",
+        "night",
+        "special permit",
+        "no-fly zone"
+      ],
+      "relatedModuleId": "mod-02-caap-regulations",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "PCAR Part 11 — Operating Limitations for Non-Type-Certificated Aircraft",
+          "publisher": "Civil Aviation Authority of the Philippines (CAAP)",
+          "referenceId": "CAAP-PCAR-11"
+        }
+      ]
+    },
+    {
+      "id": "faq-25-caap-lgu-privacy",
+      "question": "If my flight follows CAAP rules, do I still need LGU/barangay permission or privacy consent?",
+      "shortAnswer": "Yes — local municipalities, barangays, national parks, and private resorts can enforce separate local drone permits, and Philippine privacy laws apply to all aerial footage.",
+      "detailedAnswer": "CAAP regulates national airspace, while Local Government Units (LGUs), protected areas, historical sites, and private property owners control takeoff/landing access and local ordinances (for example Boracay, El Nido, and protected heritage zones). In addition, capturing identifiable people or private residences is governed by the Data Privacy Act (RA 10173) and Anti-Photo and Video Voyeurism Act (RA 9995). Always coordinate with local tourism/barangay offices and property management before launching.",
+      "commonPitfalls": [
+        "Launching from a beach resort or public plaza without checking municipal or property rules.",
+        "Hovering near residential windows or filming private events without consent."
+      ],
+      "topics": [
+        "CAAP_REGULATIONS",
+        "DRONE"
+      ],
+      "stage": "FIRST_DAY",
+      "safetyLevel": "CAUTION",
+      "tags": [
+        "lgu",
+        "barangay",
+        "boracay",
+        "el nido",
+        "privacy",
+        "ra 10173",
+        "ra 9995",
+        "resort",
+        "permit"
+      ],
+      "relatedModuleId": "mod-02-caap-regulations",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "RA 10173 (Data Privacy Act) & Local LGU Drone Operation Guidance",
+          "publisher": "Philippine Statutory Reference / Club SOP",
+          "referenceId": "PH-RA10173-9995"
+        }
+      ]
+    },
+    {
+      "id": "faq-26-mtow-thrust-ratio",
+      "question": "What is MTOW and what Thrust-to-Weight Ratio (TWR) do I need when sizing a drone build?",
+      "shortAnswer": "MTOW is full takeoff weight (frame + electronics + battery + payload). Target >= 2.0:1 TWR minimum for safe hover/autonomous craft, >= 2.5:1 for GPS/cinema, and >= 4.0:1 for FPV acro.",
+      "detailedAnswer": "Thrust-to-Weight Ratio equals (Max Thrust per Motor x Motor Count) divided by MTOW. At 2.0:1 TWR, the aircraft hovers near 50% thrust, leaving enough control authority for wind gusts, yaw stabilization, and braking. Below 2.0:1 TWR, motors and ESCs run hot, climbs become sluggish, and recovery from fast descents becomes dangerous. Use Onboard Tools -> Sizer to compute MTOW, TWR, hover thrust %, payload margin, and CAAP 7 kg regulatory status simultaneously.",
+      "commonPitfalls": [
+        "Using dry frame weight instead of full battery + camera + payload weight when sizing motors.",
+        "Ignoring CAAP's 7.0 kg gross weight threshold when adding large batteries and payloads to heavy-lift rigs."
+      ],
+      "topics": [
+        "MOTOR",
+        "FRAME",
+        "CAAP_REGULATIONS",
+        "POWER_MANAGEMENT"
+      ],
+      "stage": "BENCH_BUILD",
+      "safetyLevel": "CRITICAL",
+      "tags": [
+        "mtow",
+        "auw",
+        "twr",
+        "thrust to weight",
+        "build sizer",
+        "hover throttle",
+        "payload",
+        "7kg"
+      ],
+      "relatedModuleId": "mod-02-caap-regulations",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "Multirotor Propulsion Sizing & ArduPilot MOT_THST_HOVER Engineering Reference",
+          "publisher": "ArduPilot Official Documentation / Club Build Standards",
+          "referenceId": "AP-DOCS-HOVER"
+        }
+      ]
+    },
+    {
+      "id": "faq-27-wind-vrs-emergency",
+      "question": "What are the vital in-flight survival rules for wind, manned aircraft, and Vortex Ring State (VRS)?",
+      "shortAnswer": "Always yield immediately (descend and land) to manned aircraft, fly outbound INTO headwind so tailwind brings you home, and escape VRS wobble by pitching forward out of your downwash.",
+      "detailedAnswer": "Three operational habits prevent most severe field incidents: (1) Manned aircraft ALWAYS have absolute right-of-way — descend and land immediately if a helicopter or plane enters your area. (2) Plan outbound legs into the wind; a strong headwind on the return leg can double power draw and leave a low battery unable to reach Home. (3) Avoid dropping straight down quickly; if the quad shakes and sinks rapidly in its own turbulent propwash (VRS), pitch forward or sideways smoothly into clean air rather than simply pulling max vertical throttle.",
+      "commonPitfalls": [
+        "Flying far downwind on a breezy day and discovering the aircraft cannot penetrate the headwind home.",
+        "Descending vertically at high speed with a heavy payload and triggering unrecoverable VRS wobble."
+      ],
+      "topics": [
+        "DRONE",
+        "MISSION_PLANNING",
+        "CAAP_REGULATIONS"
+      ],
+      "stage": "FIRST_FLIGHT",
+      "safetyLevel": "CRITICAL",
+      "tags": [
+        "wind",
+        "headwind",
+        "vrs",
+        "vortex ring state",
+        "manned aircraft",
+        "emergency",
+        "right of way"
+      ],
+      "relatedModuleId": "mod-02-caap-regulations",
+      "lastReviewedDate": "2026-11-27",
+      "sources": [
+        {
+          "title": "PCAR Part 11 Right-of-Way & Club Field Operations Manual",
+          "publisher": "CAAP / Drone Club Safety Committee",
+          "referenceId": "CLUB-OPS-VRS"
         }
       ]
     }

@@ -1,6 +1,7 @@
 package com.denberg28.onboard.ui.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,17 +33,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.denberg28.onboard.domain.AirframeConfig
 import com.denberg28.onboard.domain.BatteryChemistry
+import com.denberg28.onboard.domain.BuildSizer
+import com.denberg28.onboard.domain.BuildSizingVerdict
+import com.denberg28.onboard.domain.CaapComplianceStatus
+import com.denberg28.onboard.domain.MissionProfile
+import com.denberg28.onboard.domain.OperationIntent
 import com.denberg28.onboard.domain.PowerHeadroomStatus
 import com.denberg28.onboard.domain.SafetyCalculators
 import com.denberg28.onboard.model.FieldChecklist
 import com.denberg28.onboard.ui.OnboardUiState
+import com.denberg28.onboard.ui.components.StatusPill
 import com.denberg28.onboard.ui.components.subtleBorder
 import com.denberg28.onboard.ui.theme.OnboardColors
 import com.denberg28.onboard.ui.theme.OnboardSpacing
 
-// UI — Minimalist Field & Bench Tools screen
-// Clean 3-tab utility layout (Gates · Battery · Power) for instant zero-scroll access at the field.
+// UI — Minimalist Bench & Field Tools screen
+// Clean 4-tab utility layout (Gates · Battery · Power · Sizer) for instant bench/field use.
 @Composable
 fun FieldToolsScreen(
     checklists: List<FieldChecklist>,
@@ -53,10 +61,17 @@ fun FieldToolsScreen(
     onSelectCellCount: (Int) -> Unit,
     onCapacityChange: (String) -> Unit,
     onCRatingChange: (String) -> Unit,
-    onDrawChange: (String) -> Unit
+    onDrawChange: (String) -> Unit,
+    onSelectAirframe: (AirframeConfig) -> Unit,
+    onSelectMission: (MissionProfile) -> Unit,
+    onSelectOperation: (OperationIntent) -> Unit,
+    onAirframeGramsChange: (String) -> Unit,
+    onBatteryGramsChange: (String) -> Unit,
+    onPayloadGramsChange: (String) -> Unit,
+    onThrustPerMotorChange: (String) -> Unit
 ) {
     var activeToolTab by rememberSaveable { mutableIntStateOf(0) }
-    val toolTabs = listOf("Gates", "Battery", "Power")
+    val toolTabs = listOf("Gates", "Battery", "Power", "Sizer")
 
     Column(modifier = Modifier.fillMaxSize()) {
         Text(
@@ -101,6 +116,22 @@ fun FieldToolsScreen(
                 onCRatingChange = onCRatingChange,
                 onDrawChange = onDrawChange
             )
+            3 -> BuildSizerToolPane(
+                airframe = state.sizerAirframe,
+                mission = state.sizerMission,
+                operation = state.sizerOperation,
+                airframeInput = state.sizerAirframeGramsInput,
+                batteryInput = state.sizerBatteryGramsInput,
+                payloadInput = state.sizerPayloadGramsInput,
+                thrustPerMotorInput = state.sizerThrustPerMotorGramsInput,
+                onSelectAirframe = onSelectAirframe,
+                onSelectMission = onSelectMission,
+                onSelectOperation = onSelectOperation,
+                onAirframeChange = onAirframeGramsChange,
+                onBatteryChange = onBatteryGramsChange,
+                onPayloadChange = onPayloadGramsChange,
+                onThrustChange = onThrustPerMotorChange
+            )
         }
     }
 }
@@ -129,7 +160,7 @@ private fun GatesToolPane(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    checklists.forEachIndexed { idx, gate ->
+                    checklists.forEachIndexed { idx, _ ->
                         val shortLabel = if (idx == 0) "Bench" else "Pre-Flight"
                         FilterChip(
                             selected = selectedGateIdx == idx,
@@ -288,6 +319,7 @@ private fun PowerToolPane(
     onCRatingChange: (String) -> Unit,
     onDrawChange: (String) -> Unit
 ) {
+    val dark = isSystemInDarkTheme()
     val cap = capacityInput.toIntOrNull()
     val cRate = cRatingInput.toIntOrNull()
     val draw = drawInput.toDoubleOrNull()
@@ -345,9 +377,9 @@ private fun PowerToolPane(
         } else {
             item {
                 val statusColor = when (estimate.status) {
-                    PowerHeadroomStatus.SAFE -> OnboardColors.VerifiedEmerald
-                    PowerHeadroomStatus.CAUTION -> OnboardColors.CautionAmber
-                    PowerHeadroomStatus.OVERLOAD -> OnboardColors.SafetyCritical
+                    PowerHeadroomStatus.SAFE -> if (dark) OnboardColors.VerifiedEmeraldDark else OnboardColors.VerifiedEmerald
+                    PowerHeadroomStatus.CAUTION -> if (dark) OnboardColors.CautionAmberDark else OnboardColors.CautionAmber
+                    PowerHeadroomStatus.OVERLOAD -> if (dark) OnboardColors.SafetyCriticalDark else OnboardColors.SafetyCritical
                 }
 
                 OutlinedCard(
@@ -365,10 +397,10 @@ private fun PowerToolPane(
                             color = statusColor
                         )
                         HorizontalDivider()
-                        PowerMetricRow("Safe Continuous (80%)", "${estimate.safeContinuousAmps} A")
-                        PowerMetricRow("Label Max", "${estimate.theoreticalMaxAmps} A")
-                        PowerMetricRow("Load Utilization", "${estimate.utilizationPercent}%")
-                        PowerMetricRow("Est. Time (20% reserve)", "~${estimate.estimatedMinutesAt80PercentUsable} min")
+                        MetricRow("Safe Continuous (80%)", "${estimate.safeContinuousAmps} A")
+                        MetricRow("Label Max", "${estimate.theoreticalMaxAmps} A")
+                        MetricRow("Load Utilization", "${estimate.utilizationPercent}%")
+                        MetricRow("Est. Time (20% reserve)", "~${estimate.estimatedMinutesAt80PercentUsable} min")
                     }
                 }
             }
@@ -384,11 +416,231 @@ private fun PowerToolPane(
     }
 }
 
+// UI — Drone Build Sizer, MTOW & CAAP PCAR Part 11 Compliance Estimator
 @Composable
-private fun PowerMetricRow(label: String, value: String) {
+private fun BuildSizerToolPane(
+    airframe: AirframeConfig,
+    mission: MissionProfile,
+    operation: OperationIntent,
+    airframeInput: String,
+    batteryInput: String,
+    payloadInput: String,
+    thrustPerMotorInput: String,
+    onSelectAirframe: (AirframeConfig) -> Unit,
+    onSelectMission: (MissionProfile) -> Unit,
+    onSelectOperation: (OperationIntent) -> Unit,
+    onAirframeChange: (String) -> Unit,
+    onBatteryChange: (String) -> Unit,
+    onPayloadChange: (String) -> Unit,
+    onThrustChange: (String) -> Unit
+) {
+    val dark = isSystemInDarkTheme()
+    val airG = airframeInput.toIntOrNull()
+    val batG = batteryInput.toIntOrNull()
+    val payG = payloadInput.toIntOrNull()
+    val thrustG = thrustPerMotorInput.toIntOrNull()
+
+    val result = if (airG != null && batG != null && payG != null && thrustG != null) {
+        BuildSizer.evaluate(airframe, mission, operation, airG, batG, payG, thrustG)
+    } else {
+        null
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(OnboardSpacing.ScreenHorizontalPadding),
+        verticalArrangement = Arrangement.spacedBy(OnboardSpacing.ItemGap)
+    ) {
+        // Airframe + Mission selectors
+        item {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(AirframeConfig.entries) { cfg ->
+                    FilterChip(
+                        selected = airframe == cfg,
+                        onClick = { onSelectAirframe(cfg) },
+                        label = { Text(cfg.displayName) }
+                    )
+                }
+            }
+        }
+
+        item {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(MissionProfile.entries) { prof ->
+                    FilterChip(
+                        selected = mission == prof,
+                        onClick = { onSelectMission(prof) },
+                        label = { Text("${prof.displayName} ${prof.targetTwr}:1") }
+                    )
+                }
+            }
+        }
+
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OperationIntent.entries.forEach { intent ->
+                    FilterChip(
+                        selected = operation == intent,
+                        onClick = { onSelectOperation(intent) },
+                        label = { Text(intent.displayName) }
+                    )
+                }
+            }
+        }
+
+        // Compact 2x2 weight & motor thrust inputs (grams)
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = airframeInput,
+                        onValueChange = onAirframeChange,
+                        label = { Text("Frame+Elec (g)") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.weight(1f)
+                    )
+                    OutlinedTextField(
+                        value = batteryInput,
+                        onValueChange = onBatteryChange,
+                        label = { Text("Battery (g)") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = payloadInput,
+                        onValueChange = onPayloadChange,
+                        label = { Text("Payload (g)") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.weight(1f)
+                    )
+                    OutlinedTextField(
+                        value = thrustPerMotorInput,
+                        onValueChange = onThrustChange,
+                        label = { Text("Thrust/Motor (g)") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+
+        if (result == null) {
+            item {
+                Text(
+                    text = "Enter valid weights: Frame 20–50000 g · Battery 10–30000 g · Payload 0–30000 g · Thrust 30–25000 g",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+        } else {
+            // Propulsion & MTOW Sizing Card
+            item {
+                val (verdictFg, verdictBg) = when (result.verdict) {
+                    BuildSizingVerdict.OPTIMAL -> (if (dark) OnboardColors.VerifiedEmeraldDark else OnboardColors.VerifiedEmerald) to
+                        (if (dark) OnboardColors.VerifiedEmeraldBgDark else OnboardColors.VerifiedEmeraldBgLight)
+                    BuildSizingVerdict.MARGINAL -> (if (dark) OnboardColors.CautionAmberDark else OnboardColors.CautionAmber) to
+                        (if (dark) OnboardColors.CautionAmberBgDark else OnboardColors.CautionAmberBgLight)
+                    BuildSizingVerdict.UNDERPOWERED -> (if (dark) OnboardColors.SafetyCriticalDark else OnboardColors.SafetyCritical) to
+                        (if (dark) OnboardColors.SafetyCriticalBgDark else OnboardColors.SafetyCriticalBgLight)
+                }
+
+                OutlinedCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                    border = subtleBorder()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "MTOW ${result.mtowGrams} g (${result.mtowKg} kg)",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            StatusPill(
+                                text = result.verdict.label,
+                                containerColor = verdictBg,
+                                contentColor = verdictFg
+                            )
+                        }
+                        HorizontalDivider()
+                        MetricRow("Total Max Thrust", "${result.totalMaxThrustGrams} g")
+                        MetricRow("Thrust-to-Weight", "${result.thrustToWeightRatio} : 1")
+                        MetricRow("Hover Thrust", "${result.hoverThrustPercent}%")
+                        MetricRow("Payload Share", "${result.payloadFractionPercent}%")
+                        MetricRow(
+                            "Margin to ${mission.targetTwr}:1",
+                            if (result.payloadMarginForTargetGrams >= 0) "+${result.payloadMarginForTargetGrams} g" else "${result.payloadMarginForTargetGrams} g"
+                        )
+                        MetricRow("Class Hint", result.recommendedClass)
+                        Text(
+                            text = result.sizingNote,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
+            // Live CAAP PCAR Part 11 Regulatory Card
+            item {
+                val (caapFg, caapBg) = when (result.caapStatus) {
+                    CaapComplianceStatus.SMALL_RECREATIONAL -> (if (dark) OnboardColors.VerifiedEmeraldDark else OnboardColors.VerifiedEmerald) to
+                        (if (dark) OnboardColors.VerifiedEmeraldBgDark else OnboardColors.VerifiedEmeraldBgLight)
+                    CaapComplianceStatus.LARGE_RPA_REQUIRED,
+                    CaapComplianceStatus.COMMERCIAL_REQUIRED -> (if (dark) OnboardColors.CautionAmberDark else OnboardColors.CautionAmber) to
+                        (if (dark) OnboardColors.CautionAmberBgDark else OnboardColors.CautionAmberBgLight)
+                }
+
+                OutlinedCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(OnboardSpacing.CardCornerRadius),
+                    border = subtleBorder()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(OnboardSpacing.CardInnerPadding),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        StatusPill(
+                            text = result.caapStatus.label,
+                            containerColor = caapBg,
+                            contentColor = caapFg
+                        )
+                        if (result.caapHeadroomGrams != null) {
+                            MetricRow(
+                                "CAAP 7 kg Limit Margin",
+                                if (result.caapHeadroomGrams >= 0) "${result.caapHeadroomGrams} g remaining" else "${-result.caapHeadroomGrams} g over"
+                            )
+                        }
+                        Text(
+                            text = result.caapGuidance,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MetricRow(label: String, value: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Text(text = label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(text = value, style = MaterialTheme.typography.titleSmall)

@@ -6,8 +6,11 @@ import com.denberg28.onboard.data.KnowledgeLoadResult
 import com.denberg28.onboard.data.KnowledgeRepository
 import com.denberg28.onboard.data.ProgressLoadResult
 import com.denberg28.onboard.data.ProgressStore
+import com.denberg28.onboard.domain.AirframeConfig
 import com.denberg28.onboard.domain.BatteryChemistry
+import com.denberg28.onboard.domain.MissionProfile
 import com.denberg28.onboard.domain.OnboardingEngine
+import com.denberg28.onboard.domain.OperationIntent
 import com.denberg28.onboard.domain.QuizEvaluation
 import com.denberg28.onboard.model.DomainTopic
 import com.denberg28.onboard.model.KnowledgeBase
@@ -51,12 +54,20 @@ data class OnboardUiState(
     // Active quiz session state keyed by moduleId
     val quizSelections: Map<String, Map<String, Int>> = emptyMap(),
     val quizEvaluations: Map<String, QuizEvaluation> = emptyMap(),
-    // Field Tools calculator inputs
+    // Tools — Battery & Power calculator inputs
     val selectedChemistry: BatteryChemistry = BatteryChemistry.LIPO,
     val selectedCellCount: Int = 6,
     val capacityMahInput: String = "1300",
     val cRatingInput: String = "100",
-    val estimatedDrawAmpsInput: String = "35"
+    val estimatedDrawAmpsInput: String = "35",
+    // Tools — Drone Build Sizer & MTOW inputs
+    val sizerAirframe: AirframeConfig = AirframeConfig.QUAD,
+    val sizerMission: MissionProfile = MissionProfile.GPS_CINEMA,
+    val sizerOperation: OperationIntent = OperationIntent.RECREATIONAL,
+    val sizerAirframeGramsInput: String = "420",
+    val sizerBatteryGramsInput: String = "220",
+    val sizerPayloadGramsInput: String = "140",
+    val sizerThrustPerMotorGramsInput: String = "1100"
 )
 
 // State — Explicit ViewModel owning UI state transitions and local persistence side effects
@@ -239,6 +250,35 @@ class OnboardViewModel(
     fun updateEstimatedDrawInput(value: String) {
         val sanitized = value.filter { ch -> ch.isDigit() || ch == '.' }.take(6)
         _uiState.update { it.copy(estimatedDrawAmpsInput = sanitized) }
+    }
+
+    // Tools — Drone Build Sizer & MTOW inputs
+    fun selectSizerAirframe(airframe: AirframeConfig) {
+        _uiState.update { it.copy(sizerAirframe = airframe) }
+    }
+
+    fun selectSizerMission(mission: MissionProfile) {
+        _uiState.update { it.copy(sizerMission = mission) }
+    }
+
+    fun selectSizerOperation(operation: OperationIntent) {
+        _uiState.update { it.copy(sizerOperation = operation) }
+    }
+
+    fun updateSizerAirframeGrams(value: String) {
+        _uiState.update { it.copy(sizerAirframeGramsInput = value.filter { ch -> ch.isDigit() }.take(5)) }
+    }
+
+    fun updateSizerBatteryGrams(value: String) {
+        _uiState.update { it.copy(sizerBatteryGramsInput = value.filter { ch -> ch.isDigit() }.take(5)) }
+    }
+
+    fun updateSizerPayloadGrams(value: String) {
+        _uiState.update { it.copy(sizerPayloadGramsInput = value.filter { ch -> ch.isDigit() }.take(5)) }
+    }
+
+    fun updateSizerThrustPerMotor(value: String) {
+        _uiState.update { it.copy(sizerThrustPerMotorGramsInput = value.filter { ch -> ch.isDigit() }.take(5)) }
     }
 
     // Club Profile — Explicit safe progress reset

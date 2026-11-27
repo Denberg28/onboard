@@ -1,43 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- UI — Launcher icon foreground (quadcopter X-frame emblem) -->
+<!-- UI — Launcher icon foreground (quadcopter X-frame emblem in Avionics Teal & Crisp Slate) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Arms -->
     <path
-        android:strokeColor="#38BDF8"
+        android:strokeColor="#2DD4BF"
         android:strokeWidth="5"
         android:strokeLineCap="round"
         android:pathData="M34,34 L74,74 M74,34 L34,74" />
-    <!-- Rotor guards -->
     <path
-        android:strokeColor="#F8FAFC"
+        android:strokeColor="#F1F5F9"
         android:strokeWidth="3.5"
         android:fillColor="#00000000"
         android:pathData="M34,24 A10,10 0 1,1 33.99,24 Z" />
     <path
-        android:strokeColor="#F8FAFC"
+        android:strokeColor="#F1F5F9"
         android:strokeWidth="3.5"
         android:fillColor="#00000000"
         android:pathData="M74,24 A10,10 0 1,1 73.99,24 Z" />
     <path
-        android:strokeColor="#F8FAFC"
+        android:strokeColor="#F1F5F9"
         android:strokeWidth="3.5"
         android:fillColor="#00000000"
         android:pathData="M34,64 A10,10 0 1,1 33.99,64 Z" />
     <path
-        android:strokeColor="#F8FAFC"
+        android:strokeColor="#F1F5F9"
         android:strokeWidth="3.5"
         android:fillColor="#00000000"
         android:pathData="M74,64 A10,10 0 1,1 73.99,64 Z" />
-    <!-- Central flight controller body -->
     <path
-        android:fillColor="#2563EB"
+        android:fillColor="#0F3D6E"
         android:pathData="M45,45 L63,45 L63,63 L45,63 Z" />
-    <!-- Forward direction chevron -->
     <path
-        android:fillColor="#F59E0B"
+        android:fillColor="#FBBF24"
         android:pathData="M54,48 L59,57 L54,55 L49,57 Z" />
 </vector>

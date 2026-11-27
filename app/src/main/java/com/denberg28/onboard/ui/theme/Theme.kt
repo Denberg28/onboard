@@ -12,40 +12,51 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// UI — Theme colors
-// Edit these authoritative palette tokens to adjust brand, surface, outline, and safety colors globally.
-// Verify WCAG AA contrast (>= 4.5:1 for normal text) in both Light and Dark schemes after edits.
+// UI — Theme colors (Professional Aerospace / Avionics Instrument Palette)
+// Edit these authoritative palette tokens to adjust brand, surface, outline, and semantic colors globally.
+// Verify WCAG AA contrast (>= 4.5:1 for normal text) in both Light and Dark color schemes after changes.
 object OnboardColors {
-    val CobaltLight = Color(0xFF155EEF)
-    val CobaltDark = Color(0xFF60A5FA)
-    val CobaltContainerLight = Color(0xFFEFF6FF)
-    val CobaltContainerDark = Color(0xFF172554)
+    // Primary Deep Aviation Navy (light) & Instrument Sky (dark)
+    val NavyPrimaryLight = Color(0xFF0F3D6E)
+    val NavyContainerLight = Color(0xFFE6EEF8)
+    val OnNavyContainerLight = Color(0xFF0A2747)
+    val AvionicsTealLight = Color(0xFF0E7490)
 
-    val BackgroundLight = Color(0xFFF8FAFC)
+    val SkyPrimaryDark = Color(0xFF60A5FA)
+    val SkyContainerDark = Color(0xFF152847)
+    val OnSkyContainerDark = Color(0xFFDCEBFF)
+    val AvionicsTealDark = Color(0xFF2DD4BF)
+
+    // Neutral outdoor-legible light surfaces & cockpit dark surfaces
+    val BackgroundLight = Color(0xFFF4F6F9)
     val SurfaceLight = Color(0xFFFFFFFF)
-    val SurfaceVariantLight = Color(0xFFF1F5F9)
-    val OutlineLight = Color(0xFFE2E8F0)
+    val SurfaceVariantLight = Color(0xFFE9EEF5)
+    val OutlineLight = Color(0xFFD6DFEA)
     val OnSurfaceLight = Color(0xFF0F172A)
     val OnSurfaceMutedLight = Color(0xFF475569)
 
-    val BackgroundDark = Color(0xFF0B1120)
+    val BackgroundDark = Color(0xFF090E1A)
     val SurfaceDark = Color(0xFF111827)
-    val SurfaceVariantDark = Color(0xFF1E293B)
-    val OutlineDark = Color(0xFF334155)
-    val OnSurfaceDark = Color(0xFFF8FAFC)
+    val SurfaceVariantDark = Color(0xFF1B2436)
+    val OutlineDark = Color(0xFF27344A)
+    val OnSurfaceDark = Color(0xFFF1F5F9)
     val OnSurfaceMutedDark = Color(0xFF94A3B8)
 
-    val SafetyCritical = Color(0xFFDC2626)
+    // Semantic engineering status colors (Safety Critical, Caution/Regulatory, Verified/Optimal)
+    val SafetyCritical = Color(0xFFB91C1C)
+    val SafetyCriticalDark = Color(0xFFF87171)
     val SafetyCriticalBgLight = Color(0xFFFEF2F2)
-    val SafetyCriticalBgDark = Color(0xFF450A0A)
+    val SafetyCriticalBgDark = Color(0xFF3B0F14)
 
-    val CautionAmber = Color(0xFFD97706)
+    val CautionAmber = Color(0xFFB45309)
+    val CautionAmberDark = Color(0xFFFBBF24)
     val CautionAmberBgLight = Color(0xFFFFFBEB)
-    val CautionAmberBgDark = Color(0xFF451A03)
+    val CautionAmberBgDark = Color(0xFF38230A)
 
-    val VerifiedEmerald = Color(0xFF059669)
+    val VerifiedEmerald = Color(0xFF047857)
+    val VerifiedEmeraldDark = Color(0xFF34D399)
     val VerifiedEmeraldBgLight = Color(0xFFECFDF5)
-    val VerifiedEmeraldBgDark = Color(0xFF064E3B)
+    val VerifiedEmeraldBgDark = Color(0xFF083327)
 }
 
 // UI — Spacing (padding inside containers; margin/gap outside between siblings)
@@ -106,11 +117,11 @@ val OnboardTypography = Typography(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = OnboardColors.CobaltLight,
+    primary = OnboardColors.NavyPrimaryLight,
     onPrimary = Color.White,
-    primaryContainer = OnboardColors.CobaltContainerLight,
-    onPrimaryContainer = Color(0xFF1E3A8A),
-    secondary = Color(0xFF0284C7),
+    primaryContainer = OnboardColors.NavyContainerLight,
+    onPrimaryContainer = OnboardColors.OnNavyContainerLight,
+    secondary = OnboardColors.AvionicsTealLight,
     onSecondary = Color.White,
     background = OnboardColors.BackgroundLight,
     onBackground = OnboardColors.OnSurfaceLight,
@@ -124,12 +135,12 @@ private val LightColorScheme = lightColorScheme(
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = OnboardColors.CobaltDark,
-    onPrimary = Color(0xFF0B1120),
-    primaryContainer = OnboardColors.CobaltContainerDark,
-    onPrimaryContainer = Color(0xFFDBEAFE),
-    secondary = Color(0xFF38BDF8),
-    onSecondary = Color(0xFF0B1120),
+    primary = OnboardColors.SkyPrimaryDark,
+    onPrimary = Color(0xFF091426),
+    primaryContainer = OnboardColors.SkyContainerDark,
+    onPrimaryContainer = OnboardColors.OnSkyContainerDark,
+    secondary = OnboardColors.AvionicsTealDark,
+    onSecondary = Color(0xFF062522),
     background = OnboardColors.BackgroundDark,
     onBackground = OnboardColors.OnSurfaceDark,
     surface = OnboardColors.SurfaceDark,
@@ -137,8 +148,8 @@ private val DarkColorScheme = darkColorScheme(
     surfaceVariant = OnboardColors.SurfaceVariantDark,
     onSurfaceVariant = OnboardColors.OnSurfaceMutedDark,
     outlineVariant = OnboardColors.OutlineDark,
-    error = Color(0xFFF87171),
-    onError = Color(0xFF450A0A)
+    error = OnboardColors.SafetyCriticalDark,
+    onError = OnboardColors.SafetyCriticalBgDark
 )
 
 @Composable

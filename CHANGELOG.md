@@ -2,6 +2,22 @@
 
 All notable changes to **Onboard** are documented in this file. This project follows Semantic Versioning.
 
+## [0.1.0-rc.3] - 2026-11-27 (CAAP Regulations, Build Sizer & Aerospace Palette Test Candidate)
+
+### Added
+- **CAAP PCAR Part 11 & Vital Flight Operations** (`knowledge_base.json` v0.2.0):
+  - Added new authoritative domain `CAAP_REGULATIONS` (**15 verified domains** total).
+  - Added mandatory Core Step 2 module **CAAP Regulations & Vital Flight Operations** (`mod-02-caap-regulations`, 11 sequential modules total): 7 kg MTOW cutoff, 400 ft (122 m) AGL ceiling, 10 km airport ARP buffer, 30 m people separation, daylight/VMC/VLOS, commercial vs non-commercial certification (Registration, RPA Controller Certificate, ROC), LGU/privacy rules (RA 10173, RA 9995), headwind planning, manned-aircraft right-of-way, and Vortex Ring State (VRS) recovery.
+  - Added 5 targeted Q&As (`faq-23`–`faq-27`, **27 verified FAQs** total) covering CAAP registration/permits, hard limits, LGU/privacy rules, MTOW/TWR sizing, and wind/VRS emergencies.
+- **Drone Build Sizer & MTOW / CAAP Compliance Tool (`Tools -> Sizer`)**:
+  - New deterministic [`BuildSizer`](app/src/main/java/com/denberg28/onboard/domain/BuildSizer.kt) domain engine and 4th Tools tab computing **MTOW (g / kg)**, **Total Max Thrust**, **Thrust-to-Weight Ratio (TWR)**, **Hover Thrust %**, **Payload Share %**, **Payload Margin to Mission Target**, **Frame/Motor Class Hint**, and live **CAAP PCAR Part 11 Classification** (`Small RPA <= 7 kg` vs `Large RPA > 7 kg` vs `Commercial Permit Required`).
+  - Added 5 unit tests in `BuildSizerTest` (18 JVM tests total).
+
+### Changed
+- **Professional Aerospace / Avionics UI Color Palette** (`Theme.kt` & Launcher Icon):
+  - Upgraded to Deep Aviation Navy (`#0F3D6E`), Avionics Teal (`#0E7490` / `#2DD4BF`), Cool Alabaster outdoor-legible light surfaces (`#F4F6F9`), and Cockpit Slate dark surfaces (`#090E1A` / `#111827`) with WCAG AA semantic status tokens.
+- **Sanitization**: Fixed Compose `ModifierParameter` ordering in `SafetyLevelBadge` (zero code-level Android Lint warnings).
+
 ## [0.1.0-rc.2] - 2026-11-27 (Minimalist UI Test Candidate)
 
 ### Changed

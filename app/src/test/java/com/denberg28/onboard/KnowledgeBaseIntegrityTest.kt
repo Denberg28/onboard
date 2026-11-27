@@ -34,11 +34,11 @@ class KnowledgeBaseIntegrityTest {
         )
 
         val kb = (result as KnowledgeLoadResult.Success).knowledgeBase
-        assertEquals(10, kb.modules.size)
-        assertTrue("Expected at least 20 verified FAQs", kb.faqs.size >= 20)
+        assertEquals(11, kb.modules.size)
+        assertTrue("Expected at least 25 verified FAQs", kb.faqs.size >= 25)
         assertTrue("Expected at least 2 field safety checklists", kb.fieldChecklists.size >= 2)
 
-        // Verify all 14 required domains appear in both sequential modules and FAQs
+        // Verify all 15 required domains (incl. CAAP Regulations) appear in both modules and FAQs
         val moduleTopics = kb.modules.flatMap { it.topics }.toSet()
         val faqTopics = kb.faqs.flatMap { it.topics }.toSet()
         assertEquals(DomainTopic.entries.toSet(), moduleTopics)

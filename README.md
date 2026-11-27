@@ -4,13 +4,13 @@
 
 ## Core Capabilities
 
-- **Sequential Onboarding Path (`Path`)**: 10 ordered modules with explicit prerequisite gating across 4 targeted tracks (`Core Club Path`, `FPV / Betaflight`, `GPS / INAV`, `Autonomous / ArduPilot`). Full module mastery requires BOTH passing the scenario-based Mastery Quiz (`>= 80%`) AND verifying every hands-on bench/field Skill Transfer checklist item.
-- **Verified Offline Q&A / FAQ (`Q&A`)**: Instant local keyword search with domain topic filters (all 14 drone domains), member stage filters (`First Day`, `Bench & Build`, `First Flight`, `Troubleshooting`), bookmarks, safety badges, source provenance citations, and direct jumps to related modules.
-- **Bench & Field Tools (`Field Tools`)**: Resettable sequential safety gates (**Bench Power-Up Gate** and **Pre-Flight Field Gate**), deterministic **LiPo / LiHV / Li-Ion Pack Voltage Reference Calculator** (1S–6S), and conservative **Power & Current Headroom Estimator** (80% C-rating derating + 20% capacity reserve).
+- **Sequential Onboarding Path (`Path`)**: 11 ordered modules with explicit prerequisite gating across 4 targeted tracks (`Core Club Path`, `FPV / Betaflight`, `GPS / INAV`, `Autonomous / ArduPilot`), including mandatory **CAAP PCAR Part 11 Regulations & Vital Flight Operations**. Full module mastery requires BOTH passing the Mastery Quiz (`>= 80%`) AND verifying every hands-on Skill Transfer checklist item.
+- **Verified Offline Q&A / FAQ (`Q&A`)**: 27 instant searchable Q&As covering all 15 club domains (hardware, firmware, missions, and Philippine CAAP compliance), member stage filters, bookmarks, collapsible source citations, and direct jumps to related modules.
+- **Bench & Field Tools (`Tools`)**: 4-tab utility — **`Gates`** (Bench Power-Up & Pre-Flight checklists), **`Battery`** (1S–6S LiPo/LiHV/Li-Ion voltage tables), **`Power`** (80%-derated C-rating & flight-time estimator), and **`Sizer`** (MTOW, Thrust-to-Weight Ratio, hover thrust %, payload margin, frame class hint, and live CAAP 7 kg / commercial regulatory status).
 - **Club Readiness & Reliability Audit (`Club`)**: Tracks Core Club Safety sign-off status, exposes content provenance (`contentVersion`, `schemaVersion`, `lastReviewedDate`), declares zero Android runtime permissions, and supports confirmed progress reset.
 
-### Domain Coverage (14 Verified Topics)
-`Android Field Tools` · `Drone Fundamentals` · `Data & Telemetry` · `Betaflight` · `INAV` · `ArduPilot` · `Mission Planning` · `Battery Safety` · `Flight Controller` · `ESC & Protocols` · `Motors` · `Propellers` · `Frames & Airframe` · `Power Management`
+### Domain Coverage (15 Verified Topics)
+`Android Field Tools` · `Drone Fundamentals` · `CAAP Regulations` · `Data & Telemetry` · `Betaflight` · `INAV` · `ArduPilot` · `Mission Planning` · `Battery Safety` · `Flight Controller` · `ESC & Protocols` · `Motors` · `Propellers` · `Frames & Airframe` · `Power Management`
 
 ## Requirements & Build Commands
 

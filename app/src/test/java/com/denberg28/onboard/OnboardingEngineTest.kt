@@ -36,7 +36,7 @@ class OnboardingEngineTest {
     @Test
     fun sequentialGating_locksDependentModulesUntilBothQuizAndSkillsAreMastered() {
         val mod1 = kb.modules.first { it.id == "mod-01-club-safety-foundations" }
-        val mod2 = kb.modules.first { it.id == "mod-02-frame-motors-props" }
+        val mod2 = kb.modules.first { it.id == "mod-02-caap-regulations" }
 
         val fresh = UserProgress()
         assertEquals(ModuleStatus.AVAILABLE, OnboardingEngine.getModuleStatus(mod1, kb.modules, fresh))
@@ -116,5 +116,12 @@ class OnboardingEngineTest {
             stageFilter = MemberStage.FIRST_FLIGHT
         )
         assertEquals("faq-19-altitude-frames", altitudeResults.first().id)
+
+        val caapResults = OnboardingEngine.searchFaqs(
+            faqs = kb.faqs,
+            query = "caap 7kg registration",
+            topicFilter = DomainTopic.CAAP_REGULATIONS
+        )
+        assertEquals("faq-23-caap-7kg-registration", caapResults.first().id)
     }
 }

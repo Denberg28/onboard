@@ -87,8 +87,8 @@ fun StatusPill(
 @Composable
 fun SafetyLevelBadge(
     level: SafetyLevel,
-    showStandard: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showStandard: Boolean = false
 ) {
     if (level == SafetyLevel.STANDARD && !showStandard) return
     val dark = isSystemInDarkTheme()
@@ -96,12 +96,12 @@ fun SafetyLevelBadge(
         SafetyLevel.CRITICAL -> Triple(
             "Safety Critical",
             if (dark) OnboardColors.SafetyCriticalBgDark else OnboardColors.SafetyCriticalBgLight,
-            if (dark) Color(0xFFFCA5A5) else OnboardColors.SafetyCritical
+            if (dark) OnboardColors.SafetyCriticalDark else OnboardColors.SafetyCritical
         )
         SafetyLevel.CAUTION -> Triple(
             "Caution",
             if (dark) OnboardColors.CautionAmberBgDark else OnboardColors.CautionAmberBgLight,
-            if (dark) Color(0xFFFCD34D) else Color(0xFFB45309)
+            if (dark) OnboardColors.CautionAmberDark else OnboardColors.CautionAmber
         )
         SafetyLevel.STANDARD -> Triple(
             "Standard",
@@ -124,7 +124,7 @@ fun ModuleStatusBadge(status: ModuleStatus, modifier: Modifier = Modifier) {
     val (bg, fg, icon) = when (status) {
         ModuleStatus.MASTERED -> Triple(
             if (dark) OnboardColors.VerifiedEmeraldBgDark else OnboardColors.VerifiedEmeraldBgLight,
-            if (dark) Color(0xFF6EE7B7) else OnboardColors.VerifiedEmerald,
+            if (dark) OnboardColors.VerifiedEmeraldDark else OnboardColors.VerifiedEmerald,
             Icons.Default.CheckCircle
         )
         ModuleStatus.IN_PROGRESS, ModuleStatus.AVAILABLE -> Triple(
@@ -148,12 +148,12 @@ fun LessonCalloutBox(kind: CalloutKind, text: String, modifier: Modifier = Modif
     val (bg, accent, shortTitle) = when (kind) {
         CalloutKind.SAFETY -> Triple(
             if (dark) OnboardColors.SafetyCriticalBgDark else OnboardColors.SafetyCriticalBgLight,
-            if (dark) Color(0xFFFCA5A5) else OnboardColors.SafetyCritical,
+            if (dark) OnboardColors.SafetyCriticalDark else OnboardColors.SafetyCritical,
             "SAFETY"
         )
         CalloutKind.COMMON_MISTAKE -> Triple(
             if (dark) OnboardColors.CautionAmberBgDark else OnboardColors.CautionAmberBgLight,
-            if (dark) Color(0xFFFCD34D) else Color(0xFFB45309),
+            if (dark) OnboardColors.CautionAmberDark else OnboardColors.CautionAmber,
             "WATCH OUT"
         )
         CalloutKind.FIELD_TIP -> Triple(
